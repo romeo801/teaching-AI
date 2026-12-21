@@ -1,0 +1,14 @@
+---
+import { eur, lengthLabel, type Workshop } from '../data/site';
+interface Props { w: Workshop }
+const { w } = Astro.props;
+---
+<a class="card reveal" href={`/learn/${w.slug}/`}>
+  <img src={w.image} alt="" loading="lazy" width="800" height="500" />
+  <div class="body">
+    <span class="goal">{w.goalLabel} · {w.level}</span>
+    <h3 class="h3">{w.title}</h3>
+    <p>{w.promise}</p>
+    <div class="meta"><span class="muted">{lengthLabel(w)}</span><strong>{eur(w.price)}</strong></div>
+  </div>
+</a>

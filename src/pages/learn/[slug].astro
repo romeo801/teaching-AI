@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Buy from '../../components/Buy.astro';
+import Card from '../../components/Card.astro';
+import Faq from '../../components/Faq.astro';
+import { WORKSHOPS, BUNDLES, BY_SLUG, GUARANTEE_DAYS, PAYMENT_LINKS, eur, bundleWorth, lengthLabel, type Workshop } from '../../data/site';
+
+export function getStaticPaths() { return WORKSHOPS.map((w) => ({ params: { slug: w.slug }, props: { w } })); }
+const { w } = Astro.props as { w: Workshop };
+const bundle = BUNDLES.filter((b) => b.workshops.includes(w.slug)).sort((a, b) => a.workshops.length - b.workshops.length)[0];
+const same = WORKSHOPS.filter((x) => x.slug !== w.slug && x.goal === w.goal);
+const related = [...same, ...WORKSHOPS.filter((x) => x.slug !== w.slug && x.goal !== w.goal && x.level === 'Beginner')].slice(0, 3);
+const faq: [string, string][] = [
+  ['Do I need any experience?', w.level === 'Beginner' ? 'No. This workshop starts from the very beginning.' : w.level === 'Intermediate' ? 'It helps to have tried an AI image or video tool once. Everything else is shown step by step.' : 'No. It works for beginners and people who already use AI.'],
+  ['How do I watch it?', 'After checkout you get a receipt right away and your access link by email within one working day. Watch on any computer, pause and rewind as often as you like.'],
+  ['Do the tools cost extra?', 'Most of the tools shown have a free plan or trial. Some features need a paid plan of that tool, which is not included in the price.'],
+  ...(GUARANTEE_DAYS > 0 ? [['What if it isn\'t for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full.`] as [string, string]] : []),
+];
+const href = PAYMENT_LINKS[w.slug];
+---
+<Base title={w.title} description={w.promise} image={w.image}>
+  <section class="wrap top">
+    <a class="crumb" href={`/learn/#${w.goal}`}>← {w.goalLabel}</a>
+    <div class="head">
+      <div class="copy">
+        <p class="kicker reveal">{w.level} · {lengthLabel(w)}</p>
+        <h1 class="display reveal t">{w.title}</h1>
+        <p class="lead reveal">{w.promise}</p>
+        <div class="reveal"><Buy slug={w.slug} price={w.price} /></div>
+      </div>
+      <figure class="cover reveal"><img src={w.image} alt="" width="1600" height="1000" /></figure>
+    </div>
+  </section>
+
+  <section class="section wrap two">
+    <div>
+      <h2 class="h3 reveal">Who it's for</h2>
+      <p class="reveal who">{w.who}</p>
+    </div>
+    <div>
+      <h2 class="h2 reveal" style="margin-bottom:28px">After this workshop you can</h2>
+      <ul class="ticks reveal">{w.outcomes.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="facts reveal">
+      <div><span class="muted small">Length</span><strong>{lengthLabel(w)}</strong></div>
+      <div><span class="muted small">Level</span><strong>{w.level}</strong></div>
+      <div><span class="muted small">Format</span><strong>Recorded, watch any time</strong></div>
+      <div><span class="muted small">Included</span><strong>{w.includes.join(' · ')}</strong></div>
+    </div>
+  </section>
+
+  <section class="section wrap"><div class="buy-again">
+    <div class="reveal">
+      <h2 class="h2">{w.title}</h2>
+      <p class="lead" style="margin-top:14px">{w.promise}</p>
+    </div>
+    <div class="reveal"><p class="price">{eur(w.price)}</p><Buy slug={w.slug} price={w.price} /></div>
+  </div></section>
+
+  <section class="section wrap faq-wrap">
+    <h2 class="h2 reveal">Questions</h2>
+    <Faq items={faq} />
+  </section>
+
+  {bundle && (
+    <section class="section wrap">
+      <a class="upsell reveal" href={`/bundles/${bundle.slug}/`}>
+        <span class="kicker">Save with a bundle</span>
+        <span class="h3">{bundle.title}: {bundle.workshops.map((s) => BY_SLUG[s].title).join(' + ')}</span>
+        <span><strong>{eur(bundle.price)}</strong> <span class="muted">instead of {eur(bundleWorth(bundle))}</span></span>
+      </a>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <h2 class="h2 reveal" style="margin-bottom:32px">You might also like</h2>
+    <div class="cards">{related.map((x) => <Card w={x} />)}</div>
+  </section>
+
+  <div class="sticky-buy" aria-hidden="true">
+    <span><strong>{eur(w.price)}</strong> <span class="muted small">· one-time</span></span>
+    {href ? <a class="btn" href={href} tabindex="-1">Get access</a> : <span class="muted small">Checkout opens soon</span>}
+  </div>
+</Base>
+<style>
+  .top { padding-top: clamp(24px, 4vw, 48px); }
+  .crumb { display: inline-block; font-weight: 700; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
+  .crumb:hover { text-decoration: underline; }
+  .head { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .copy { display: grid; gap: 22px; }
+  .t { font-size: clamp(40px, 5.6vw, 84px); }
+  .cover { border-radius: 22px; overflow: hidden; }
+  .cover img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+  @media (max-width: 900px) { .head { grid-template-columns: 1fr; } .cover { order: -1; } }
+  .two { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
+  .who { font-size: 20px; margin: 12px 0 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .facts > div { display: grid; gap: 4px; padding: 20px 20px 20px 0; }
+  .facts strong { font-size: 18px; line-height: 1.3; }
+  @media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } }
+  .buy-again { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; background: var(--paper-2); border-radius: 22px; padding: clamp(28px, 5vw, 56px); }
+  .price { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 14px; }
+  @media (max-width: 860px) { .buy-again { grid-template-columns: 1fr; } }
+  .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+  .upsell { display: grid; gap: 10px; text-decoration: none; border: 2px dashed var(--forest); border-radius: 18px; padding: clamp(22px, 4vw, 40px); }
+  .upsell:hover .h3 { text-decoration: underline; }
+  .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--pad); background: var(--paper); border-top: 1px solid var(--rule); box-shadow: 0 -10px 30px -18px rgba(0,0,0,.4); transform: translateY(100%); transition: transform .3s; }
+  .sticky-buy .btn { min-height: 48px; }
+  @media (max-width: 760px) { .sticky-buy { display: flex; } }
+  :global(.sticky-buy.show) { transform: none; }
+</style>

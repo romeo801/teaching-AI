@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { GOALS, WORKSHOPS } from '../../data/site';
+---
+<Base title="All workshops" description={`${WORKSHOPS.length} recorded AI workshops: start with AI, make images, video and audio, design and build, grow a business.`}>
+  <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
+    <p class="kicker reveal">{WORKSHOPS.length} workshops · about 2 hours each</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">Find your <span class="acc">workshop</span></h1>
+    <p class="lead reveal">Choose by what you want to get done. Not sure? Start with the first one in "Start with AI".</p>
+    <nav class="chips reveal" aria-label="Goals">
+      {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}
+    </nav>
+  </section>
+  {Object.entries(GOALS).map(([g, label]) => (
+    <section class="section wrap" id={g} style="scroll-margin-top:90px">
+      <h2 class="h2 reveal" style="margin-bottom:32px">{label}</h2>
+      <div class="cards">{WORKSHOPS.filter((w) => w.goal === g).map((w) => <Card w={w} />)}</div>
+    </section>
+  ))}
+</Base>
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chips a { text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--ink); }
+  .chips a:hover { background: var(--ink); color: var(--paper); }
+</style>

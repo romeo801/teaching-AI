@@ -1,0 +1,491 @@
+{
+ "goals": {
+  "start": "Start with AI",
+  "images": "Make images",
+  "video": "Make video and audio",
+  "build": "Design and build",
+  "business": "Grow a business"
+ },
+ "workshops": [
+  {
+   "slug": "ai-from-zero",
+   "goal": "start",
+   "title": "AI from zero",
+   "promise": "Go from \"where do I even start\" to a finished project in one sitting.",
+   "who": "Anyone who feels behind on AI and wants one clear method instead of fifty open tabs.",
+   "outcomes": [
+    "Understand what today's AI tools can and cannot do, in plain words",
+    "Follow one 11-step method that takes an idea all the way to a website, visuals, a short ad and a pitch deck",
+    "Use 16 tools without code, and know which one to reach for",
+    "Know what you should never hand over to AI: privacy, rules and judgment"
+   ],
+   "includes": [
+    "50+ ready prompts",
+    "Step-by-step guides",
+    "Supporting PDF files"
+   ],
+   "length": "Recorded",
+   "price": 24.5,
+   "level": "Beginner",
+   "goalLabel": "Start with AI",
+   "image": "/img/w/ai-from-zero.webp"
+  },
+  {
+   "slug": "chat-assistants-that-finish-work",
+   "goal": "start",
+   "title": "Make Claude and ChatGPT finish the job",
+   "promise": "Stop getting answers. Start getting finished work.",
+   "who": "People who already use a chat assistant but only ask it one question at a time.",
+   "outcomes": [
+    "Hand over whole multi-step tasks instead of single questions",
+    "Build 10 real projects, including an animated slide deck with speaker notes, a website from one prompt and an edited short video from raw clips",
+    "Pick the right model for each job",
+    "Set up skills, connectors and plugins so the assistant works with your own files"
+   ],
+   "includes": [
+    "30+ use cases",
+    "Reusable prompts",
+    "Most projects work on free plans"
+   ],
+   "length": "2 hours",
+   "price": 48.5,
+   "level": "All levels",
+   "goalLabel": "Start with AI",
+   "image": "/img/w/chat-assistants-that-finish-work.webp"
+  },
+  {
+   "slug": "use-ai-responsibly",
+   "goal": "start",
+   "title": "Use AI without legal surprises",
+   "promise": "Know who owns what you make, before you publish it.",
+   "who": "Anyone publishing AI-made images, text or video for work, and teams writing their first AI rules.",
+   "outcomes": [
+    "How ownership of AI work works, and how your own direction strengthens it",
+    "How to spot copied styles and protected brands",
+    "When you need consent for a face, a voice or a likeness",
+    "How to tell people you used AI in a way that builds trust"
+   ],
+   "includes": [
+    "A checklist to use before publishing",
+    "Supporting PDF files",
+    "Works for teams"
+   ],
+   "length": "2 hours",
+   "price": 24.5,
+   "level": "Beginner",
+   "goalLabel": "Start with AI",
+   "image": "/img/w/use-ai-responsibly.webp"
+  },
+  {
+   "slug": "product-photos-without-a-studio",
+   "goal": "images",
+   "title": "Product photos without a studio",
+   "promise": "One phone photo of your product. A full set of shop and social images.",
+   "who": "Shop owners, sellers and marketers who need product images often and can't book a shoot every time.",
+   "outcomes": [
+    "Turn one plain product photo into realistic lifestyle, shop and social images",
+    "Compare 12 image tools side by side, including Midjourney, Krea, Freepik and Nano Banana",
+    "Know which tool to use for clean shop images and which for campaign-style shots",
+    "Build a small portfolio from your own products"
+   ],
+   "includes": [
+    "50+ prompts",
+    "A style checklist",
+    "A tool comparison table",
+    "A portfolio template"
+   ],
+   "length": "2.5 hours",
+   "price": 29.5,
+   "level": "Beginner",
+   "goalLabel": "Make images",
+   "image": "/img/w/product-photos-without-a-studio.webp"
+  },
+  {
+   "slug": "nano-banana-in-practice",
+   "goal": "images",
+   "title": "Nano Banana in practice",
+   "promise": "25 real jobs you can do with Google's image model, not just quick edits.",
+   "who": "Anyone who has tried Nano Banana for a quick edit and wants to use it for real work.",
+   "outcomes": [
+    "Product placement, ad layouts and storyboards",
+    "Packaging, lettering, brand style sheets and merchandise mock-ups",
+    "Sketch-to-product images and virtual try-on",
+    "Keep the same person or product across shots, with control over pose, light and camera angle"
+   ],
+   "includes": [
+    "25+ worked examples",
+    "A prompt structure you can reuse",
+    "Supporting PDF files"
+   ],
+   "length": "2 hours",
+   "price": 39.5,
+   "level": "All levels",
+   "goalLabel": "Make images",
+   "image": "/img/w/nano-banana-in-practice.webp"
+  },
+  {
+   "slug": "realistic-ai-images",
+   "goal": "images",
+   "title": "AI images that don't look like AI",
+   "promise": "Fix the plastic skin, flat textures and blank faces that give AI images away.",
+   "who": "Anyone whose AI images look \"off\" and who wants them to pass a close look.",
+   "outcomes": [
+    "Natural skin, pores, texture and depth",
+    "Faces with real expression",
+    "The same character across many images",
+    "A repeatable process for realistic results"
+   ],
+   "includes": [
+    "Prompt templates",
+    "A style checklist",
+    "A tool comparison table"
+   ],
+   "length": "Recorded",
+   "price": 29.5,
+   "level": "Intermediate",
+   "goalLabel": "Make images",
+   "image": "/img/w/realistic-ai-images.webp"
+  },
+  {
+   "slug": "same-face-every-time",
+   "goal": "images",
+   "title": "The same face, every time",
+   "promise": "Keep a person or product identical from shot to shot.",
+   "who": "Anyone making a series of images, such as a brand character, a product line or a story, where everything must match.",
+   "outcomes": [
+    "Keep one recognisable person across poses, angles and places",
+    "Keep a product's shape, details and colours exact in new scenes",
+    "Try 50+ looks on the same subject in minutes",
+    "Create a brand character you can reuse whenever you need content"
+   ],
+   "includes": [
+    "50+ prompts",
+    "Step-by-step guides",
+    "Supporting PDF files"
+   ],
+   "length": "2.5 hours",
+   "price": 24.5,
+   "level": "Intermediate",
+   "goalLabel": "Make images",
+   "image": "/img/w/same-face-every-time.webp"
+  },
+  {
+   "slug": "your-own-ai-photoshoot",
+   "goal": "images",
+   "title": "Your own AI photoshoot",
+   "promise": "One selfie in. A month of professional photos and clips of you out.",
+   "who": "Freelancers, founders, coaches and creators who need fresh photos of themselves all the time.",
+   "outcomes": [
+    "Create one consistent version of you for every platform",
+    "Try 50+ outfits, styles and locations without leaving home",
+    "Make a month of content in one afternoon",
+    "Offer the same service to clients"
+   ],
+   "includes": [
+    "50+ themed prompts",
+    "A tool comparison",
+    "A style checklist"
+   ],
+   "length": "2 hours",
+   "price": 29.5,
+   "level": "Beginner",
+   "goalLabel": "Make images",
+   "image": "/img/w/your-own-ai-photoshoot.webp"
+  },
+  {
+   "slug": "higgsfield-start-to-finish",
+   "goal": "video",
+   "title": "Higgsfield, start to finish",
+   "promise": "Turn still images into ads, avatars and moving content in one browser tool.",
+   "who": "Marketers and creators who want video without cameras or editing software.",
+   "outcomes": [
+    "AI characters and avatars, including face swaps",
+    "Product shots from every angle, down to close details",
+    "Short testimonial-style videos, video ads, animated images and voice-overs",
+    "Virtual try-on, relighting and quick fixes inside the video"
+   ],
+   "includes": [
+    "10+ PDF guides",
+    "Runs in your browser",
+    "No editing skills needed"
+   ],
+   "length": "2 hours",
+   "price": 39.5,
+   "level": "All levels",
+   "goalLabel": "Make video and audio",
+   "image": "/img/w/higgsfield-start-to-finish.webp"
+  },
+  {
+   "slug": "product-videos-with-ai",
+   "goal": "video",
+   "title": "Short product videos with AI",
+   "promise": "Make short ads and social videos around your real product, without filming.",
+   "who": "Small brands and marketers who need regular short videos for social media and ads.",
+   "outcomes": [
+    "Make short \"real person\" style videos with AI, no film crew",
+    "Write hooks and short story formats that keep people watching",
+    "Add transitions and cinematic looks",
+    "Compare filming, creator videos and AI on speed, cost and results"
+   ],
+   "includes": [
+    "Hook and script templates",
+    "A short-video formula",
+    "Prompt templates"
+   ],
+   "length": "2.5 hours",
+   "price": 39.5,
+   "level": "Beginner",
+   "goalLabel": "Make video and audio",
+   "image": "/img/w/product-videos-with-ai.webp"
+  },
+  {
+   "slug": "music-and-voice-with-ai",
+   "goal": "video",
+   "title": "Music, voice-overs and podcasts with AI",
+   "promise": "Your own soundtrack and voice, instead of the same stock music everyone uses.",
+   "who": "Anyone making videos, ads, courses or podcasts who needs audio without a studio.",
+   "outcomes": [
+    "Make original songs, jingles, intros and background music",
+    "Create natural voice-overs",
+    "Set up a voice you can reuse, and understand when cloning a voice is OK",
+    "Turn documents and notes into podcast-style audio"
+   ],
+   "includes": [
+    "Step-by-step guides",
+    "Prompt examples"
+   ],
+   "length": "2 hours",
+   "price": 24.5,
+   "level": "Beginner",
+   "goalLabel": "Make video and audio",
+   "image": "/img/w/music-and-voice-with-ai.webp"
+  },
+  {
+   "slug": "design-with-claude",
+   "goal": "build",
+   "title": "Decks, prototypes and brand kits with Claude",
+   "promise": "Go from a rough brief to a finished deck or clickable prototype.",
+   "who": "Founders, marketers and designers who need polished presentations and prototypes fast.",
+   "outcomes": [
+    "Turn a written brief into a presentation you can send",
+    "Build a clickable prototype without code",
+    "Create a brand kit that keeps every file consistent",
+    "Direct the output instead of accepting a template"
+   ],
+   "includes": [
+    "Worked examples",
+    "Reusable briefs"
+   ],
+   "length": "2 hours",
+   "price": 39.5,
+   "level": "All levels",
+   "goalLabel": "Design and build",
+   "image": "/img/w/design-with-claude.webp"
+  },
+  {
+   "slug": "visualise-spaces-with-ai",
+   "goal": "build",
+   "title": "Visualise rooms and buildings with AI",
+   "promise": "Show clients a space before it exists.",
+   "who": "Architects, interior designers, property sellers and anyone who has to sell a space that isn't built yet.",
+   "outcomes": [
+    "Realistic renders and short videos from your own plans",
+    "Believable light, materials and scale",
+    "A 3D model from a single image",
+    "One model shown in different lights and finishes"
+   ],
+   "includes": [
+    "50+ prompts",
+    "Step-by-step guides",
+    "Supporting PDF files"
+   ],
+   "length": "2 hours",
+   "price": 34.5,
+   "level": "Intermediate",
+   "goalLabel": "Design and build",
+   "image": "/img/w/visualise-spaces-with-ai.webp"
+  },
+  {
+   "slug": "ads-that-sell-with-ai",
+   "goal": "business",
+   "title": "Run Meta and Google ads with AI",
+   "promise": "Plan, write and launch your first ad campaigns, with AI doing the heavy lifting.",
+   "who": "Small business owners and beginners who want to sell online but have never run ads.",
+   "outcomes": [
+    "When to build awareness and when to ask for the sale",
+    "Write ad copy with ChatGPT around your buyer and your offer",
+    "Make the ad images with Midjourney and Krea",
+    "Launch and grow a campaign without a big budget"
+   ],
+   "includes": [
+    "Real campaign walk-throughs",
+    "Beginner-friendly, step by step"
+   ],
+   "length": "2 hours",
+   "price": 29.5,
+   "level": "Beginner",
+   "goalLabel": "Grow a business",
+   "image": "/img/w/ads-that-sell-with-ai.webp"
+  },
+  {
+   "slug": "ai-and-the-future-of-shopping",
+   "goal": "business",
+   "title": "How AI is changing shopping",
+   "promise": "What shops and brands should do now, as AI assistants start buying for people.",
+   "who": "Shop owners, brand managers and anyone in retail planning the next two years.",
+   "outcomes": [
+    "The biggest changes in retail in 2026",
+    "Real examples from large brands and new startups",
+    "AI shopping assistants and agents that buy on someone's behalf",
+    "Why physical shops matter again"
+   ],
+   "includes": [
+    "A clear action list"
+   ],
+   "length": "2 hours",
+   "price": 24.5,
+   "level": "All levels",
+   "goalLabel": "Grow a business",
+   "image": "/img/w/ai-and-the-future-of-shopping.webp"
+  },
+  {
+   "slug": "ai-for-beauty-and-wellness-brands",
+   "goal": "business",
+   "title": "AI for beauty and wellness brands",
+   "promise": "Where AI really helps a beauty brand, and where to leave it out.",
+   "who": "Founders and teams at beauty, skincare and wellness brands.",
+   "outcomes": [
+    "Where AI adds value in product development, personal advice, shops and marketing",
+    "Examples from global beauty companies",
+    "The legal, privacy and ethical risks",
+    "A simple framework to judge any AI idea"
+   ],
+   "includes": [
+    "An evaluation framework"
+   ],
+   "length": "2 hours",
+   "price": 24.5,
+   "level": "All levels",
+   "goalLabel": "Grow a business",
+   "image": "/img/w/ai-for-beauty-and-wellness-brands.webp"
+  },
+  {
+   "slug": "sustainability-rules-and-ai",
+   "goal": "business",
+   "title": "Sustainability, new EU rules and AI",
+   "promise": "Make green claims you can back up, before the rules catch you out.",
+   "who": "Product brands, especially in clothing and textiles, preparing for the new EU rules.",
+   "outcomes": [
+    "The EU textile strategy, digital product passports and producer responsibility, explained",
+    "Use AI to cut overproduction, waste and returns",
+    "Repair, resale and recycling models that work",
+    "How to spot greenwashing and which certificates mean something"
+   ],
+   "includes": [
+    "A roadmap for your brand",
+    "Supporting PDF files"
+   ],
+   "length": "2 hours",
+   "price": 24.5,
+   "level": "All levels",
+   "goalLabel": "Grow a business",
+   "image": "/img/w/sustainability-rules-and-ai.webp"
+  }
+ ],
+ "bundles": [
+  {
+   "slug": "first-steps",
+   "title": "First steps with AI",
+   "promise": "The method, then your first real image project.",
+   "workshops": [
+    "ai-from-zero",
+    "nano-banana-in-practice"
+   ],
+   "price": 54
+  },
+  {
+   "slug": "image-and-video-duo",
+   "title": "Images and video",
+   "promise": "The two tools most people end up using every week.",
+   "workshops": [
+    "nano-banana-in-practice",
+    "higgsfield-start-to-finish"
+   ],
+   "price": 64.5
+  },
+  {
+   "slug": "product-content-kit",
+   "title": "Product content kit",
+   "promise": "Photos, matching series and short videos of your product.",
+   "workshops": [
+    "product-photos-without-a-studio",
+    "same-face-every-time",
+    "nano-banana-in-practice"
+   ],
+   "price": 78.5
+  },
+  {
+   "slug": "realistic-content",
+   "title": "Realistic product content",
+   "promise": "Images and videos that pass a close look.",
+   "workshops": [
+    "product-photos-without-a-studio",
+    "product-videos-with-ai",
+    "realistic-ai-images"
+   ],
+   "price": 74.5
+  },
+  {
+   "slug": "three-tools",
+   "title": "The three-tool set",
+   "promise": "Images, video and design, covered.",
+   "workshops": [
+    "nano-banana-in-practice",
+    "design-with-claude",
+    "higgsfield-start-to-finish"
+   ],
+   "price": 99.5
+  },
+  {
+   "slug": "photoreal-pro",
+   "title": "Photoreal pro",
+   "promise": "Everything for realistic images and video.",
+   "workshops": [
+    "same-face-every-time",
+    "realistic-ai-images",
+    "product-photos-without-a-studio",
+    "product-videos-with-ai"
+   ],
+   "price": 103
+  },
+  {
+   "slug": "creator-starter",
+   "title": "Creator starter set",
+   "promise": "From zero to images and video in five workshops.",
+   "workshops": [
+    "ai-from-zero",
+    "product-photos-without-a-studio",
+    "product-videos-with-ai",
+    "nano-banana-in-practice",
+    "higgsfield-start-to-finish"
+   ],
+   "price": 133
+  },
+  {
+   "slug": "complete-creator",
+   "title": "The complete creator set",
+   "promise": "Our eight most popular image and video workshops.",
+   "workshops": [
+    "same-face-every-time",
+    "realistic-ai-images",
+    "product-photos-without-a-studio",
+    "product-videos-with-ai",
+    "ai-from-zero",
+    "nano-banana-in-practice",
+    "your-own-ai-photoshoot",
+    "higgsfield-start-to-finish"
+   ],
+   "price": 211.5
+  }
+ ]
+}

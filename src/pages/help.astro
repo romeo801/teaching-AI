@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, GUARANTEE_DAYS } from '../data/site';
+const items: [string, string][] = [
+  ['I paid. Where is my workshop?', `Your Stripe receipt arrives straight away. Your access link follows by email within one working day, to the address you used at checkout. Check your spam folder, or write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.`],
+  ['How long are the workshops?', 'Most are about two to two and a half hours of recorded video. You can pause and come back whenever you like.'],
+  ['Do I need technical skills?', 'No. Everything runs in your browser and is shown step by step. No coding.'],
+  ['Do the AI tools cost extra?', 'Most tools shown have a free plan or trial. Some features need a paid plan of that tool, which is not included.'],
+  ['How can I pay?', 'Checkout is handled by Stripe. You can pay by card, and by Apple Pay or Google Pay where your device supports them.'],
+  ['Can I get an invoice for my company?', `Yes. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a> with your company name and VAT number.`],
+  ['Can I get a refund?', GUARANTEE_DAYS > 0 ? `Yes, within ${GUARANTEE_DAYS} days of buying. Read the <a class="link" href="/refunds/">refund policy</a>.` : 'Read the <a class="link" href="/refunds/">refund policy</a>.'],
+];
+---
+<Base title="Help" description="Answers about access, payment, invoices and refunds.">
+  <section class="wrap faq-wrap" style="padding-top:clamp(32px,6vw,80px)">
+    <div><p class="kicker">Help</p><h1 class="display" style="margin:16px 0 20px;font-size:clamp(40px,6vw,88px)">How can we help?</h1><p class="lead">Can't find your answer? Email <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>. We reply within one working day.</p></div>
+    <Faq items={items} />
+  </section>
+</Base>
+<style>
+  .faq-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+</style>

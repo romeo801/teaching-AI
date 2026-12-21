@@ -1,0 +1,13 @@
+---
+import { PAYMENT_LINKS, eur } from '../data/site';
+import Trust from './Trust.astro';
+interface Props { slug: string; price: number; label?: string }
+const { slug, price, label = 'Get instant access' } = Astro.props;
+const href = PAYMENT_LINKS[slug];
+---
+<div class="buy-box">
+  {href
+    ? <a class="btn" href={href}>{label} · {eur(price)} <span class="arrow" aria-hidden="true">→</span></a>
+    : <span class="soon">Checkout opens soon · {eur(price)}</span>}
+  <Trust />
+</div>

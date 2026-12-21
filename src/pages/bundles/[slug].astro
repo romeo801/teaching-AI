@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Buy from '../../components/Buy.astro';
+import Card from '../../components/Card.astro';
+import { BUNDLES, BY_SLUG, eur, bundleWorth, type Bundle } from '../../data/site';
+export function getStaticPaths() { return BUNDLES.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
+const { b } = Astro.props as { b: Bundle };
+const items = b.workshops.map((s) => BY_SLUG[s]);
+const worth = bundleWorth(b);
+---
+<Base title={b.title} description={b.promise} image={items[0].image}>
+  <section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
+    <a class="crumb" href="/bundles/">← All bundles</a>
+    <div class="head">
+      <div style="display:grid;gap:22px">
+        <p class="kicker reveal">{items.length} workshops · save {eur(worth - b.price)}</p>
+        <h1 class="display reveal" style="font-size:clamp(40px,5.6vw,84px)">{b.title}</h1>
+        <p class="lead reveal">{b.promise}</p>
+      </div>
+      <div class="reveal box">
+        <p class="price">{eur(b.price)} <span class="muted">instead of {eur(worth)}</span></p>
+        <Buy slug={`bundle-${b.slug}`} price={b.price} />
+      </div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2 class="h2 reveal" style="margin-bottom:32px">What's inside</h2>
+    <div class="cards">{items.map((w) => <Card w={w} />)}</div>
+  </section>
+</Base>
+<style>
+  .crumb { display: inline-block; font-weight: 700; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
+  .head { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
+  .box { background: var(--paper-2); border-radius: 22px; padding: 28px; }
+  .price { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 16px; }
+  .price .muted { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+  @media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+</style>

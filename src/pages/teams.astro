@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../data/site';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Live AI workshop for our team')}&body=${encodeURIComponent('Company:\nTeam size:\nWhat the team works on:\nPreferred dates:\nOnline or on-site:\n')}`;
+---
+<Base title="For teams" description="A live, hands-on 2-hour AI workshop for your team, built around your own work.">
+  <section class="wrap hero">
+    <div style="display:grid;gap:24px">
+      <p class="kicker reveal">Live workshops for companies</p>
+      <h1 class="display reveal" style="font-size:clamp(42px,6.4vw,96px)">Get your whole team using AI <span class="acc">by Friday.</span></h1>
+      <p class="lead reveal">A 2-hour live session, online or at your office. We use your own products, documents and daily tasks, so people leave with work done, not notes.</p>
+      <div class="reveal"><a class="btn" href={mail}>Ask about a date <span class="arrow" aria-hidden="true">→</span></a><p class="muted small" style="margin:12px 0 0">From €990 per session. Reply within one working day.</p></div>
+    </div>
+    <figure class="art reveal"><img src="/img/w/chat-assistants-that-finish-work.webp" alt="" width="1600" height="1000" /></figure>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="h2 reveal" style="margin-bottom:32px">What the session covers</h2>
+    <div class="cols">
+      <div class="reveal"><span class="num">Before</span><p>A short call to learn what your team does, which tools you already use and what you want to get out of AI.</p></div>
+      <div class="reveal"><span class="num">During</span><p>Two hands-on hours. Everyone works on real tasks from your business: writing, research, images, presentations or product content.</p></div>
+      <div class="reveal"><span class="num">After</span><p>The prompts and step-by-step notes from the session, so the team can keep going on their own.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap faq-wrap">
+    <h2 class="h2 reveal">Questions</h2>
+    <Faq items={[
+      ['How many people can join?', 'The session works best for up to about 20 people. For bigger groups we split into two sessions.'],
+      ['Does the team need experience?', 'No. We adjust the level to the room, from first-timers to people who already use AI every day.'],
+      ['Which tools do you use?', 'The ones that fit your work and your company rules, for example ChatGPT, Claude, Gemini and image or video tools. We also cover what should not be shared with AI.'],
+      ['Can we get an invoice?', 'Yes, with your company and VAT details.'],
+    ]} />
+  </section>
+
+  <section class="section wrap end">
+    <h2 class="h2 reveal">Tell us about your team.</h2>
+    <a class="btn reveal" href={mail}>Ask about a date <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(32px, 6vw, 80px); }
+  .art { border-radius: 22px; overflow: hidden; }
+  .art img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .art img { aspect-ratio: 16 / 10; } }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .cols > div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .cols p { font-size: 18px; margin: 8px 0 0; }
+  .num { font-weight: 800; color: var(--orange); }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+  .end { display: grid; gap: 28px; justify-items: start; }
+</style>

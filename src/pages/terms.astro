@@ -1,0 +1,11 @@
+---
+import Text from '../layouts/Text.astro';
+import { SITE } from '../data/site';
+---
+<Text title="Terms" kicker="Draft: have this checked before launch">
+  <p><strong>Placeholder. Replace with terms checked by a lawyer before the site goes live.</strong></p>
+  <h2>Who we are</h2><p>{SITE.name} is run by {SITE.company}, {SITE.address}, VAT {SITE.vat}. Contact: {SITE.email}.</p>
+  <h2>What you buy</h2><p>Access to watch the recorded workshop or workshops you paid for, for your own learning or your own business. Sharing your access or reselling the content is not allowed.</p>
+  <h2>Prices and payment</h2><p>Prices are in euros and include VAT where it applies. Payments are processed by Stripe.</p>
+  <h2>Refunds</h2><p>See the <a class="link" href="/refunds/">refund policy</a>.</p>
+</Text>

@@ -12,7 +12,8 @@
   --ink-2: #555850;
   --rule: #d9d2c4;
   --forest: #1e3a2f;
-  --orange: #e2552d;
+  --orange: #a8391a; /* text and buttons: passes WCAG AA on white and paper */
+  --orange-art: #e2552d;
   --butter: #f2c14e;
   --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --accent-serif: 'Newsreader', Georgia, serif;
@@ -43,7 +44,7 @@ a { color: inherit; }
 
 /* Buttons: one primary action per view */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 17px/1 var(--sans); text-decoration: none; border: 2px solid var(--orange); transition: transform .15s, background .2s; }
-.btn:hover { background: #c94420; border-color: #c94420; }
+.btn:hover { background: #9a3415; border-color: #9a3415; }
 .btn:active { transform: scale(.98); }
 .btn .arrow { transition: transform .2s; }
 .btn:hover .arrow { transform: translateX(4px); }
@@ -136,3 +137,15 @@ a { color: inherit; }
 .prose { max-width: 66ch; font-size: 18px; }
 .prose h2 { font-size: 26px; letter-spacing: -0.02em; margin: 1.8em 0 .4em; }
 .prose p { margin: 0 0 1em; }
+
+/* Skip link for keyboard users */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+.card .tools { font-size: 14px; color: var(--ink-2); }
+.vat { font-size: 13px; color: var(--ink-2); margin-left: 6px; font-weight: 400; }
+/* On phones, short card rows swipe sideways instead of stacking into a long page */
+@media (max-width: 620px) {
+  .cards.swipe { grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 18px; scrollbar-width: none; }
+  .cards.swipe::-webkit-scrollbar { display: none; }
+  .cards.swipe > * { scroll-snap-align: start; }
+}

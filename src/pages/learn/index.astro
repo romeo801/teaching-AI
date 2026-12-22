@@ -7,7 +7,8 @@ import { GOALS, WORKSHOPS } from '../../data/site';
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
     <p class="kicker reveal">{WORKSHOPS.length} workshops · about 2 hours each</p>
     <h1 class="display reveal" style="margin:16px 0 24px">Find your <span class="acc">workshop</span></h1>
-    <p class="lead reveal">Choose by what you want to get done. Not sure? Start with the first one in "Start with AI".</p>
+    <p class="lead reveal">Choose by what you want to get done. Every workshop is recorded, so you can start today.</p>
+    <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">Your first AI project, start to finish</span><span class="muted">Our beginner workshop: one method, 16 tools, a finished project. →</span></a>
     <nav class="chips reveal" aria-label="Goals">
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}
     </nav>
@@ -20,6 +21,8 @@ import { GOALS, WORKSHOPS } from '../../data/site';
   ))}
 </Base>
 <style>
+  .start { display: grid; gap: 6px; max-width: 640px; margin-top: 32px; padding: 22px 24px; border-radius: 16px; background: var(--paper-2); text-decoration: none; }
+  .start:hover .h3 { text-decoration: underline; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
   .chips a { text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--ink); }
   .chips a:hover { background: var(--ink); color: var(--paper); }

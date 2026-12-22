@@ -5,11 +5,11 @@ import Faq from '../components/Faq.astro';
 import Trust from '../components/Trust.astro';
 import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS, TESTIMONIALS } from '../data/site';
 
-const popular = ['ai-from-zero', 'chat-assistants-that-finish-work', 'product-photos-without-a-studio', 'nano-banana-in-practice', 'product-videos-with-ai', 'ads-that-sell-with-ai'].map((s) => BY_SLUG[s]);
+const popular = ['first-ai-project', 'delegate-to-ai-assistants', 'product-photos-from-your-phone', 'edit-images-by-describing', 'social-videos-without-filming', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
 const goalCount = (g: string) => WORKSHOPS.filter((w) => w.goal === g).length;
-const goalArt: Record<string, string> = { start: 'ai-from-zero', images: 'product-photos-without-a-studio', video: 'higgsfield-start-to-finish', build: 'design-with-claude', business: 'ads-that-sell-with-ai' };
+const goalArt: Record<string, string> = { start: 'first-ai-project', images: 'product-photos-from-your-phone', video: 'still-images-to-video-ads', build: 'brief-to-deck-or-prototype', business: 'first-ad-campaign' };
 const faq: [string, string][] = [
-  ['I\'m a complete beginner. Is this for me?', 'Yes. Start with <a class="link" href="/learn/ai-from-zero/">AI from zero</a>. Every workshop is shown click by click, and each page says the level.'],
+  ['I\'m a complete beginner. Is this for me?', 'Yes. Start with <a class="link" href="/learn/first-ai-project/">Your first AI project</a>. Every workshop is shown click by click, and each page says the level.'],
   ['What do I need?', 'A computer and a browser. You don\'t need to code. Most tools in the workshops have a free plan or a trial; a few work best on a paid plan.'],
   ['How do I get access after paying?', 'You get a receipt from Stripe straight away, and your access link by email within one working day.'],
   ['Is this a subscription?', 'No. You pay once for the workshop or bundle you choose. Nothing renews.'],
@@ -65,7 +65,7 @@ const faq: [string, string][] = [
       <h2 class="h2 reveal">Where most people <span class="acc">start</span></h2>
       <a class="link reveal" href="/learn/">See all {WORKSHOPS.length} workshops</a>
     </div>
-    <div class="cards">{popular.map((w) => <Card w={w} />)}</div>
+    <div class="cards swipe">{popular.map((w) => <Card w={w} />)}</div>
   </section>
 
   {TESTIMONIALS.length > 0 && (

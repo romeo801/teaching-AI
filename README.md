@@ -23,3 +23,9 @@ npm run dev
 - Company name, address and VAT number in `src/data/site.ts`
 - Choose a refund policy and get Terms and Privacy reviewed
 - Create the Stripe Payment Links and set each one's redirect to `https://<domain>/thanks/`
+
+## Test before every change goes live
+npm run build && npm run preview   # in one terminal
+python3 tests/check_site.py        # in another (needs: pip install playwright && playwright install chromium)
+Checks every page at 320, 390, 768 and 1440 px: broken links and images, sideways scrolling,
+headings, page titles, accessibility (axe-core), the phone menu, FAQ, sticky buy bar and the 404 page.

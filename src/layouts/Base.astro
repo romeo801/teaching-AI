@@ -28,6 +28,7 @@ const nav = [
   <script is:inline>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap">
       <a class="brand" href="/"><Logo />{SITE.name}</a>
@@ -39,7 +40,7 @@ const nav = [
     </div>
   </header>
 
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
 
   <footer class="site-foot">
     <div class="wrap">

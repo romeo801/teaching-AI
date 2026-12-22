@@ -47,7 +47,7 @@ const href = PAYMENT_LINKS[w.slug];
     <div class="facts reveal">
       <div><span class="muted small">Length</span><strong>{lengthLabel(w)}</strong></div>
       <div><span class="muted small">Level</span><strong>{w.level}</strong></div>
-      <div><span class="muted small">Format</span><strong>Recorded, watch any time</strong></div>
+      <div><span class="muted small">Tools covered</span><strong>{w.tools.join(', ')}</strong></div>
       <div><span class="muted small">Included</span><strong>{w.includes.join(' · ')}</strong></div>
     </div>
   </section>
@@ -77,7 +77,7 @@ const href = PAYMENT_LINKS[w.slug];
 
   <section class="section wrap">
     <h2 class="h2 reveal" style="margin-bottom:32px">You might also like</h2>
-    <div class="cards">{related.map((x) => <Card w={x} />)}</div>
+    <div class="cards swipe">{related.map((x) => <Card w={x} />)}</div>
   </section>
 
   <div class="sticky-buy" aria-hidden="true">
@@ -93,7 +93,7 @@ const href = PAYMENT_LINKS[w.slug];
   .copy { display: grid; gap: 22px; }
   .t { font-size: clamp(40px, 5.6vw, 84px); }
   .cover { border-radius: 22px; overflow: hidden; }
-  .cover img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+  .cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   @media (max-width: 900px) { .head { grid-template-columns: 1fr; } .cover { order: -1; } }
   .two { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
   .who { font-size: 20px; margin: 12px 0 0; }

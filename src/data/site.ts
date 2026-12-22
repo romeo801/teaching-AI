@@ -22,7 +22,7 @@ export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
 // set its "After payment" redirect to https://<domain>/thanks/, then paste the link here.
 // Workshops use their slug; bundles use "bundle-<slug>".
 export const PAYMENT_LINKS: Record<string, string> = {
-  // 'ai-from-zero': 'https://buy.stripe.com/...',
+  // 'first-ai-project': 'https://buy.stripe.com/...',
 };
 
 export type Workshop = (typeof catalog.workshops)[number];

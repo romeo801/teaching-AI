@@ -9,6 +9,7 @@ const { w } = Astro.props;
     <span class="goal">{w.goalLabel} · {w.level}</span>
     <h3 class="h3">{w.title}</h3>
     <p>{w.promise}</p>
+    <span class="tools">Tools: {w.tools.join(', ')}</span>
     <div class="meta"><span class="muted">{lengthLabel(w)}</span><strong>{eur(w.price)}</strong></div>
   </div>
 </a>

@@ -6,11 +6,22 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1600, 1000
-PAPER, INK, FOREST, ORANGE, BUTTER, SKY, CLAY, SAND, WHITE, SAGE = '#F6F3EC', '#141512', '#1E3A2F', '#E2552D', '#F2C14E', '#A9CCDA', '#C98B6B', '#E7DFD0', '#FFFDF8', '#8FB39A'
+GREEN = '#05804A'
+# Poster style: everything in greys, the one green is only the big circle.
+LIGHT = dict(PAPER='#EEF0E8', INK='#141815', FOREST='#2C322E', ORANGE='#454B46', BUTTER='#DADDD4', SKY='#AEB3AB', CLAY='#6E746E', SAND='#C9CDC4', WHITE='#F7F8F3', SAGE='#8A908A')
+DARK = dict(LIGHT, INK='#30362F', FOREST='#3A403B')
+PAPER, INK, FOREST, ORANGE, BUTTER, SKY, CLAY, SAND, WHITE, SAGE = (LIGHT[k] for k in ['PAPER','INK','FOREST','ORANGE','BUTTER','SKY','CLAY','SAND','WHITE','SAGE'])
+DARK_SLUGS = {'still-images-to-video-ads', 'music-and-voiceovers', 'edit-images-by-describing', 'green-claims-and-eu-rules', 'brief-to-deck-or-prototype'}
+SUNS = {'first-ai-project': (820, 420, 300), 'delegate-to-ai-assistants': (1180, 500, 300), 'publish-ai-work-safely': (1080, 470, 300),
+  'product-photos-from-your-phone': (290, 470, 270), 'edit-images-by-describing': (1330, 150, 210), 'make-ai-images-look-real': (1080, 470, 270),
+  'consistent-characters-and-products': (800, 430, 390), 'photos-of-you-from-one-selfie': (300, 480, 270), 'still-images-to-video-ads': (1130, 450, 340),
+  'social-videos-without-filming': (780, 500, 390), 'music-and-voiceovers': (420, 500, 300), 'brief-to-deck-or-prototype': (940, 400, 300),
+  'show-spaces-before-built': (380, 490, 310), 'first-ad-campaign': (740, 500, 400), 'selling-when-ai-shops': (1160, 450, 340),
+  'ai-in-beauty-brands': (800, 440, 330), 'green-claims-and-eu-rules': (520, 500, 340)}
 
 def rgb(h, a=1): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) / 255 for i in (0, 2, 4)) + (a,)
 class P:
-    def __init__(s, cr): s.c = cr
+    def __init__(s, cr, dark=False, sunspec=None): s.c = cr; s.dark = dark; s.sunspec = sunspec
     def fill(s, col, a=1): s.c.set_source_rgba(*rgb(col, a)); s.c.fill()
     def stroke(s, col, w=8, a=1): s.c.set_source_rgba(*rgb(col, a)); s.c.set_line_width(w); s.c.set_line_cap(cairo.LINE_CAP_ROUND); s.c.set_line_join(cairo.LINE_JOIN_ROUND); s.c.stroke()
     def rect(s, x, y, w, h, col, r=0, a=1, line=None, lw=6):
@@ -33,10 +44,18 @@ class P:
         s.c.set_dash(dash or []); s.stroke(col, w, a); s.c.set_dash([])
     def shadow(s, x, y, w, h, r=24): s.rect(x + 14, y + 18, w, h, INK, r, a=.12)
     def card(s, x, y, w, h, col=WHITE, r=24): s.shadow(x, y, w, h, r); s.rect(x, y, w, h, col, r)
-    def bg(s, col, floor=None):
-        s.rect(0, 0, W, H, col)
-        if floor: s.rect(0, H * .82, W, H * .18, floor)
-    def sun(s, x, y, r, col=ORANGE): s.circle(x, y, r, col)
+    def bg(s, col=None, floor=None):
+        c = s.c
+        if s.dark: s.rect(0, 0, W, H, '#0E1410')
+        else:
+            g = cairo.RadialGradient(W / 2, H * .45, 120, W / 2, H * .5, W * .75)
+            g.add_color_stop_rgb(0, *rgb('#F4F6EF')[:3]); g.add_color_stop_rgb(1, *rgb('#D9DCD3')[:3])
+            c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
+        if s.sunspec:
+            x, y, r = s.sunspec
+            c.new_path(); c.arc(x, y, r + 46, 0, 2 * math.pi); c.set_dash([1, 16]); s.stroke('#6E746E' if not s.dark else '#5b625c', 5); c.set_dash([])
+            s.circle(x, y, r, GREEN)
+    def sun(s, x, y, r, col=None): pass
     def tick(s, x, y, sz, col): s.line([(x - sz, y), (x - sz * .3, y + sz * .7), (x + sz, y - sz * .8)], col, sz * .35)
     def person(s, x, y, sc, skin, top, hair=INK):  # simple bust
         s.c.save(); s.c.translate(x, y); s.c.scale(sc, sc)
@@ -87,15 +106,15 @@ def scene(slug, p):
     elif slug == 'edit-images-by-describing':  # before/after photo + a typed instruction
         p.bg(FOREST)
         p.card(260, 120, 1080, 560); p.rect(290, 150, 510, 500, '#cfcac0', 14); p.rect(800, 150, 510, 500, SKY, 0); p.rect(1290, 150, 20, 500, SKY)
-        p.person(545, 400, 1.6, '#b8b2a8', '#9b968d', '#8a857d'); p.circle(1160, 260, 60, ORANGE); p.poly([(800, 650), (980, 470), (1100, 580), (1310, 420), (1310, 650)], SAGE)
+        p.person(545, 400, 1.6, '#B9BDB6', '#9EA39C', '#8A908A'); p.circle(1160, 260, 60, ORANGE); p.poly([(800, 650), (980, 470), (1100, 580), (1310, 420), (1310, 650)], SAGE)
         p.person(1055, 400, 1.6, CLAY, ORANGE); p.line([(800, 150), (800, 650)], WHITE, 10)
         p.card(330, 760, 940, 110, WHITE, 55); [p.rect(390 + i * 120, 806, 90, 18, SAND, 9) for i in range(5)]; p.circle(1210, 815, 34, ORANGE); p.poly([(1196, 800), (1228, 815), (1196, 830)], WHITE)
     elif slug == 'make-ai-images-look-real':  # portrait, magnifier showing texture
         p.bg(CLAY, INK)
-        p.card(420, 120, 560, 700); p.rect(450, 150, 500, 640, SAND, 14); p.person(700, 430, 2.6, '#d9a47f', FOREST)
-        p.circle(1080, 470, 190, WHITE); p.circle(1080, 470, 165, '#d9a47f')
+        p.card(420, 120, 560, 700); p.rect(450, 150, 500, 640, SAND, 14); p.person(700, 430, 2.6, '#A3A8A1', FOREST)
+        p.circle(1080, 470, 190, WHITE); p.circle(1080, 470, 165, '#A3A8A1')
         for i in range(60):
-            a = i * 2.39996; r = 150 * math.sqrt(i / 60); p.circle(1080 + r * math.cos(a), 470 + r * math.sin(a), 5, '#b77f5c')
+            a = i * 2.39996; r = 150 * math.sqrt(i / 60); p.circle(1080 + r * math.cos(a), 470 + r * math.sin(a), 5, '#6E746E')
         p.circle(1080, 470, 190, None, line=INK, lw=22); p.line([(1215, 605), (1360, 750)], INK, 46)
     elif slug == 'consistent-characters-and-products':  # same person in three settings
         p.bg(PAPER, FOREST)
@@ -104,15 +123,15 @@ def scene(slug, p):
             if i == 0: p.circle(x + 280, 290, 40, WHITE)
             if i == 1: p.rect(x + 20, 560, 340, 120, CLAY)
             if i == 2: [p.poly([(x + 40 + k * 90, 680), (x + 85 + k * 90, 520), (x + 130 + k * 90, 680)], FOREST) for k in range(3)]
-            p.person(x + 190, 450, 1.5, '#c98b6b', top)
+            p.person(x + 190, 450, 1.5, '#A3A8A1', top)
         p.line([(400, 760), (1210, 760)], INK, 5, dash=[2, 18])
     elif slug == 'photos-of-you-from-one-selfie':  # selfie phone -> grid of looks
         p.bg(BUTTER, FOREST)
-        p.card(150, 200, 300, 580, INK, 44); p.rect(172, 240, 256, 500, SKY, 24); p.person(300, 470, 1.4, '#c98b6b', SAND)
+        p.card(150, 200, 300, 580, INK, 44); p.rect(172, 240, 256, 500, SKY, 24); p.person(300, 470, 1.4, '#A3A8A1', SAND)
         cols = [ORANGE, FOREST, CLAY, SKY, INK, SAGE]; bgs = [SAND, PAPER, SKY, BUTTER, SAGE, SAND]
         for i in range(6):
             x = 600 + (i % 3) * 300; y = 160 + (i // 3) * 330
-            p.card(x, y, 260, 290); p.rect(x + 14, y + 14, 232, 262, bgs[i], 12); p.person(x + 130, y + 150, 1.05, '#c98b6b', cols[i])
+            p.card(x, y, 260, 290); p.rect(x + 14, y + 14, 232, 262, bgs[i], 12); p.person(x + 130, y + 150, 1.05, '#A3A8A1', cols[i])
     elif slug == 'still-images-to-video-ads':  # photo -> moving video
         p.bg(INK, FOREST)
         p.card(140, 300, 360, 400); p.rect(160, 320, 320, 360, SAND, 12); p.bottle(320, 560, .95, ORANGE, INK)
@@ -193,33 +212,52 @@ def scene(slug, p):
     else:
         raise SystemExit(f'No scene for {slug}: add one in scripts/covers.py')
 
-def render(path, slug, w=W, h=H):
+def theme(dark):
+    g = globals(); g.update(DARK if dark else LIGHT)
+
+def dressing(p, n, dark):
+    """Small print at the edges, like a poster: a label, a number, a barcode."""
+    c = p.c; ink = '#C9CDC4' if dark else '#2C322E'
+    c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(22)
+    c.set_source_rgba(*rgb(ink)); c.move_to(56, 66); c.show_text('AFTERNOON AI')
+    c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(18)
+    c.move_to(56, 94); c.show_text('recorded workshop')
+    t = f'No. {n:02d}'; c.set_font_size(26); ext = c.text_extents(t); c.move_to(W - 56 - ext[2], 70); c.show_text(t)
+    import random; r = random.Random(n); x = W - 300
+    while x < W - 60:
+        bw = r.choice([2, 2, 3, 5, 7]); p.rect(x, H - 110, bw, 56, ink); x += bw + r.choice([3, 4, 6])
+    c.set_font_size(14); c.move_to(W - 300, H - 36); c.show_text(f'4 {r.randint(100000, 999999)} {r.randint(100000, 999999)}')
+
+def render(path, slug, n=1, w=W, h=H):
+    dark = slug in DARK_SLUGS; theme(dark)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_BEST)
-    scene(slug, P(cr)); surf.write_to_png('/tmp/_c.png'); Image.open('/tmp/_c.png').convert('RGB').save(path, 'WEBP', quality=86)
+    p = P(cr, dark, SUNS.get(slug)); scene(slug, p); dressing(p, n, dark); surf.write_to_png('/tmp/_c.png'); Image.open('/tmp/_c.png').convert('RGB').save(path, 'WEBP', quality=86)
 
 if __name__ == '__main__':
     C = json.load(open(f'{ROOT}/src/data/catalog.json'))
     os.makedirs(f'{ROOT}/public/img/w', exist_ok=True)
-    for wk in C['workshops']: render(f"{ROOT}/public/img/w/{wk['slug']}.webp", wk['slug'])
+    for i, wk in enumerate(C['workshops'], 1): render(f"{ROOT}/public/img/w/{wk['slug']}.webp", wk['slug'], i)
     print('drew', len(C['workshops']))
 
 def hero(path, w=1400, h=1600):
     """Afternoon desk: sun through the window, laptop with a chat, finished work pinned up."""
+    theme(False)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf); p = P(cr)
-    p.rect(0, 0, w, h, SAND)
-    p.rect(140, 120, 1120, 820, WHITE, 20); p.rect(170, 150, 1060, 760, BUTTER, 8)
-    p.circle(700, 640, 260, ORANGE)
+    g = cairo.RadialGradient(w / 2, h * .4, 150, w / 2, h * .5, w * .9); g.add_color_stop_rgb(0, *rgb('#F4F6EF')[:3]); g.add_color_stop_rgb(1, *rgb('#D3D7CD')[:3]); cr.rectangle(0, 0, w, h); cr.set_source(g); cr.fill()
+    p.rect(140, 120, 1120, 820, WHITE, 20); p.rect(170, 150, 1060, 760, '#E4E7DF', 8)
+    cr.new_path(); cr.arc(700, 640, 320, 0, 2 * math.pi); cr.set_dash([1, 16]); p.stroke('#8A908A', 5); cr.set_dash([])
+    p.circle(700, 640, 260, GREEN)
     for k, (col, y) in enumerate([(CLAY, 700), (SAGE, 770), (FOREST, 840)]):
         cr.new_path(); cr.move_to(170, y)
         for x in range(170, 1240, 20): cr.line_to(x, y + math.sin(x / 150 + k * 1.4) * 30)
         cr.line_to(1230, 910); cr.line_to(170, 910); cr.close_path(); p.fill(col)
     p.rect(685, 150, 30, 760, WHITE); p.rect(170, 515, 1060, 26, WHITE)
-    p.rect(0, 1120, w, 480, CLAY); p.rect(0, 1120, w, 30, '#b07657')
+    p.rect(0, 1120, w, 480, '#2C322E'); p.rect(0, 1120, w, 30, '#454B46')
     p.shadow(300, 760, 800, 470, 26); p.rect(300, 760, 800, 470, INK, 26); p.rect(330, 790, 740, 410, WHITE, 12)
     p.rect(800, 830, 230, 54, SAND, 24); p.rect(370, 910, 470, 120, ORANGE, 26)
     for i in range(3): p.rect(400, 940 + i * 28, 400 - i * 90, 12, WHITE, 6)
     p.rect(370, 1060, 300, 54, ORANGE, 26); p.rect(370, 1140, 660, 40, SAND, 20)
-    p.poly([(230, 1230), (1170, 1230), (1250, 1290), (150, 1290)], '#2a2b27')
+    p.poly([(230, 1230), (1170, 1230), (1250, 1290), (150, 1290)], '#141815')
     p.c.save(); p.c.translate(1150, 380); p.c.rotate(.08); p.card(-110, -130, 220, 260); p.rect(-94, -114, 188, 228, SKY, 10); p.bottle(0, 50, .9, FOREST, INK); p.c.restore()
     p.c.save(); p.c.translate(250, 330); p.c.rotate(-.07); p.card(-120, -80, 240, 160, INK); p.rect(-104, -64, 208, 128, FOREST, 8); p.play(6, 0, 30, BUTTER); p.c.restore()
     p.rect(1150, 1000, 110, 130, WHITE, 18); p.c.new_path(); p.c.arc(1262, 1060, 34, -1.4, 1.4); p.stroke(WHITE, 14); p.rect(1150, 1000, 110, 20, FOREST, 6)

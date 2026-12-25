@@ -105,8 +105,8 @@ const faq: [string, string][] = [
   <!-- 7. Teams -->
   <section class="section wrap">
     <a class="teams reveal" href="/teams/">
-      <span class="kicker" style="color:var(--butter)">For companies</span>
-      <span class="h2" style="color:var(--paper)">Want this live, <span class="acc">for your whole team?</span></span>
+      <span class="kicker" style="color:var(--mint)">For companies</span>
+      <span class="h2" style="color:var(--paper)">Want this live, <span style="color:var(--mint)">for your whole team?</span></span>
       <span style="opacity:.85">A 2-hour hands-on session, online or at your office, built around your own work. →</span>
     </a>
   </section>
@@ -142,22 +142,24 @@ const faq: [string, string][] = [
   .diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 6vw, 72px); }
   .diff > div { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 8px; align-content: start; }
   .diff p { margin: 0; }
-  .num { font-weight: 800; color: var(--orange); }
+  .num { font-weight: 800; color: var(--green); }
   @media (max-width: 760px) { .diff { grid-template-columns: 1fr; } }
 
-  .band { background: var(--butter); padding: clamp(56px, 8vw, 96px) 0; }
+  .band { background: var(--dark); color: var(--paper); padding: clamp(56px, 8vw, 96px) 0; }
+  .band .h2 { color: var(--paper); }
+  .steps span { color: #c9cec8; }
   .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; gap: 6px; font-size: 18px; align-content: start; }
-  .steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--butter); display: grid; place-items: center; font-weight: 800; margin-bottom: 10px; }
+  .steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--mint); color: var(--ink); display: grid; place-items: center; font-weight: 800; margin-bottom: 10px; }
   .steps strong { font-size: 24px; letter-spacing: -0.02em; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
-  .guarantee { display: flex; gap: clamp(20px, 3vw, 40px); align-items: center; border: 2px solid var(--ink); border-radius: 22px; padding: clamp(24px, 4vw, 44px); }
-  .seal { flex: none; width: 110px; height: 110px; border-radius: 50%; background: var(--forest); color: var(--paper); display: grid; place-content: center; text-align: center; font-weight: 700; font-size: 14px; line-height: 1; }
+  .guarantee { display: flex; gap: clamp(20px, 3vw, 40px); align-items: center; border: 2px solid var(--green); border-radius: 22px; background: var(--white); padding: clamp(24px, 4vw, 44px); }
+  .seal { flex: none; width: 110px; height: 110px; border-radius: 50%; background: var(--green); color: var(--paper); display: grid; place-content: center; text-align: center; font-weight: 700; font-size: 14px; line-height: 1; }
   .seal span { font-size: 42px; font-weight: 800; }
   @media (max-width: 560px) { .guarantee { flex-direction: column; align-items: start; } }
 
-  .teams { display: grid; gap: 16px; background: var(--forest); color: var(--paper); border-radius: 22px; padding: clamp(32px, 6vw, 72px); text-decoration: none; }
+  .teams { display: grid; gap: 16px; background: var(--dark); color: var(--paper); border-radius: 22px; padding: clamp(32px, 6vw, 72px); text-decoration: none; }
   .teams:hover .h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }

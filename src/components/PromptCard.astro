@@ -1,22 +1,23 @@
 ---
-import type { Prompt } from '../data/prompts';
+import PromptArt from './PromptArt.astro';
+import { FIELDS, type Prompt } from '../data/prompts';
+import { promptImages } from '../lib/promptImages';
 interface Props { p: Prompt }
 const { p } = Astro.props;
+const img = promptImages(p.slug).result;
 const n = p.prompt.match(/\[[^\]]+\]/g)?.length ?? 0;
 ---
-<article class="pcard reveal" data-cat={p.category}>
-  <a class="pvis" href={`/prompts/${p.slug}/`} data-open-prompt={p.slug} aria-label={`Open the prompt ${p.title}`}>
-    {p.image
-      ? <img src={p.image} alt={`Example made with the prompt ${p.title}`} loading="lazy" />
-      : <div class="pph" aria-hidden="true"><span class="sun"></span><span class="ring"></span><span class="pph-t">{p.title}</span><span class="pph-r">{p.ratio}</span></div>}
-    <span class="pcat">{p.category}</span>
+<article class="pcard reveal" data-field={p.field} data-search={`${p.title} ${p.group} ${p.summary} ${FIELDS[p.field]}`.toLowerCase()}>
+  <a class="pvis" href={`/prompts/${p.slug}/`} data-open-prompt={p.slug} tabindex="-1" aria-hidden="true">
+    {img ? <img src={img} alt={`Example made with the prompt ${p.title}`} loading="lazy" /> : <PromptArt field={p.field} />}
+    <span class="pcat">{p.group}</span>
   </a>
   <div class="pbody">
     <h3 class="h3"><a href={`/prompts/${p.slug}/`} data-open-prompt={p.slug}>{p.title}</a></h3>
     <p class="muted">{p.summary}</p>
     <div class="pfoot">
-      <span class="muted small">{n} blanks to fill · {p.tools[0]}</span>
-      <button class="copy" type="button" data-copy={p.prompt}>Copy prompt</button>
+      <span class="muted small">{n} blanks · {p.tools[0]}</span>
+      <button class="copy" type="button" data-copy={p.prompt}>Copy</button>
     </div>
   </div>
 </article>

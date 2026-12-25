@@ -1,5 +1,6 @@
 import { SITE, WORKSHOPS, BUNDLES, eur, lengthLabel } from '../data/site';
 import { GUIDES } from '../data/guides';
+import { PROMPTS, FIELDS } from '../data/prompts';
 
 // A plain-text summary for AI assistants (llms.txt convention).
 export function GET() {
@@ -16,6 +17,9 @@ ${BUNDLES.map((b) => `- [${b.title}](${o}/bundles/${b.slug}/): ${b.promise} ${b.
 
 ## Guides
 ${GUIDES.map((g) => `- [${g.title}](${o}/guides/${g.slug}/): ${g.description}`).join('\n')}
+
+## Free prompt library
+${PROMPTS.map((p) => `- [${p.title}](${o}/prompts/${p.slug}/) (${FIELDS[p.field]}, ${p.group}): ${p.summary}`).join('\n')}
 
 ## For companies
 - [Live AI workshops for teams](${o}/teams/): a 2-hour hands-on session online or on-site, tailored to the team's own work, from €990 per session.

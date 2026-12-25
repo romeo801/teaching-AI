@@ -6,9 +6,10 @@ import { SITE } from '../../data/site';
 export function getStaticPaths() { return PROMPTS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Prompt };
 const origin = `https://${SITE.domain}`;
-const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${p.title}: AI prompt`, text: p.prompt, description: p.summary, url: `${origin}/prompts/${p.slug}/`, genre: p.category, author: { '@type': 'Organization', name: SITE.name, url: origin }, isAccessibleForFree: true }];
+import { FIELDS } from '../../data/prompts';
+const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${p.title}: AI prompt`, text: p.prompt, description: p.summary, url: `${origin}/prompts/${p.slug}/`, genre: FIELDS[p.field], author: { '@type': 'Organization', name: SITE.name, url: origin }, isAccessibleForFree: true }];
 ---
-<Base title={`${p.title}: free AI prompt`} description={`${p.summary} Free prompt template with blanks to fill in, for ${p.tools.join(', ')}.`.slice(0, 158)} schema={schema} noindex>
+<Base title={`${p.title}: free AI prompt template`} description={`${p.summary} Free prompt template with blanks to fill in, for ${p.tools.join(', ')}.`.slice(0, 158)} schema={schema}>
   <section class="dark-sec grid-bg" style="padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,88px)">
     <div class="glow g1"></div>
     <div class="wrap">

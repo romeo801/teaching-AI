@@ -16,4 +16,4 @@ const { before, after, title } = Astro.props;
   <div class="cmp-line" aria-hidden="true"><span class="cmp-knob">‹ ›</span></div>
   <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the basic prompt with this prompt" />
 </div>
-<p class="cmp-note">Drag to compare · {after ? 'Real results from both prompts' : 'Example images coming soon'}</p>
+<p class="cmp-note">Drag to compare · {after && before ? 'Real results from both prompts' : 'Example images coming soon'}</p>

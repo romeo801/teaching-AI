@@ -1,0 +1,12 @@
+---
+// Placeholder art until a real example image exists. One look per field.
+interface Props { field: string; title?: string; big?: boolean }
+const { field, title, big } = Astro.props;
+---
+<div class:list={['pph', `f-${field}`, { big }]} aria-hidden="true">
+  <span class="sun"></span><span class="ring"></span>
+  {field === 'work' && <span class="doc"><i></i><i></i><i></i><i></i></span>}
+  {field === 'people' && <span class="bust"></span>}
+  {field === 'product' && <span class="box"></span>}
+  {title && <span class="pph-t">{title}</span>}
+</div>

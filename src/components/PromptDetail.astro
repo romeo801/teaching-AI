@@ -2,19 +2,27 @@
 // The full prompt view: used on the prompt's own page and inside the popup.
 import Compare from './Compare.astro';
 import PromptText from './PromptText.astro';
-import type { Prompt } from '../data/prompts';
+import { FIELDS, type Prompt } from '../data/prompts';
 import { BY_SLUG, eur } from '../data/site';
+import { promptImages } from '../lib/promptImages';
 interface Props { p: Prompt; inModal?: boolean }
 const { p, inModal = false } = Astro.props;
 const w = BY_SLUG[p.workshop];
+const img = promptImages(p.slug);
 const filled = Object.entries(p.blanks).reduce((t, [k, v]) => t.replace(`[${k}]`, v), p.prompt);
 const H = inModal ? 'h2' : 'h1';
 ---
 <div class="pd">
-  <p class="pd-cat"><span class="dot"></span>{p.category} · {p.ratio}</p>
+  <p class="pd-cat"><span class="dot"></span>{FIELDS[p.field]} · {p.group}</p>
   <H class="pd-title">{p.title}</H>
-  <Compare before={p.basicImage} after={p.image} title={p.title} />
+  {p.field === 'work'
+    ? <div class="tcmp">
+        <div class="tcmp-a"><span class="cmp-tag static">Basic prompt</span><p>"{p.basic}"</p><p class="muted small">Gets a generic answer that you have to rewrite.</p></div>
+        <div class="tcmp-b"><span class="cmp-tag static on">With this prompt</span><p>{p.result}</p></div>
+      </div>
+    : <Compare before={img.basic} after={img.result} title={p.title} />}
   <p class="pd-sum">{p.summary}</p>
+  <p class="pd-why">{p.why}</p>
 
   <div class="pd-box">
     <div class="pd-head"><span class="kicker">Prompt template</span><button class="copy" type="button" data-copy={p.prompt}>Copy prompt</button></div>
@@ -32,7 +40,7 @@ const H = inModal ? 'h2' : 'h1';
     <p class="pd-basic">Instead of the basic prompt: <em>"{p.basic}"</em></p>
   </div>
 
-  <p class="pd-tools">Works in {p.tools.map((t) => <span class="chip">{t}</span>)}</p>
+  <p class="pd-tools">Works in {p.tools.map((t) => <span class="chip">{t}</span>)}{p.ratio && <span class="chip">Format {p.ratio}</span>}</p>
 
   <a class="pd-ws" href={`/learn/${w.slug}/`}>
     <img src={w.image} alt="" width="160" height="100" loading="lazy" />

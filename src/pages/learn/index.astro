@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { GOALS, WORKSHOPS } from '../../data/site';
+import CourseCard from '../../components/CourseCard.astro';
+import { COURSES } from '../../data/courses/meta';
+import { OUTLINE } from '../../lib/outline';
 ---
 <Base title="All workshops" description={`${WORKSHOPS.length} recorded AI workshops: start with AI, make images, video and audio, design and build, grow a business.`}>
   <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
@@ -13,6 +16,11 @@ import { GOALS, WORKSHOPS } from '../../data/site';
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}
     </nav>
   </div></section>
+  <section class="section wrap" id="courses">
+    <h2 class="h2 reveal" style="margin-bottom:8px">New: hands-on courses</h2>
+    <p class="muted reveal" style="margin-bottom:28px">Interactive lessons with checklists, worksheets and a PDF workbook. Free first lesson in each. <a href="/courses/">All courses</a></p>
+    <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
+  </section>
   {Object.entries(GOALS).map(([g, label]) => (
     <section class="section wrap" id={g} style="scroll-margin-top:90px">
       <h2 class="h2 reveal" style="margin-bottom:32px">{label}</h2>

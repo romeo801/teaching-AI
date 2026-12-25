@@ -25,6 +25,12 @@ export const PAYMENT_LINKS: Record<string, string> = {
   // 'first-ai-project': 'https://buy.stripe.com/...',
 };
 
+// Which product each Stripe Payment Link sells: 'plink_…' id (from the link's page in Stripe) → product id.
+// Only needed if you don't set  product = <id>  in the Payment Link's metadata. Product ids: see src/data/products.ts.
+export const PAYMENT_LINK_PRODUCTS: Record<string, string> = {
+  // 'plink_1Abc…': 'course-ai-video-ads',
+};
+
 export type Workshop = (typeof catalog.workshops)[number];
 export type Bundle = (typeof catalog.bundles)[number];
 

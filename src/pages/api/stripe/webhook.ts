@@ -10,6 +10,7 @@ import { createLoginLink, normEmail } from '../../../lib/server/auth';
 import { sendEmail, purchaseEmail } from '../../../lib/server/email';
 import { grants, isKnownProduct, productTitle } from '../../../data/products';
 import { json } from '../../../lib/server/http';
+import { PAYMENT_LINK_PRODUCTS } from '../../../data/site';
 
 async function verify(body: string, header: string | null, secret: string) {
   if (!header) return false;
@@ -33,7 +34,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     if (o.payment_status !== 'paid' && o.payment_status !== 'no_payment_required') return json({ received: true, pending: true });
     const email = normEmail(o.customer_details?.email ?? o.customer_email ?? '');
-    const product = String(o.metadata?.product ?? '').trim();
+    const product = String(o.metadata?.product ?? PAYMENT_LINK_PRODUCTS[o.payment_link] ?? '').trim();
     if (!email) return json({ error: 'no email' }, 400);
     if (!isKnownProduct(product)) {
       console.error(`Unknown product "${product}" on checkout session ${o.id}. Set metadata product=<id> on the Payment Link.`);

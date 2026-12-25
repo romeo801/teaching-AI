@@ -1,0 +1,10 @@
+// Public outline of each course (titles, goals, minutes): safe to show on sales pages.
+import { course as a } from '../data/courses/ai-video-ads';
+import { course as b } from '../data/courses/claude-code-for-non-coders';
+import { course as c } from '../data/courses/first-ai-agent';
+import { course as d } from '../data/courses/website-ai-chatbot';
+export const OUTLINE = Object.fromEntries([a, b, c, d].map((x) => [x.slug, {
+  before: x.before,
+  lessons: x.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, goal: l.goal, free: !!l.free })),
+  quiz: x.quiz.length,
+}]));

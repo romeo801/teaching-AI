@@ -1,0 +1,16 @@
+---
+import { eur } from '../data/site';
+import type { CourseMeta } from '../data/courses/meta';
+interface Props { c: CourseMeta; lessons: number }
+const { c, lessons } = Astro.props;
+---
+<a class="card reveal" href={`/courses/${c.slug}/`}>
+  <img src={c.image} alt="" loading="lazy" width="800" height="500" />
+  <div class="body">
+    <span class="goal">Hands-on course · {lessons} lessons</span>
+    <h3 class="h3">{c.title}</h3>
+    <p>{c.promise}</p>
+    <span class="tags">{c.tools.map((t) => <span>{t}</span>)}</span>
+    <div class="meta"><span class="muted">About {Math.round(c.minutes / 60 * 2) / 2} h · PDF workbook</span><strong>{eur(c.price)}</strong></div>
+  </div>
+</a>

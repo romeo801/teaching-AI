@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Faq from '../components/Faq.astro';
 import { PROMPTS } from '../data/prompts';
+import CourseCard from '../components/CourseCard.astro';
+import { COURSES } from '../data/courses/meta';
+import { OUTLINE } from '../lib/outline';
 import { COLLECTIONS } from '../data/collections';
 import Trust from '../components/Trust.astro';
 import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS, TESTIMONIALS } from '../data/site';
@@ -120,6 +123,14 @@ const schema = [
       <span class="h2">Want this live, <span class="acc">for your whole team?</span></span>
       <span class="muted">A 2-hour hands-on session, online or at your office, built around your own work. →</span>
     </a>
+  </section>
+
+  <!-- 6a. Hands-on courses -->
+  <section class="section wrap" style="padding-top:0">
+    <span class="kicker reveal">New</span>
+    <h2 class="h2 reveal" style="margin:8px 0 10px">Hands-on courses that end with something real.</h2>
+    <p class="muted reveal" style="margin-bottom:28px;max-width:60ch">Interactive lessons, worksheets and a PDF workbook. Try lesson 1 of any course free. <a href="/courses/">See all courses</a></p>
+    <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
   </section>
 
   <!-- 6b. Free prompt library (internal links for SEO) -->

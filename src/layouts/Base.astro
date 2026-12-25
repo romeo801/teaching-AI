@@ -16,6 +16,7 @@ const baseSchema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${origin}/#site`, name: SITE.name, url: origin, publisher: { '@id': `${origin}/#org` }, inLanguage: 'en' },
 ];
 const nav = [
+  { href: '/courses/', label: 'Courses' },
   { href: '/learn/', label: 'Workshops' },
   { href: '/bundles/', label: 'Bundles' },
   { href: '/teams/', label: 'For teams' },
@@ -82,11 +83,11 @@ const nav = [
           <a class="brand" href="/"><Logo />{SITE.name}</a>
           <p style="max-width:34ch;margin:14px 0 0;opacity:.85">{SITE.tagline} Recorded workshops, real projects, no jargon.</p>
         </div>
-        <div><h4>Learn</h4><ul><li><a href="/learn/">All workshops</a></li><li><a href="/bundles/">Bundles</a></li><li><a href="/teams/">For teams</a></li><li><a href="/prompts/">Prompt library</a></li><li><a href="/guides/">Free guides</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="/courses/">Hands-on courses</a></li><li><a href="/learn/">All workshops</a></li><li><a href="/bundles/">Bundles</a></li><li><a href="/teams/">For teams</a></li><li><a href="/prompts/">Prompt library</a></li><li><a href="/guides/">Free guides</a></li></ul></div>
         <div><h4>Support</h4><ul><li><a href="/help/">Help and FAQ</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/refunds/">Refunds</a></li></ul></div>
       </div>
-      <p class="foot-refund">Workshops are digital content: refunds only if there is a technical problem with the videos. <a href="/refunds/">Refund policy</a></p>
+      <p class="foot-refund">Courses and workshops are digital content: refunds only if there is a technical problem we can't fix. <a href="/refunds/">Refund policy</a></p>
       <div class="foot-legal"><span>{SITE.company} · {SITE.address} · VAT {SITE.vat}</span><span>© {new Date().getFullYear()} {SITE.name}</span></div>
     </div>
   </footer>

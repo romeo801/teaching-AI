@@ -1,0 +1,143 @@
+---
+// Sales page for one hands-on course.
+import Base from '../../layouts/Base.astro';
+import Buy from '../../components/Buy.astro';
+import Faq from '../../components/Faq.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { COURSES, PACK, packWorth, type CourseMeta } from '../../data/courses/meta';
+import { OUTLINE } from '../../lib/outline';
+import { SITE, eur } from '../../data/site';
+
+export function getStaticPaths() { return COURSES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: CourseMeta };
+const o = OUTLINE[c.slug];
+const free = o.lessons.find((l) => l.free)!;
+const total = o.lessons.reduce((s, l) => s + l.minutes, 0);
+const origin = `https://${SITE.domain}`;
+const others = COURSES.filter((x) => x.slug !== c.slug);
+const faq: [string, string][] = [
+  ['Is this a video course?', `No. It's an interactive written course: short lessons with checklists you tick off, prompts you copy with one click, worksheets that fill in as you type, quick checks and a final check. Most people finish in about ${Math.round(total / 60 * 2) / 2} hours, at their own pace.`],
+  ['Do I need any experience?', 'No. Every step is explained in plain English, with fixes for the most common problems. If you can use email and a web browser, you can do this course.'],
+  ['What else will I need to pay for?', `The course uses ${c.tools.join(', ')}. Each lesson says which tool is free and which needs a paid plan, so there are no surprises. Check current prices before you subscribe to anything.`],
+  ['How do I get access?', 'Straight after payment we email you a link that opens the course. Later you sign in at learnbylunch.com with the same email address, on any device. No password needed.'],
+  ['Can I try it first?', `Yes. Lesson 1, "${free.title}", is free to read without buying or signing up.`],
+  ['What happens when the tools change?', 'AI tools change their menus often. We update the lessons when they do, and each lesson teaches the method, so it still works when a button moves.'],
+  ['Can I get a refund?', 'The course is digital content, so purchases are final once you open the paid lessons, unless something is technically wrong and we can\'t fix it. That\'s why lesson 1 is free: try it before you buy.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.promise, url: `${origin}/courses/${c.slug}/`, image: `${origin}${c.image}`, inLanguage: 'en',
+    provider: { '@type': 'Organization', name: SITE.name, url: origin }, educationalLevel: 'Beginner', teaches: c.outcome,
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${Math.floor(total / 60)}H${total % 60}M` },
+    offers: { '@type': 'Offer', price: c.price, priceCurrency: 'EUR', category: 'Paid', availability: 'https://schema.org/InStock', url: `${origin}/courses/${c.slug}/` },
+    syllabusSections: o.lessons.map((l) => ({ '@type': 'Syllabus', name: l.title, timeRequired: `PT${l.minutes}M` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Courses', item: `${origin}/courses/` },
+    { '@type': 'ListItem', position: 3, name: c.short, item: `${origin}/courses/${c.slug}/` }] },
+];
+---
+<Base title={c.title.length > 60 ? `${c.short}: hands-on course` : c.title} description={`${c.short}: ${c.outcome.charAt(0).toLowerCase() + c.outcome.slice(1)} in about ${Math.round(total / 60 * 2) / 2} hours. Interactive lessons, PDF workbook and a free first lesson.`} image={c.image} schema={schema}>
+  <section class="dark-sec grid-bg cs-hero">
+    <div class="glow g1"></div>
+    <div class="wrap cs-grid">
+      <div>
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/courses/">Hands-on courses</a></nav>
+        <p class="chip"><span class="dot"></span>{o.lessons.length} interactive lessons · about {Math.round(total / 60 * 2) / 2} hours</p>
+        <h1 class="h2 cs-title">{c.title}</h1>
+        <p class="lead">{c.promise}</p>
+        <div class="cs-actions">
+          <Buy slug={`course-${c.slug}`} price={c.price} />
+          <a class="free-link" href={`/course/${c.slug}/${free.slug}/`}>Read lesson 1 free <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <img class="cs-img" src={c.image} alt={`${c.short}: hands-on course cover`} width="1280" height="800" />
+    </div>
+  </section>
+
+  <section class="section wrap cs-two">
+    <div>
+      <span class="kicker">You finish with</span>
+      <h2 class="h2" style="margin:8px 0 14px">{c.outcome}</h2>
+      <p><strong>For:</strong> {c.who}</p>
+    </div>
+    <div class="cs-what">
+      <h2 class="h3">What you get</h2>
+      <ul class="ticks small-ticks">
+        <li>{o.lessons.length} short lessons you can finish in one sitting each</li>
+        <li>Checklists that save your progress, on any device</li>
+        <li>Copy-ready prompts and worksheets that fill in as you type</li>
+        <li>A PDF workbook with every template and checklist</li>
+        <li>Quick fixes for the most common problems in every lesson</li>
+        <li>A final check and a certificate of completion</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="h2">What's inside</h2>
+    <ol class="cs-lessons">
+      {o.lessons.map((l, i) => (
+        <li>
+          <span class="n" aria-hidden="true">{i + 1}</span>
+          <span><strong>{l.title}</strong>{l.free && <span class="free"> Free preview</span>}<span class="muted small">You'll {l.goal}. · {l.minutes} min</span></span>
+        </li>
+      ))}
+      <li><span class="n" aria-hidden="true">★</span><span><strong>Final check and certificate</strong><span class="muted small">{o.quiz} questions · pass to get your certificate</span></span></li>
+    </ol>
+  </section>
+
+  <section class="section wrap cs-two">
+    <div>
+      <h2 class="h3">Have these ready</h2>
+      <ul class="ticks small-ticks">{o.before.map((b) => <li set:html={b.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')} />)}</ul>
+    </div>
+    <div class="cs-buy-card">
+      <h2 class="h3">Start today</h2>
+      <p class="muted">Instant access after payment. Lesson 1 is free if you'd like to try it first.</p>
+      <Buy slug={`course-${c.slug}`} price={c.price} />
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <a class="pack reveal" href={`/courses/${PACK.slug}/`}>
+      <span class="kicker">Save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
+      <span class="h3">Get all 4 hands-on courses for {eur(PACK.price)} <s class="muted">{eur(packWorth())}</s></span>
+      <span class="muted">{PACK.promise} →</span>
+    </a>
+  </section>
+
+  <section class="section wrap faq-wrap">
+    <h2 class="h2">Questions</h2>
+    <Faq items={faq} />
+  </section>
+
+  <section class="section wrap">
+    <h2 class="h2">Other hands-on courses</h2>
+    <div class="cards">{others.map((x) => <CourseCard c={x} lessons={OUTLINE[x.slug].lessons.length} />)}</div>
+  </section>
+</Base>
+<style>
+  .cs-hero { padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); }
+  .cs-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-img { order: -1; } }
+  .crumb a { color: var(--on-dark-2); font-weight: 700; display: inline-block; padding: 10px 0; }
+  .cs-title { margin: 16px 0 14px; }
+  .cs-img { width: 100%; height: auto; border-radius: 20px; border: 1px solid rgba(239,233,225,.14); }
+  .cs-actions { display: grid; gap: 14px; justify-items: start; margin-top: 22px; }
+  .cs-actions :global(.vat), .cs-actions :global(.trust) { color: var(--on-dark-2); }
+  .free-link { color: var(--mint); font-weight: 700; padding: 8px 0; }
+  .cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 800px) { .cs-two { grid-template-columns: 1fr; } }
+  .cs-what, .cs-buy-card { background: var(--white); border: 1px solid var(--rule); border-radius: 20px; padding: 22px 24px; }
+  .cs-what .h3, .cs-buy-card .h3 { margin: 0 0 10px; }
+  .cs-lessons { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 820px; }
+  .cs-lessons li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); }
+  .cs-lessons li > span:last-child { display: grid; gap: 3px; }
+  .cs-lessons .n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--paper-2); }
+  .cs-lessons .free { color: var(--green-dark); font-weight: 700; font-size: 14px; margin-left: 6px; }
+  .pack { display: grid; gap: 6px; padding: 24px 26px; border-radius: 20px; background: var(--dark); color: var(--on-dark); text-decoration: none; }
+  .pack .kicker { color: var(--mint); }
+  .pack .muted { color: var(--on-dark-2); }
+  .pack:hover .h3 { text-decoration: underline; }
+</style>

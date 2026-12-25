@@ -1,0 +1,55 @@
+---
+// The link in the sign-in email lands here. A button press finishes sign-in, so email
+// scanners that open links automatically can't use up the one-time link.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { consumeToken, startSession, sameOrigin } from '../../lib/server/auth';
+
+const token = new URL(Astro.request.url).searchParams.get('token') ?? '';
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (!sameOrigin(Astro.request)) error = 'invalid';
+  else {
+    const r = await consumeToken(String(form.get('token') ?? ''));
+    if ('error' in r && r.error) error = r.error;
+    else if ('user' in r && r.user) {
+      await startSession(Astro.cookies, r.user.id);
+      return Astro.redirect(r.next, 303);
+    }
+  }
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+---
+<Base title="Finish signing in" description="Finish signing in to Learn by Lunch." noindex>
+  <section class="auth wrap">
+    <div class="auth-card">
+      {error ? (
+        <>
+          <h1 class="h2">This link doesn't work any more</h1>
+          <p>{error === 'expired' ? 'It has expired.' : error === 'used' ? 'It was already used.' : 'It is not valid.'} Sign-in links work once, for a short time. Get a fresh one below.</p>
+          <a class="btn" href="/login/?reason=expired">Get a new sign-in link</a>
+        </>
+      ) : token ? (
+        <>
+          <h1 class="h2">One click to sign in</h1>
+          <p class="muted">Press the button to finish signing in on this device.</p>
+          <form method="post"><input type="hidden" name="token" value={token} /><button class="btn" type="submit" id="finish">Sign in to Learn by Lunch</button></form>
+        </>
+      ) : (
+        <>
+          <h1 class="h2">Sign-in link missing</h1>
+          <p>Open the full link from your email, or ask for a new one.</p>
+          <a class="btn" href="/login/">Get a sign-in link</a>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .auth { padding: clamp(40px, 8vw, 96px) var(--pad); display: grid; place-items: center; }
+  .auth-card { width: 100%; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); display: grid; gap: 14px; justify-items: start; }
+  .auth-card .h2 { margin: 0; font-size: clamp(26px, 4vw, 34px); }
+  .auth-card p { margin: 0; }
+</style>

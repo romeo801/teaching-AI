@@ -1,0 +1,120 @@
+---
+// One lesson. Free preview lessons open for everyone; the rest need the course.
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import Blocks from '../../../components/course/Blocks.astro';
+import Buy from '../../../components/Buy.astro';
+import { courseGate } from '../../../lib/server/gate';
+import { progressFor } from '../../../lib/server/courses';
+
+const g = await courseGate(Astro);
+if ('notFound' in g) return new Response(null, { status: 404 });
+const { course, meta, user, owns, slug } = g;
+const idx = course.lessons.findIndex((l) => l.slug === Astro.params.lesson);
+if (idx < 0) return new Response(null, { status: 404 });
+const lesson = course.lessons[idx];
+const here = `/course/${slug}/${lesson.slug}/`;
+if (!owns && !lesson.free) {
+  if (!user) return Astro.redirect(`/login/?reason=course&next=${encodeURIComponent(here)}`);
+  return Astro.redirect(`/course/${slug}/`);
+}
+const p = owns && user ? await progressFor(user.id, slug) : null;
+const prev = course.lessons[idx - 1];
+const nextL = course.lessons[idx + 1];
+const isDone = !!p?.done.has(lesson.slug);
+---
+<Base title={`${lesson.title} · ${meta.short}`} description={lesson.goal} noindex>
+  <div class="player" data-course={slug} data-lesson={lesson.slug} data-owner={owns ? '1' : '0'}>
+    <aside class="p-side" id="lessons">
+      <a class="p-back" href={owns ? `/course/${slug}/` : `/learn/`}>← {owns ? 'Course home' : 'All workshops'}</a>
+      <p class="p-title">{meta.short}</p>
+      {p && <div class="bar" role="progressbar" aria-label="Course progress" aria-valuenow={p.pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${p.pct}%`}></span></div>}
+      <ol class="p-list">
+        {course.lessons.map((l, i) => {
+          const locked = !owns && !l.free;
+          return (
+            <li class:list={{ cur: i === idx, done: p?.done.has(l.slug), locked }}>
+              {locked
+                ? <span><span class="n" aria-hidden="true">🔒</span><span>{l.title}<span class="sr"> (in the full course)</span></span></span>
+                : <a href={`/course/${slug}/${l.slug}/`} aria-current={i === idx ? 'page' : undefined}><span class="n" aria-hidden="true">{p?.done.has(l.slug) ? '✓' : i + 1}</span><span>{l.title}</span></a>}
+            </li>
+          );
+        })}
+        {owns && <li class="extra"><a href={`/course/${slug}/quiz/`}><span class="n" aria-hidden="true">★</span><span>Final check</span></a></li>}
+      </ol>
+    </aside>
+
+    <article class="p-main">
+      <details class="p-mobile-nav">
+        <summary>Lesson {idx + 1} of {course.lessons.length}{p ? ` · ${p.pct}% done` : ''}</summary>
+        <ol>{course.lessons.map((l, i) => (!owns && !l.free) ? <li class="locked">🔒 {l.title}</li> : <li><a href={`/course/${slug}/${l.slug}/`} aria-current={i === idx ? 'page' : undefined}>{p?.done.has(l.slug) ? '✓ ' : ''}{l.title}</a></li>)}</ol>
+      </details>
+      <header class="p-head">
+        <p class="kicker">Lesson {idx + 1} · {lesson.minutes} min</p>
+        <h1 class="h2">{lesson.title}</h1>
+        <p class="p-goal"><strong>By the end:</strong> you'll {lesson.goal}.</p>
+      </header>
+
+      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} done={p?.steps[lesson.slug] ?? []} />
+
+      {owns ? (
+        <footer class="p-foot">
+          <button class:list={['btn', { 'is-done': isDone }]} type="button" id="complete" data-next={nextL ? `/course/${slug}/${nextL.slug}/` : `/course/${slug}/quiz/`} aria-pressed={isDone ? 'true' : 'false'}>
+            {isDone ? (nextL ? 'Done · next lesson →' : 'Done · go to the final check →') : (nextL ? 'Mark as done and continue →' : 'Mark as done and take the final check →')}
+          </button>
+          <p class="save-state muted small" aria-live="polite"></p>
+          <nav class="p-pn" aria-label="Lessons">
+            {prev ? <a href={`/course/${slug}/${prev.slug}/`}>← {prev.title}</a> : <span></span>}
+            {nextL && <a href={`/course/${slug}/${nextL.slug}/`}>{nextL.title} →</a>}
+          </nav>
+        </footer>
+      ) : (
+        <footer class="p-upsell">
+          <h2 class="h3">Liked this lesson? Get the whole course.</h2>
+          <p class="muted">{course.lessons.length} lessons, every template, the PDF workbook and a certificate. Finish with: {meta.outcome.toLowerCase()}.</p>
+          <Buy slug={`course-${slug}`} price={meta.price} />
+          {!user && <p class="muted small">Already bought it? <a href={`/login/?next=${encodeURIComponent(here)}`}>Sign in</a></p>}
+        </footer>
+      )}
+    </article>
+  </div>
+</Base>
+<script>
+  import { wirePlayer } from '../../../lib/player';
+  wirePlayer();
+</script>
+<style>
+  .player { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; gap: clamp(24px, 4vw, 56px); padding: 28px var(--pad) 80px; }
+  .p-side { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow: auto; display: grid; gap: 12px; }
+  .p-back { font-weight: 700; color: var(--green-dark); padding: 6px 0; }
+  .p-title { font: 800 18px var(--head); margin: 0; }
+  .bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--green); }
+  .p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .p-list a, .p-list li > span { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+  .p-list a:hover { background: var(--paper-2); }
+  .p-list .cur a { background: var(--dark); color: var(--on-dark); }
+  .p-list .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--paper-2); color: var(--ink); }
+  .p-list .done .n { background: var(--green); color: #fff; }
+  .p-list .locked { color: var(--ink-2); }
+  .p-list .locked .n { background: none; }
+  .p-mobile-nav { display: none; }
+  .p-main { min-width: 0; max-width: 760px; }
+  .p-head .h2 { margin: 6px 0 12px; }
+  .p-goal { background: var(--paper-2); border-radius: 12px; padding: 12px 16px; }
+  .p-foot { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule); display: grid; gap: 10px; justify-items: start; }
+  .btn.is-done { background: var(--dark); }
+  .p-pn { display: flex; justify-content: space-between; gap: 16px; width: 100%; margin-top: 12px; flex-wrap: wrap; }
+  .p-pn a { color: var(--green-dark); font-weight: 700; padding: 8px 0; }
+  .p-upsell { margin-top: 48px; padding: 24px; border-radius: 20px; background: var(--white); border: 1px solid var(--rule); }
+  .p-upsell .h3 { margin: 0 0 8px; }
+  @media (max-width: 900px) {
+    .player { grid-template-columns: 1fr; padding-top: 16px; }
+    .p-side { display: none; }
+    .p-mobile-nav { display: block; margin-bottom: 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--white); }
+    .p-mobile-nav summary { padding: 14px 16px; font-weight: 700; cursor: pointer; min-height: 48px; }
+    .p-mobile-nav ol { margin: 0; padding: 0 16px 12px 36px; display: grid; gap: 4px; }
+    .p-mobile-nav a { display: block; padding: 8px 0; color: var(--ink); }
+    .p-mobile-nav .locked { color: var(--ink-2); padding: 8px 0; }
+  }
+</style>

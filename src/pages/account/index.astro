@@ -1,0 +1,94 @@
+---
+// "My learning": everything the signed-in person has bought.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { currentUser } from '../../lib/server/auth';
+import { ownedItems } from '../../lib/server/access';
+import { progressFor } from '../../lib/server/courses';
+import { COURSES } from '../../data/courses/meta';
+import { WORKSHOPS } from '../../data/site';
+import { WORKSHOP_VIDEOS } from '../../data/workshop-videos';
+
+const user = await currentUser(Astro.cookies);
+if (!user) return Astro.redirect('/login/?next=/account/');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const items = await ownedItems(user.email);
+const courses = await Promise.all(COURSES.filter((c) => items.has(`course:${c.slug}`)).map(async (c) => ({ c, p: await progressFor(user.id, c.slug) })));
+const workshops = WORKSHOPS.filter((w) => items.has(`workshop:${w.slug}`));
+const empty = !courses.length && !workshops.length;
+---
+<Base title="My learning" description="Your courses and workshops." noindex>
+  <section class="dark-sec grid-bg acc-hero">
+    <div class="wrap">
+      <h1 class="h2">My learning</h1>
+      <p class="muted-dark">Signed in as {user.email}</p>
+    </div>
+  </section>
+  <section class="section wrap">
+    {empty && (
+      <div class="empty">
+        <h2 class="h3">Nothing here yet</h2>
+        <p>Courses and workshops you buy with <strong>{user.email}</strong> appear here straight after payment.</p>
+        <p class="muted">Bought something with a different email? <a href="/login/">Sign in with that email</a>, or send your receipt to <a href="mailto:hello@learnbylunch.com">hello@learnbylunch.com</a> and we'll move it to this account.</p>
+        <a class="btn" href="/learn/">Browse courses and workshops</a>
+      </div>
+    )}
+    {courses.length > 0 && (
+      <>
+        <h2 class="h3">Courses</h2>
+        <div class="acc-grid">
+          {courses.map(({ c, p }) => (
+            <a class="acc-card" href={`/course/${c.slug}/`}>
+              <img src={c.image} alt="" width="640" height="400" loading="lazy" />
+              <span class="acc-body">
+                <strong>{c.short}</strong>
+                <span class="bar" aria-hidden="true"><span style={`width:${p.pct}%`}></span></span>
+                <span class="muted small">{p.pct === 100 ? (p.quiz?.passed_at ? 'Completed · certificate ready' : 'All lessons done · final check next') : p.pct === 0 ? 'Not started' : `${p.pct}% done`}</span>
+                <span class="go">{p.pct === 0 ? 'Start' : p.pct === 100 ? 'Open' : 'Continue'} →</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+    {workshops.length > 0 && (
+      <>
+        <h2 class="h3" style="margin-top:40px">Workshops</h2>
+        <ul class="ws-list">
+          {workshops.map((w) => (
+            <li>
+              <span><strong>{w.title}</strong><span class="muted small">{w.length === 'Recorded' ? 'Self-paced video' : `${w.length} of video`}</span></span>
+              {WORKSHOP_VIDEOS[w.slug]
+                ? <a class="btn" href={WORKSHOP_VIDEOS[w.slug]} target="_blank" rel="noopener">Watch<span class="sr"> {w.title} (opens in a new tab)</span></a>
+                : <span class="muted small">Your video link is on its way by email.</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <div class="acc-foot">
+      <form method="post" action="/logout/"><button class="link-btn" type="submit">Sign out</button></form>
+      <p class="muted small">Want your account and data deleted? Email <a href="mailto:hello@learnbylunch.com">hello@learnbylunch.com</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .acc-hero { padding: clamp(28px, 5vw, 56px) 0; }
+  .acc-hero .h2 { margin: 0 0 6px; }
+  .muted-dark { color: var(--on-dark-2); margin: 0; }
+  .empty { max-width: 620px; display: grid; gap: 10px; justify-items: start; }
+  .empty p, .empty .h3 { margin: 0; }
+  .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 16px; }
+  .acc-card { display: grid; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--white); color: var(--ink); text-decoration: none; }
+  .acc-card:hover { border-color: var(--green); }
+  .acc-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .acc-body { display: grid; gap: 8px; padding: 16px 18px 18px; }
+  .bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--green); }
+  .go { font-weight: 700; color: var(--green-dark); }
+  .ws-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .ws-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); flex-wrap: wrap; }
+  .ws-list li > span { display: grid; gap: 2px; }
+  .acc-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .link-btn { background: none; border: 0; font: 700 16px var(--sans); color: var(--green-dark); text-decoration: underline; cursor: pointer; padding: 10px 0; }
+</style>

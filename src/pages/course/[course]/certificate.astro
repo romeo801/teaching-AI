@@ -1,0 +1,52 @@
+---
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import { courseGate } from '../../../lib/server/gate';
+import { progressFor } from '../../../lib/server/courses';
+const g = await courseGate(Astro);
+if ('notFound' in g) return new Response(null, { status: 404 });
+const { meta, user, owns, slug } = g;
+if (!user) return Astro.redirect(`/login/?next=${encodeURIComponent(`/course/${slug}/certificate/`)}`);
+if (!owns) return Astro.redirect(`/course/${slug}/`);
+const p = await progressFor(user.id, slug);
+if (!p.quiz?.passed_at) return Astro.redirect(`/course/${slug}/quiz/`);
+const date = new Date(p.quiz.passed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const certId = (user.id.slice(0, 8) + slug.slice(0, 4)).toUpperCase();
+---
+<Base title={`Certificate · ${meta.short}`} description="Certificate of completion" noindex>
+  <section class="section wrap cert-wrap">
+    <div class="no-print">
+      <a class="back" href={`/course/${slug}/`}>← Course home</a>
+      {!user.name ? (
+        <form method="post" action="/api/profile/" class="name-form">
+          <label for="name"><strong>Your name as it should appear on the certificate</strong></label>
+          <div><input id="name" name="name" required maxlength="80" autocomplete="name" /><input type="hidden" name="back" value={`/course/${slug}/certificate/`} /><button class="btn" type="submit">Save name</button></div>
+        </form>
+      ) : (
+        <p class="muted">Print it or save it as a PDF from your browser's print menu. <button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p>
+      )}
+    </div>
+    <div class="cert">
+      <p class="cert-brand">Learn by Lunch</p>
+      <p class="cert-k">Certificate of completion</p>
+      <p class="cert-name">{user.name ?? 'Your name'}</p>
+      <p>has completed the hands-on course</p>
+      <p class="cert-course">{meta.title}</p>
+      <p class="cert-meta">Passed the final check on {date} · Certificate {certId}</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .back { font-weight: 700; color: var(--green-dark); display: inline-block; padding: 8px 0; }
+  .name-form { display: grid; gap: 8px; margin: 12px 0 24px; }
+  .name-form div { display: flex; gap: 10px; flex-wrap: wrap; }
+  .name-form input { font: 500 17px var(--sans); min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); flex: 1 1 240px; }
+  .cert { margin-top: 20px; aspect-ratio: 1.414; max-width: 900px; border: 10px solid var(--dark); outline: 2px solid var(--green); outline-offset: -22px; background: var(--white); display: grid; place-content: center; text-align: center; gap: 10px; padding: 40px; }
+  .cert p { margin: 0; }
+  .cert-brand { font: 800 20px var(--head); }
+  .cert-k { letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--green-dark); }
+  .cert-name { font: 800 clamp(28px, 5vw, 48px) var(--head); margin: 10px 0 !important; }
+  .cert-course { font: 700 clamp(18px, 2.4vw, 24px) var(--head); max-width: 30ch; margin: 0 auto !important; }
+  .cert-meta { color: var(--ink-2); font-size: 14px; margin-top: 16px !important; }
+  @media print { header, footer, .no-print, .skip { display: none !important; } .cert { border-width: 8px; max-width: none; } @page { size: A4 landscape; margin: 10mm; } }
+</style>

@@ -1,0 +1,91 @@
+---
+// Renders the blocks of one lesson.
+import type { Block } from '../../data/courses/types';
+import { rich, promptHtml } from '../../lib/rich';
+interface Props { blocks: Block[]; lessonKey: string; done?: string[] }
+const { blocks, lessonKey, done = [] } = Astro.props;
+const fill = (out: string) => out;
+---
+<div class="blocks">
+  {blocks.map((b, i) => {
+    switch (b.t) {
+      case 'p': return <p set:html={rich(b.text)} />;
+      case 'h': return <h2 class="b-h">{b.text}</h2>;
+      case 'list': return b.ordered ? <ol class="b-list">{b.items.map((x) => <li set:html={rich(x)} />)}</ol> : <ul class="b-list">{b.items.map((x) => <li set:html={rich(x)} />)}</ul>;
+      case 'steps': return (
+        <section class="b-steps" data-steps={b.id}>
+          {b.title && <h3 class="b-sub">{b.title}</h3>}
+          <ol>
+            {b.items.map((s) => {
+              const id = `${b.id}.${s.id}`;
+              return (
+                <li>
+                  <label class="step">
+                    <input type="checkbox" data-step={id} checked={done.includes(id)} />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="step-t"><span set:html={rich(s.text)} />{s.detail && <span class="step-d" set:html={rich(s.detail)} />}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      );
+      case 'path': return <p class="b-path"><span class="sr">Where to click: </span>{b.items.map((x, j) => <><span class="crumb-i">{x}</span>{j < b.items.length - 1 && <span class="sep" aria-hidden="true">›</span>}</>)}</p>;
+      case 'prompt': return (
+        <figure class="b-prompt">
+          <div class="b-prompt-h"><figcaption>{b.title}</figcaption><button class="copy" type="button" data-copy={b.text}>Copy</button></div>
+          <p class="ptext" set:html={promptHtml(b.text)} />
+          {b.note && <p class="b-note" set:html={rich(b.note)} />}
+        </figure>
+      );
+      case 'template': return (
+        <section class="b-tpl" data-tpl={`${lessonKey}.${b.id}`} data-output={b.output}>
+          <h3 class="b-sub">{b.title}</h3>
+          <div class="tpl-fields">
+            {b.fields.map((f) => (
+              <label class="tpl-f"><span>{f.label}</span>
+                {f.long ? <textarea data-key={f.key} rows="3" placeholder={f.placeholder}></textarea> : <input type="text" data-key={f.key} placeholder={f.placeholder} />}
+              </label>
+            ))}
+          </div>
+          <div class="tpl-out">
+            <div class="b-prompt-h"><span class="kicker">Your result</span><button class="copy" type="button" data-copy={b.output}>Copy</button></div>
+            <p class="ptext tpl-text" aria-live="polite" set:html={promptHtml(b.output.replace(/\{(\w+)\}/g, (_m, k) => `[${b.fields.find((f) => f.key === k)?.label ?? k}]`))} />
+          </div>
+          <p class="muted small">Saved on this device as you type.</p>
+        </section>
+      );
+      case 'tip': return <aside class:list={['b-tip', b.kind ?? 'tip']}><strong>{b.kind === 'warn' ? 'Watch out' : b.kind === 'win' ? 'Quick win' : 'Tip'}</strong><span set:html={rich(b.text)} /></aside>;
+      case 'compare': return (
+        <div class="b-cmp">
+          <div class="bad"><span class="lbl">{b.badLabel ?? 'Weak'}</span><p set:html={rich(b.bad)} /></div>
+          <div class="good"><span class="lbl">{b.goodLabel ?? 'Strong'}</span><p set:html={rich(b.good)} /></div>
+        </div>
+      );
+      case 'table': return (
+        <div class="b-table" role="region" aria-label="Table" tabindex="0"><table><thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td set:html={rich(c)} />)}</tr>)}</tbody></table></div>
+      );
+      case 'check': return (
+        <section class="b-check" data-check data-answer={b.answer}>
+          <h3 class="b-sub">Quick check</h3>
+          <p class="q" id={`q-${lessonKey}-${i}`}>{b.q}</p>
+          <div class="opts" role="group" aria-labelledby={`q-${lessonKey}-${i}`}>
+            {b.options.map((o, j) => <button type="button" class="opt" data-i={j}>{o}</button>)}
+          </div>
+          <p class="why" hidden aria-live="polite"><strong class="res"></strong> <span set:html={rich(b.why)} /></p>
+        </section>
+      );
+      case 'fix': return (
+        <section class="b-fix"><h3 class="b-sub">Stuck? Quick fixes</h3>
+          {b.items.map((x) => <details><summary>{x.problem}</summary><p set:html={rich(x.fix)} /></details>)}
+        </section>
+      );
+      case 'task': return (
+        <section class="b-task"><span class="kicker">Your turn</span><h3 class="b-sub">{b.title}</h3><p set:html={rich(b.text)} />
+          <p class="done-line"><strong>You're done when:</strong> <span set:html={rich(b.done)} /></p></section>
+      );
+    }
+  })}
+</div>

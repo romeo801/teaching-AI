@@ -1,0 +1,102 @@
+---
+// Course home: progress, lessons, workbook, quiz and certificate.
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import Buy from '../../../components/Buy.astro';
+import { courseGate } from '../../../lib/server/gate';
+import { progressFor } from '../../../lib/server/courses';
+
+const g = await courseGate(Astro);
+if ('notFound' in g) return new Response(null, { status: 404 });
+const { course, meta, user, owns, slug } = g;
+if (!user) return Astro.redirect(`/login/?reason=course&next=${encodeURIComponent(`/course/${slug}/`)}`);
+const p = owns ? await progressFor(user.id, slug) : null;
+const next = p ? course.lessons.find((l) => !p.done.has(l.slug)) : null;
+const allDone = p && !next;
+const free = course.lessons.find((l) => l.free);
+const totalMin = course.lessons.reduce((s, l) => s + l.minutes, 0);
+---
+<Base title={meta.short} description={meta.promise} noindex>
+  <section class="dark-sec grid-bg c-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/account/">My learning</a></nav>
+      <h1 class="h2">{meta.title}</h1>
+      <p class="lead">{meta.promise}</p>
+      {owns && p ? (
+        <div class="c-progress">
+          <div class="bar" role="progressbar" aria-label="Course progress" aria-valuenow={p.pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${p.pct}%`}></span></div>
+          <p>{p.pct}% done · {course.lessons.length} lessons · about {Math.round(totalMin / 5) * 5} minutes</p>
+          <a class="btn" href={`/course/${slug}/${(next ?? course.lessons[0]).slug}/`}>{p.pct === 0 ? 'Start the course' : allDone ? 'Review the lessons' : 'Continue where you left off'} <span aria-hidden="true">→</span></a>
+        </div>
+      ) : null}
+    </div>
+  </section>
+
+  {owns && p ? (
+    <section class="section wrap c-grid">
+      <div>
+        <h2 class="h3">Before you start</h2>
+        <p>{course.welcome}</p>
+        <ul class="ticks small-ticks">{course.before.map((x) => <li>{x}</li>)}</ul>
+        <h2 class="h3" style="margin-top:32px">Lessons</h2>
+        <ol class="c-lessons">
+          {course.lessons.map((l, i) => (
+            <li class:list={{ done: p.done.has(l.slug) }}>
+              <a href={`/course/${slug}/${l.slug}/`}>
+                <span class="n" aria-hidden="true">{p.done.has(l.slug) ? '✓' : i + 1}</span>
+                <span class="t"><strong>{l.title}</strong><span class="muted small">{l.minutes} min{p.done.has(l.slug) ? ' · done' : ''}</span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <aside class="c-side">
+        <div class="c-card">
+          <h2 class="h3">Your workbook</h2>
+          <p class="muted">Every template, checklist and prompt from the course in one PDF.</p>
+          <a class="btn ghost" href={`/api/workbook/${slug}/`} download>Download the PDF workbook</a>
+        </div>
+        <div class="c-card">
+          <h2 class="h3">Final check</h2>
+          {p.quiz?.passed_at
+            ? <><p>Passed with {p.quiz.score}/{p.quiz.total}. Well done.</p><a class="btn ghost" href={`/course/${slug}/certificate/`}>View your certificate</a></>
+            : <><p class="muted">{course.quiz.length} questions. Pass with {Math.ceil(course.quiz.length * 0.75)} correct to get your certificate.{p.quiz ? ` Best so far: ${p.quiz.score}/${p.quiz.total}.` : ''}</p><a class="btn ghost" href={`/course/${slug}/quiz/`}>{p.quiz ? 'Try again' : 'Take the final check'}</a></>}
+        </div>
+        <div class="c-card">
+          <h2 class="h3">Need help?</h2>
+          <p class="muted">Something not working or a tool looks different? Email <a href="mailto:hello@learnbylunch.com">hello@learnbylunch.com</a> and we'll reply within 2 working days.</p>
+        </div>
+      </aside>
+    </section>
+  ) : (
+    <section class="section wrap c-grid">
+      <div>
+        <h2 class="h3">This course isn't in your account yet</h2>
+        <p>You're signed in as <strong>{user.email}</strong>. If you bought it with another email, <a href="/login/" >sign in with that one</a>, or email us your receipt and we'll move it.</p>
+        {free && <p><a class="btn ghost" href={`/course/${slug}/${free.slug}/`}>Try the free first lesson</a></p>}
+      </div>
+      <aside class="c-side"><div class="c-card"><h2 class="h3">Get the full course</h2><p class="muted">{meta.outcome}. {course.lessons.length} lessons, PDF workbook, certificate.</p><Buy slug={`course-${slug}`} price={meta.price} /></div></aside>
+    </section>
+  )}
+</Base>
+<style>
+  .c-hero { padding: clamp(28px, 5vw, 56px) 0 clamp(36px, 5vw, 56px); }
+  .c-hero .h2 { margin: 6px 0 12px; max-width: 24ch; }
+  .crumb a { color: var(--on-dark-2); font-weight: 700; display: inline-block; padding: 10px 0; }
+  .c-progress { margin-top: 22px; display: grid; gap: 10px; justify-items: start; }
+  .c-progress p { margin: 0; color: var(--on-dark-2); }
+  .bar { width: min(420px, 100%); height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--mint); border-radius: 99px; }
+  .c-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 860px) { .c-grid { grid-template-columns: 1fr; } }
+  .c-lessons { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .c-lessons a { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); color: var(--ink); text-decoration: none; }
+  .c-lessons a:hover { border-color: var(--green); }
+  .c-lessons .n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--paper-2); }
+  .c-lessons .done .n { background: var(--green); color: #fff; }
+  .c-lessons .t { display: grid; gap: 2px; }
+  .c-side { display: grid; gap: 16px; }
+  .c-card { background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; display: grid; gap: 10px; justify-items: start; }
+  .c-card .h3, .c-card p { margin: 0; }
+  .btn.ghost { background: transparent; color: var(--green-dark); border: 2px solid var(--green-dark); }
+</style>

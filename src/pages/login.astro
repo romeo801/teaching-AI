@@ -1,0 +1,85 @@
+---
+// Sign in or create an account: enter your email, get a one-time link.
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import { currentUser, createLoginLink, normEmail, validEmail, safeNext, LINK_MINUTES } from '../lib/server/auth';
+import { rateLimit } from '../lib/server/db';
+import { sendEmail, signInEmail } from '../lib/server/email';
+import { env } from '../lib/server/env';
+import { clientIp } from '../lib/server/http';
+
+const url = new URL(Astro.request.url);
+const next = safeNext(url.searchParams.get('next'));
+const user = await currentUser(Astro.cookies);
+if (user && Astro.request.method === 'GET') return Astro.redirect(next);
+
+let state: 'form' | 'sent' = 'form';
+let error = '';
+let email = url.searchParams.get('email') ?? '';
+let devLink = '';
+const reason = url.searchParams.get('reason');
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  email = normEmail(String(form.get('email') ?? ''));
+  const postNext = safeNext(String(form.get('next') ?? ''));
+  if (!validEmail(email)) {
+    error = 'Please enter a valid email address, like name@example.com.';
+  } else if (!(await rateLimit(`login:${email}`, 5, 3_600_000)) || !(await rateLimit(`login-ip:${clientIp(Astro.request)}`, 30, 3_600_000))) {
+    error = 'Too many sign-in links were requested. Please wait a few minutes and try again, or use the last link we sent.';
+  } else {
+    const link = await createLoginLink(email, postNext);
+    const m = signInEmail(link);
+    await sendEmail(email, m.subject, m.html, m.text);
+    if (env.DEV_SHOW_LINK === '1' && ['localhost', '127.0.0.1'].includes(url.hostname)) devLink = link.replace(env.SITE_URL, url.origin);
+    state = 'sent';
+  }
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<Base title="Sign in" description="Sign in to Learn by Lunch to open your courses and workshops. We email you a one-time link, no password needed." noindex>
+  <section class="auth wrap">
+    <div class="auth-card">
+      {state === 'form' ? (
+        <>
+          <h1 class="h2">Sign in or create your account</h1>
+          <p class="muted">Enter your email and we'll send you a link to sign in. No password needed. New here? The same link creates your account.</p>
+          {reason === 'course' && <p class="note">Sign in with the email you used at checkout to open your course.</p>}
+          {reason === 'expired' && <p class="note">That link has expired or was already used. Enter your email for a fresh one.</p>}
+          <form method="post" class="auth-form" novalidate>
+            <input type="hidden" name="next" value={next} />
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required value={email} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'email-err' : 'email-help'} />
+            {error ? <p id="email-err" class="err" role="alert">{error}</p> : <p id="email-help" class="muted small">Bought a course? Use the email from your receipt.</p>}
+            <button class="btn" type="submit">Email me a sign-in link</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <h1 class="h2">Check your inbox</h1>
+          <p>We sent a sign-in link to <strong>{email}</strong>. It works once and expires in {LINK_MINUTES} minutes.</p>
+          <ul class="ticks small-ticks">
+            <li>Can't find it? Look in spam or promotions. It comes from {env.EMAIL_FROM.replace(/.*</, '').replace('>', '')}.</li>
+            <li>Open the link on any device. You'll stay signed in for 30 days.</li>
+          </ul>
+          {devLink && <p class="note">Local test only: <a href={devLink} id="dev-link">open the sign-in link</a></p>}
+          <form method="post" style="margin-top:18px"><input type="hidden" name="email" value={email} /><input type="hidden" name="next" value={next} /><button class="btn ghost" type="submit">Send it again</button></form>
+          <p class="muted small" style="margin-top:14px"><a href={`/login/?next=${encodeURIComponent(next)}`}>Use a different email</a></p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .auth { padding: clamp(40px, 8vw, 96px) var(--pad); display: grid; place-items: center; }
+  .auth-card { width: 100%; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); }
+  .auth-card .h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 34px); }
+  .auth-form { display: grid; gap: 10px; margin-top: 22px; }
+  .auth-form label { font-weight: 700; }
+  .auth-form input { font: 500 17px var(--sans); min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); background: var(--white); color: var(--ink); }
+  .auth-form input:focus { outline: 3px solid var(--green); outline-offset: 1px; }
+  .auth-form .btn { margin-top: 6px; justify-content: center; }
+  .err { color: #a3261b; font-weight: 600; margin: 0; }
+  .note { background: var(--paper-2); border-radius: 12px; padding: 12px 14px; font-weight: 600; }
+  .btn.ghost { background: transparent; color: var(--green-dark); border: 2px solid var(--green-dark); }
+</style>

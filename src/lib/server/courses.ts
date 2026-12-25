@@ -1,0 +1,22 @@
+// Course content (server only). Never import this from a prerendered page.
+import type { Course } from '../../data/courses/types';
+import { course as videoAds } from '../../data/courses/ai-video-ads';
+import { course as claudeCode } from '../../data/courses/claude-code-for-non-coders';
+import { course as agent } from '../../data/courses/first-ai-agent';
+import { course as chatbot } from '../../data/courses/website-ai-chatbot';
+import { db, ensureSchema } from './db';
+
+export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot].map((c) => [c.slug, c]));
+export const PASS = 0.75;
+
+export async function progressFor(userId: string, course: string) {
+  await ensureSchema();
+  const { results } = await db().prepare('SELECT lesson, steps, done_at FROM progress WHERE user_id = ? AND course = ?').bind(userId, course).all<{ lesson: string; steps: string | null; done_at: number | null }>();
+  const done = new Set(results.filter((r) => r.done_at).map((r) => r.lesson));
+  const steps: Record<string, string[]> = {};
+  for (const r of results) steps[r.lesson] = r.steps ? JSON.parse(r.steps) : [];
+  const quiz = await db().prepare('SELECT score, total, passed_at FROM quiz_results WHERE user_id = ? AND course = ?').bind(userId, course).first<{ score: number; total: number; passed_at: number | null }>();
+  const c = CONTENT[course];
+  const pct = c ? Math.round((c.lessons.filter((l) => done.has(l.slug)).length / c.lessons.length) * 100) : 0;
+  return { done, steps, quiz, pct };
+}

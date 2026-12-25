@@ -1,17 +1,15 @@
 {
-  // Cloudflare Workers static-assets settings: serve the built site from ./dist
   "name": "teaching-ai",
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-17",
-  // Public address: teaching-ai.<account>.workers.dev (until a custom domain is added)
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  // Custom domain (bought in this Cloudflare account): connected on every deploy
   "routes": [
     { "pattern": "learnbylunch.com", "custom_domain": true },
     { "pattern": "www.learnbylunch.com", "custom_domain": true }
   ],
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  // Database for accounts, purchases and course progress. Created automatically on first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "learnbylunch" }],
+  "vars": { "SITE_URL": "https://learnbylunch.com", "EMAIL_FROM": "Learn by Lunch <hello@learnbylunch.com>" }
 }

@@ -1,0 +1,85 @@
+---
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import { courseGate } from '../../../lib/server/gate';
+import { progressFor } from '../../../lib/server/courses';
+const g = await courseGate(Astro);
+if ('notFound' in g) return new Response(null, { status: 404 });
+const { course, meta, user, owns, slug } = g;
+if (!user) return Astro.redirect(`/login/?reason=course&next=${encodeURIComponent(`/course/${slug}/quiz/`)}`);
+if (!owns) return Astro.redirect(`/course/${slug}/`);
+const p = await progressFor(user.id, slug);
+const need = Math.ceil(course.quiz.length * 0.75);
+---
+<Base title={`Final check · ${meta.short}`} description="Final check" noindex>
+  <section class="section wrap quiz-wrap" data-course={slug}>
+    <a class="back" href={`/course/${slug}/`}>← Course home</a>
+    <h1 class="h2">Final check: {meta.short}</h1>
+    <p class="muted">{course.quiz.length} questions about the course. Get {need} right to pass and unlock your certificate. You can retake it as often as you like.{p.pct < 100 ? ' Tip: finish the lessons first.' : ''}</p>
+    <form id="quiz" novalidate>
+      {course.quiz.map((q, i) => (
+        <fieldset class="qz" data-q={i}>
+          <legend><span class="qn">{i + 1}.</span> {q.q}</legend>
+          {q.options.map((o, j) => <label class="qo"><input type="radio" name={`q${i}`} value={j} required /> <span>{o}</span></label>)}
+          <p class="qwhy" hidden aria-live="polite"></p>
+        </fieldset>
+      ))}
+      <p class="err" id="qerr" role="alert" hidden>Please answer every question first.</p>
+      <button class="btn" type="submit">Check my answers</button>
+    </form>
+    <div id="result" class="qres" hidden tabindex="-1"></div>
+    <noscript><p class="err">The final check needs JavaScript switched on.</p></noscript>
+  </section>
+</Base>
+<script>
+  const wrap = document.querySelector<HTMLElement>('.quiz-wrap')!;
+  const form = document.querySelector<HTMLFormElement>('#quiz')!;
+  const res = document.querySelector<HTMLElement>('#result')!;
+  const err = document.querySelector<HTMLElement>('#qerr')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sets = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    const answers = sets.map((s) => s.querySelector<HTMLInputElement>('input:checked')?.value);
+    if (answers.some((a) => a === undefined)) { err.hidden = false; sets.find((s, i) => answers[i] === undefined)?.querySelector('input')?.focus(); return; }
+    err.hidden = true;
+    const btn = form.querySelector('button')!; btn.disabled = true; btn.textContent = 'Checking…';
+    const r = await fetch('/api/quiz/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: wrap.dataset.course, answers: answers.map(Number) }) });
+    btn.disabled = false; btn.textContent = 'Check my answers';
+    if (!r.ok) { err.textContent = 'Something went wrong. Please try again.'; err.hidden = false; return; }
+    const data = await r.json();
+    data.results.forEach((x: { correct: boolean; answer: number; why: string }, i: number) => {
+      const s = sets[i];
+      s.classList.toggle('ok', x.correct); s.classList.toggle('bad', !x.correct);
+      s.querySelectorAll('label').forEach((l, j) => l.classList.toggle('right', j === x.answer));
+      const w = s.querySelector<HTMLElement>('.qwhy')!; w.hidden = false;
+      w.textContent = (x.correct ? 'Correct. ' : 'Not quite. ') + x.why;
+    });
+    const c = wrap.dataset.course;
+    res.hidden = false;
+    res.className = 'qres ' + (data.passed ? 'pass' : 'fail');
+    res.innerHTML = data.passed
+      ? `<h2 class="h3">You passed: ${data.score}/${data.total}</h2><p>Your certificate is ready.</p><a class="btn" href="/course/${c}/certificate/">Get your certificate →</a>`
+      : `<h2 class="h3">${data.score}/${data.total}: almost there</h2><p>Read the explanations above, then try again. You need ${Math.ceil(data.total * 0.75)} correct.</p><button class="btn" type="button" id="again">Try again</button>`;
+    res.focus();
+    res.querySelector('#again')?.addEventListener('click', () => { form.reset(); sets.forEach((s) => { s.classList.remove('ok', 'bad'); s.querySelector<HTMLElement>('.qwhy')!.hidden = true; s.querySelectorAll('label').forEach((l) => l.classList.remove('right')); }); res.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  });
+</script>
+<style>
+  .quiz-wrap { max-width: 780px; }
+  .back { font-weight: 700; color: var(--green-dark); display: inline-block; padding: 8px 0; }
+  .qz { border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; margin: 18px 0 0; background: var(--white); }
+  .qz legend { font-weight: 700; font-size: 18px; padding: 0 6px; }
+  .qo { display: flex; gap: 12px; align-items: flex-start; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
+  .qo:hover { background: var(--paper-2); }
+  .qo input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+  .qz.ok { border-color: var(--green); }
+  .qz.bad { border-color: #a3261b; }
+  .qo.right span { font-weight: 700; color: var(--green-dark); }
+  .qwhy { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--paper-2); }
+  #quiz .btn { margin-top: 24px; }
+  .err { color: #a3261b; font-weight: 600; }
+  .qres { margin-top: 28px; padding: 22px; border-radius: 18px; }
+  .qres.pass { background: #e3f4e9; }
+  .qres.fail { background: var(--paper-2); }
+  .qres .h3 { margin: 0 0 8px; }
+</style>

@@ -89,9 +89,12 @@ const fill = (out: string) => out;
       case 'flow': return (
         <ol class="b-flow">{b.items.map((x, j) => <li><span class="n" aria-hidden="true">{j + 1}</span><strong>{x.title}</strong><span set:html={rich(x.text)} /></li>)}</ol>
       );
-      case 'img': return COURSE_IMAGES[`${course}/${b.id}`] ? (
-        <figure class="b-img"><img src={`/img/course/${course}/${b.id}.${COURSE_IMAGES[`${course}/${b.id}`]}`} alt={b.alt} loading="lazy" />{b.caption && <figcaption set:html={rich(b.caption)} />}</figure>
-      ) : null;
+      case 'img': {
+        const im = COURSE_IMAGES[`${course}/${b.id}`];
+        return im ? (
+          <figure class="b-img"><img src={`/img/course/${course}/${b.id}.${im.ext}`} width={im.w} height={im.h} alt={b.alt} loading="lazy" decoding="async" />{b.caption && <figcaption set:html={rich(b.caption)} />}</figure>
+        ) : null;
+      }
       case 'task': return (
         <section class="b-task"><span class="kicker">Your turn</span><h3 class="b-sub">{b.title}</h3><p set:html={rich(b.text)} />
           <p class="done-line"><strong>You're done when:</strong> <span set:html={rich(b.done)} /></p></section>

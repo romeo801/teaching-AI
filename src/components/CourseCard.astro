@@ -11,6 +11,6 @@ const { c, lessons } = Astro.props;
     <h3 class="h3">{c.title}</h3>
     <p>{c.promise}</p>
     <span class="tags">{c.tools.map((t) => <span>{t}</span>)}</span>
-    <div class="meta"><span class="muted">About {Math.round(c.minutes / 60 * 2) / 2} h · PDF workbook</span><strong>{eur(c.price)}</strong></div>
+    <div class="meta"><span class="muted">About {Math.round(c.minutes / 60 * 2) / 2} h · interactive lessons</span><strong>{eur(c.price)}</strong></div>
   </div>
 </a>

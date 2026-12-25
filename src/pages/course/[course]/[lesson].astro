@@ -45,6 +45,7 @@ const isDone = !!p?.done.has(lesson.slug);
     </aside>
 
     <article class="p-main">
+      <p class="print-note">Learn by Lunch courses are read online in your account at learnbylunch.com and can't be printed.</p>
       <details class="p-mobile-nav">
         <summary>Lesson {idx + 1} of {course.lessons.length}{p ? ` · ${p.pct}% done` : ''}</summary>
         <ol>{course.lessons.map((l, i) => (!owns && !l.free) ? <li class="locked">🔒 {l.title}</li> : <li><a href={`/course/${slug}/${l.slug}/`} aria-current={i === idx ? 'page' : undefined}>{p?.done.has(l.slug) ? '✓ ' : ''}{l.title}</a></li>)}</ol>
@@ -71,7 +72,7 @@ const isDone = !!p?.done.has(lesson.slug);
       ) : (
         <footer class="p-upsell">
           <h2 class="h3">Liked this lesson? Get the whole course.</h2>
-          <p class="muted">{course.lessons.length} lessons, every template, the PDF workbook and a certificate. Finish with: {meta.outcome.toLowerCase()}.</p>
+          <p class="muted">{course.lessons.length} lessons, every template and checklist, and a certificate. Finish with: {meta.outcome.toLowerCase()}.</p>
           <Buy slug={`course-${slug}`} price={meta.price} />
           {!user && <p class="muted small">Already bought it? <a href={`/login/?next=${encodeURIComponent(here)}`}>Sign in</a></p>}
         </footer>

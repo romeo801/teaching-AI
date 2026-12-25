@@ -393,3 +393,10 @@ main:has(> section:last-child .dark-sec) + .site-foot { margin-top: 0; }
 .b-task .b-sub { margin-top: 6px; }
 .b-task p { margin: 0 0 10px; }
 .b-task .done-line { margin: 0; padding-top: 10px; border-top: 1px dashed var(--rule); font-size: 16px; }
+
+/* Courses are read online only: printing a lesson shows a notice instead of the content. */
+.print-note { display: none; }
+@media print {
+  .player .p-main > *, .player .p-side, .quiz-wrap > *, .site-head, .site-foot { display: none !important; }
+  .player .p-main > .print-note, .quiz-wrap > .print-note { display: block !important; font: 600 16pt/1.5 var(--sans); padding: 40mm 10mm; text-align: center; }
+}

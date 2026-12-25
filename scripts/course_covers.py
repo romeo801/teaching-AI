@@ -25,7 +25,7 @@ h1{{position:absolute;left:90px;top:470px;margin:0;color:#efe9e1;font:800 88px/1
 .b{{position:absolute;left:90px;top:80px;color:#efe9e1;font:800 30px IT}}
 .n{{position:absolute;left:90px;bottom:60px;color:#b9afa3;font-size:22px}}
 </style></head><body><div class="grid"></div><div class="glow"></div><div class="ring"></div><div class="sun"></div>
-<svg class="icon" viewBox="0 0 200 200">{icon}</svg><div class="b">Learn by Lunch</div><div class="k">Hands-on course</div><h1>{name}</h1><div class="n">No. {num:02d} · interactive lessons + PDF workbook</div></body></html>"""
+<svg class="icon" viewBox="0 0 200 200">{icon}</svg><div class="b">Learn by Lunch</div><div class="k">Hands-on course</div><h1>{name}</h1><div class="n">No. {num:02d} · interactive lessons · read online</div></body></html>"""
 out = ROOT / 'public/img/c'; out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 800})

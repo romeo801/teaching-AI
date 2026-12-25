@@ -1,5 +1,5 @@
 ---
-// Course home: progress, lessons, workbook, quiz and certificate.
+// Course home: progress, lessons, quiz and certificate.
 export const prerender = false;
 import Base from '../../../layouts/Base.astro';
 import Buy from '../../../components/Buy.astro';
@@ -52,11 +52,6 @@ const totalMin = course.lessons.reduce((s, l) => s + l.minutes, 0);
       </div>
       <aside class="c-side">
         <div class="c-card">
-          <h2 class="h3">Your workbook</h2>
-          <p class="muted">Every template, checklist and prompt from the course in one PDF.</p>
-          <a class="btn ghost" href={`/api/workbook/${slug}/`} download>Download the PDF workbook</a>
-        </div>
-        <div class="c-card">
           <h2 class="h3">Final check</h2>
           {p.quiz?.passed_at
             ? <><p>Passed with {p.quiz.score}/{p.quiz.total}. Well done.</p><a class="btn ghost" href={`/course/${slug}/certificate/`}>View your certificate</a></>
@@ -75,7 +70,7 @@ const totalMin = course.lessons.reduce((s, l) => s + l.minutes, 0);
         <p>You're signed in as <strong>{user.email}</strong>. If you bought it with another email, <a href="/login/" >sign in with that one</a>, or email us your receipt and we'll move it.</p>
         {free && <p><a class="btn ghost" href={`/course/${slug}/${free.slug}/`}>Try the free first lesson</a></p>}
       </div>
-      <aside class="c-side"><div class="c-card"><h2 class="h3">Get the full course</h2><p class="muted">{meta.outcome}. {course.lessons.length} lessons, PDF workbook, certificate.</p><Buy slug={`course-${slug}`} price={meta.price} /></div></aside>
+      <aside class="c-side"><div class="c-card"><h2 class="h3">Get the full course</h2><p class="muted">{meta.outcome}. {course.lessons.length} lessons with templates and checklists, and a certificate.</p><Buy slug={`course-${slug}`} price={meta.price} /></div></aside>
     </section>
   )}
 </Base>

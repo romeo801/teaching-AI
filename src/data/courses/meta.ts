@@ -48,7 +48,7 @@ export const COURSES: CourseMeta[] = [
 export const PACK = {
   slug: 'ai-builder-pack', title: 'AI Builder Pack: all 4 hands-on courses', price: 139,
   courses: COURSES.map((c) => c.slug),
-  promise: 'Video ads, your own website, your first AI agent and a website chatbot. Four finished results, with every workbook and template.',
+  promise: 'Video ads, your own website, your first AI agent and a website chatbot. Four finished results, with every template and checklist.',
 };
 
 export const COURSE_BY_SLUG = Object.fromEntries(COURSES.map((c) => [c.slug, c]));

@@ -18,7 +18,7 @@ import { OUTLINE } from '../../lib/outline';
   </div></section>
   <section class="section wrap" id="courses">
     <h2 class="h2 reveal" style="margin-bottom:8px">New: hands-on courses</h2>
-    <p class="muted reveal" style="margin-bottom:28px">Interactive lessons with checklists, worksheets and a PDF workbook. Free first lesson in each. <a href="/courses/">All courses</a></p>
+    <p class="muted reveal" style="margin-bottom:28px">Interactive lessons with checklists, worksheets and copy-ready prompts. Free first lesson in each. <a href="/courses/">All courses</a></p>
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
   </section>
   {Object.entries(GOALS).map(([g, label]) => (

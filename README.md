@@ -40,7 +40,6 @@ The site is static except for these server pages (Cloudflare Worker + D1 databas
 | `/auth/verify/` | The emailed link lands here; one button press finishes sign-in |
 | `/account/` | "My learning": everything bought with the signed-in email |
 | `/course/<slug>/…` | Course home, lessons, final check, certificate (buyers only; lesson 1 is a free preview) |
-| `/api/workbook/<slug>/` | PDF workbook download (buyers only) |
 | `/api/stripe/webhook/` | Stripe tells us about payments and refunds here |
 
 Access is based on email: a purchase made with `name@example.com` appears for whoever signs in with that email.
@@ -77,12 +76,7 @@ Logged-in buyers get their email prefilled at Stripe checkout so purchases land 
 
 ### Changing course content
 
-Lessons live in `src/data/courses/<slug>.ts` (blocks are typed in `types.ts`). After editing, rebuild the PDF workbooks:
-
-```
-node --experimental-strip-types scripts/export-courses.mts > /tmp/courses.json
-python3 scripts/workbooks.py /tmp/courses.json
-```
+Lessons live in `src/data/courses/<slug>.ts` (blocks are typed in `types.ts`). Courses are read online only: there is no download, and printing a lesson prints a notice instead of the content.
 
 ### Local testing
 

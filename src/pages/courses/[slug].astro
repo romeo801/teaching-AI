@@ -20,6 +20,7 @@ const faq: [string, string][] = [
   ['Do I need any experience?', 'No. Every step is explained in plain English, with fixes for the most common problems. If you can use email and a web browser, you can do this course.'],
   ['What else will I need to pay for?', `The course uses ${c.tools.join(', ')}. Each lesson says which tool is free and which needs a paid plan, so there are no surprises. Check current prices before you subscribe to anything.`],
   ['How do I get access?', 'Straight after payment we email you a link that opens the course. Later you sign in at learnbylunch.com with the same email address, on any device. No password needed.'],
+  ['Can I download the course?', 'No. The course is read online in your account, on any device, whenever you like. You can copy each prompt and template into your own tools with one click, and your worksheet answers and progress are saved as you go.'],
   ['Can I try it first?', `Yes. Lesson 1, "${free.title}", is free to read without buying or signing up.`],
   ['What happens when the tools change?', 'AI tools change their menus often. We update the lessons when they do, and each lesson teaches the method, so it still works when a button moves.'],
   ['Can I get a refund?', 'The course is digital content, so purchases are final once you open the paid lessons, unless something is technically wrong and we can\'t fix it. That\'s why lesson 1 is free: try it before you buy.'],
@@ -37,7 +38,7 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: c.short, item: `${origin}/courses/${c.slug}/` }] },
 ];
 ---
-<Base title={c.title.length > 60 ? `${c.short}: hands-on course` : c.title} description={`${c.short}: ${c.outcome.charAt(0).toLowerCase() + c.outcome.slice(1)} in about ${Math.round(total / 60 * 2) / 2} hours. Interactive lessons, PDF workbook and a free first lesson.`} image={c.image} schema={schema}>
+<Base title={c.title.length > 60 ? `${c.short}: hands-on course` : c.title} description={`${c.short}: ${c.outcome.charAt(0).toLowerCase() + c.outcome.slice(1)} in about ${Math.round(total / 60 * 2) / 2} hours. Interactive lessons, templates and a free first lesson.`} image={c.image} schema={schema}>
   <section class="dark-sec grid-bg cs-hero">
     <div class="glow g1"></div>
     <div class="wrap cs-grid">
@@ -67,7 +68,6 @@ const schema = [
         <li>{o.lessons.length} short lessons you can finish in one sitting each</li>
         <li>Checklists that save your progress, on any device</li>
         <li>Copy-ready prompts and worksheets that fill in as you type</li>
-        <li>A PDF workbook with every template and checklist</li>
         <li>Quick fixes for the most common problems in every lesson</li>
         <li>A final check and a certificate of completion</li>
       </ul>

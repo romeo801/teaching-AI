@@ -13,6 +13,7 @@ const need = Math.ceil(course.quiz.length * 0.75);
 ---
 <Base title={`Final check · ${meta.short}`} description="Final check" noindex>
   <section class="section wrap quiz-wrap" data-course={slug}>
+    <p class="print-note">Learn by Lunch courses are read online in your account at learnbylunch.com and can't be printed.</p>
     <a class="back" href={`/course/${slug}/`}>← Course home</a>
     <h1 class="h2">Final check: {meta.short}</h1>
     <p class="muted">{course.quiz.length} questions about the course. Get {need} right to pass and unlock your certificate. You can retake it as often as you like.{p.pct < 100 ? ' Tip: finish the lessons first.' : ''}</p>

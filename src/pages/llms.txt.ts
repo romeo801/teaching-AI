@@ -29,7 +29,7 @@ ${COLLECTIONS.map((c) => `- [${c.keyword}](${o}/${c.slug}/): ${c.answer}`).join(
 ### Prompts
 ${PROMPTS.map((p) => `- [${kw(p)}](${o}/prompts/${p.slug}/) (${FIELDS[p.field]}, ${p.group}): ${p.summary}`).join('\n')}
 
-## Hands-on courses (interactive, written, with PDF workbook)
+## Hands-on courses (interactive, written, read online)
 ${COURSES.map((c) => `- [${c.title}](${o}/courses/${c.slug}/): ${c.promise} €${c.price}.`).join('\n')}
 
 ## For companies

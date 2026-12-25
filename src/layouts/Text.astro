@@ -1,9 +1,9 @@
 ---
 import Base from './Base.astro';
-interface Props { title: string; kicker?: string; description?: string }
-const { title, kicker, description } = Astro.props;
+interface Props { title: string; kicker?: string; description?: string; noindex?: boolean }
+const { title, kicker, description, noindex } = Astro.props;
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} noindex={noindex}>
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
     {kicker && <p class="kicker reveal">{kicker}</p>}
     <h1 class="display reveal" style="margin:16px 0 clamp(32px,5vw,64px);font-size:clamp(40px,6vw,88px)">{title}</h1>

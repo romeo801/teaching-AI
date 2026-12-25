@@ -11,7 +11,7 @@ const items: [string, string][] = [
   ['Can I get an invoice for my company?', `Yes. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a> with your company name and VAT number.`],
 ];
 ---
-<Base title="Help" description="Answers about access, payment and invoices.">
+<Base title="Help" description="Help with Learn by Lunch workshops: getting access after payment, paying with card or Apple Pay, company invoices and contact." schema={[{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) }]}>
   <section class="wrap faq-wrap" style="padding-top:clamp(32px,6vw,80px)">
     <div><p class="kicker">Help</p><h1 class="display" style="margin:16px 0 20px;font-size:clamp(40px,6vw,88px)">How can we help?</h1><p class="lead">Can't find your answer? Email <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>. We reply within one working day.</p></div>
     <Faq items={items} />

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES } from '../../data/guides';
+---
+<Base title="Free AI guides" description="Short, practical guides to AI tools: product photos, ChatGPT and Claude, consistent characters and more.">
+  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
+    <div class="glow g1"></div>
+    <div class="wrap">
+      <p class="kicker reveal">Free guides</p>
+      <h1 class="display reveal" style="margin:16px 0 24px">Answers, <span class="acc">step by step</span></h1>
+      <p class="lead reveal">Short guides to the questions people ask most about AI tools.</p>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="list">
+      {GUIDES.map((g) => (
+        <a class="g reveal" href={`/guides/${g.slug}/`}>
+          <h2 class="h3">{g.title}</h2>
+          <p class="muted">{g.description}</p>
+          <span class="link">Read the guide</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .list { grid-template-columns: 1fr; } }
+  .g { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: var(--r); background: var(--white); border: 1px solid var(--rule); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+  .g:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(31,26,22,.35); }
+  .g p { margin: 0; }
+</style>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import Card from '../../components/Card.astro';
 import Faq from '../../components/Faq.astro';
-import { WORKSHOPS, BUNDLES, BY_SLUG, GUARANTEE_DAYS, PAYMENT_LINKS, eur, bundleWorth, lengthLabel, type Workshop } from '../../data/site';
+import { SITE, WORKSHOPS, BUNDLES, BY_SLUG, GUARANTEE_DAYS, PAYMENT_LINKS, eur, bundleWorth, lengthLabel, type Workshop } from '../../data/site';
 
 export function getStaticPaths() { return WORKSHOPS.map((w) => ({ params: { slug: w.slug }, props: { w } })); }
 const { w } = Astro.props as { w: Workshop };
@@ -17,9 +17,26 @@ const faq: [string, string][] = [
   ...(GUARANTEE_DAYS > 0 ? [['What if it isn\'t for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full.`] as [string, string]] : []),
 ];
 const href = PAYMENT_LINKS[w.slug];
+const origin = `https://${SITE.domain}`;
+const hours = w.length === 'Recorded' ? 2 : parseFloat(w.length);
+const workload = `PT${Math.floor(hours)}H${hours % 1 ? Math.round((hours % 1) * 60) + 'M' : ''}`;
+const url = `${origin}/learn/${w.slug}/`;
+const desc = `${w.promise} ${lengthLabel(w)}, ${w.level.toLowerCase()} level. ${w.tools[0] === 'No tools needed' ? '' : 'Covers ' + w.tools.filter((t) => !t.startsWith('+')).join(', ') + '.'}`.trim().slice(0, 158);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Course', name: w.title, description: w.promise + ' ' + w.who, url, image: origin + w.image, inLanguage: 'en',
+    provider: { '@type': 'Organization', name: SITE.name, url: origin },
+    educationalLevel: w.level, teaches: w.outcomes, about: w.tools.filter((t) => !t.startsWith('+') && t !== 'No tools needed'),
+    offers: { '@type': 'Offer', price: w.price.toFixed(2), priceCurrency: 'EUR', category: 'Paid', availability: 'https://schema.org/InStock', url },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: workload} },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Workshops', item: `${origin}/learn/` },
+    { '@type': 'ListItem', position: 2, name: w.goalLabel, item: `${origin}/learn/#${w.goal}` },
+    { '@type': 'ListItem', position: 3, name: w.title, item: url } ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+];
 ---
-<Base title={w.title} description={w.promise} image={w.image}>
-  <section class="wrap top">
+<Base title={w.title} description={desc} image={w.image} schema={schema}>
+  <section class="dark-sec grid-bg top-band"><div class="glow g1"></div><div class="wrap top">
     <a class="crumb" href={`/learn/#${w.goal}`}>← {w.goalLabel}</a>
     <div class="head">
       <div class="copy">
@@ -28,9 +45,9 @@ const href = PAYMENT_LINKS[w.slug];
         <p class="lead reveal">{w.promise}</p>
         <div class="reveal"><Buy slug={w.slug} price={w.price} /></div>
       </div>
-      <figure class="cover reveal"><img src={w.image} alt="" width="1600" height="1000" /></figure>
+      <figure class="cover reveal"><img src={w.image} alt={`Illustration for the workshop ${w.title}`} width="1600" height="1000" /></figure>
     </div>
-  </section>
+  </div></section>
 
   <section class="section wrap two">
     <div>
@@ -86,7 +103,12 @@ const href = PAYMENT_LINKS[w.slug];
   </div>
 </Base>
 <style>
+  .top-band { padding-bottom: clamp(48px, 7vw, 88px); }
   .top { padding-top: clamp(24px, 4vw, 48px); }
+  .top-band .crumb { color: var(--on-dark-2); }
+  .top-band .soon { border-color: rgba(239,233,225,.3); color: var(--on-dark-2); }
+  .top-band .vat { color: var(--on-dark-2); }
+  .cover { border: 1px solid rgba(239,233,225,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
   .crumb { display: inline-block; font-weight: 700; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
   .crumb:hover { text-decoration: underline; }
   .head { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }

@@ -8,7 +8,7 @@ const { b } = Astro.props as { b: Bundle };
 const items = b.workshops.map((s) => BY_SLUG[s]);
 const worth = bundleWorth(b);
 ---
-<Base title={b.title} description={b.promise} image={items[0].image}>
+<Base title={b.title} description={`${b.promise} ${items.length} recorded AI workshops for ${eur(b.price)} instead of ${eur(worth)}: ${items.map((w) => w.title.split(":")[0]).join(", ")}.`.slice(0, 160)} image={items[0].image}>
   <section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
     <a class="crumb" href="/bundles/">← All bundles</a>
     <div class="head">

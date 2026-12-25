@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Faq from '../../components/Faq.astro';
+import { GUIDES, type Guide } from '../../data/guides';
+import { SITE, BY_SLUG } from '../../data/site';
+export function getStaticPaths() { return GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props as { g: Guide };
+const w = BY_SLUG[g.workshop];
+const origin = `https://${SITE.domain}`;
+const url = `${origin}/guides/${g.slug}/`;
+const howTo = g.sections.find((s) => s.steps);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, datePublished: g.published, dateModified: g.published, mainEntityOfPage: url, image: origin + w.image, author: { '@type': 'Organization', name: SITE.name, url: origin }, publisher: { '@type': 'Organization', name: SITE.name, url: origin } },
+  ...(howTo ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: g.title, step: howTo.steps!.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) }] : []),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Guides', item: `${origin}/guides/` },
+    { '@type': 'ListItem', position: 2, name: g.title, item: url } ] },
+];
+---
+<Base title={g.title} description={g.description} image={w.image} schema={schema}>
+  <article>
+    <header class="dark-sec grid-bg" style="padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)">
+      <div class="glow g1"></div>
+      <div class="wrap" style="max-width:920px">
+        <a class="crumb" href="/guides/">← Guides</a>
+        <h1 class="display reveal" style="font-size:clamp(36px,5vw,68px);margin:20px 0 18px">{g.title}</h1>
+        <p class="muted small">Updated <time datetime={g.published}>{new Date(g.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time> · {SITE.name}</p>
+      </div>
+    </header>
+    <div class="wrap body">
+      <div class="answer reveal"><span class="kicker">Short answer</span><p>{g.answer}</p></div>
+      {g.sections.map((s) => (
+        <section class="prose">
+          <h2>{s.h}</h2>
+          {s.p?.map((x) => <p>{x}</p>)}
+          {s.steps && <ol class="steps">{s.steps.map((x) => <li>{x}</li>)}</ol>}
+        </section>
+      ))}
+      <section class="prose"><h2>Questions</h2></section>
+      <div style="max-width:66ch"><Faq items={g.faq} /></div>
+    </div>
+  </article>
+  <section class="section wrap">
+    <h2 class="h2 reveal" style="margin-bottom:28px">Learn it hands-on</h2>
+    <div class="one"><Card w={w} /></div>
+  </section>
+</Base>
+<style>
+  .crumb { color: var(--on-dark-2); font-weight: 700; text-decoration: none; }
+  .crumb:hover { text-decoration: underline; }
+  .body { max-width: 920px; padding-top: clamp(36px, 5vw, 56px); display: grid; gap: 8px; }
+  .answer { border-left: 4px solid var(--green); background: var(--white); border-radius: 0 var(--r) var(--r) 0; padding: 20px 24px; max-width: 66ch; }
+  .answer p { margin: 8px 0 0; font-size: 19px; line-height: 1.55; }
+  .steps { padding-left: 22px; margin: 0 0 1em; display: grid; gap: 10px; font-size: 18px; }
+  .one { max-width: 420px; }
+</style>

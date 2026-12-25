@@ -8,28 +8,44 @@ import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS, TESTIMONIALS } from '.
 const popular = ['first-ai-project', 'delegate-to-ai-assistants', 'product-photos-from-your-phone', 'edit-images-by-describing', 'social-videos-without-filming', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
 const goalCount = (g: string) => WORKSHOPS.filter((w) => w.goal === g).length;
 const goalArt: Record<string, string> = { start: 'first-ai-project', images: 'product-photos-from-your-phone', video: 'still-images-to-video-ads', build: 'brief-to-deck-or-prototype', business: 'first-ad-campaign' };
+const tickerTools = ['ChatGPT', 'Claude', 'Claude Design', 'Nano Banana', 'Midjourney', 'Higgsfield', 'Krea', 'Freepik', 'Meta Ads', 'Google Ads'];
 const faq: [string, string][] = [
-  ['I\'m a complete beginner. Is this for me?', 'Yes. Start with <a class="link" href="/learn/first-ai-project/">Your first AI project</a>. Every workshop is shown click by click, and each page says the level.'],
+  ['I\'m a complete beginner. Is this for me?', 'Yes. Start with <a class="link" href="/learn/first-ai-project/">AI from scratch</a>. Every workshop is shown click by click, and each page says the level.'],
   ['What do I need?', 'A computer and a browser. You don\'t need to code. Most tools in the workshops have a free plan or a trial; a few work best on a paid plan.'],
   ['How do I get access after paying?', 'You get a receipt from Stripe straight away, and your access link by email within one working day.'],
   ['Is this a subscription?', 'No. You pay once for the workshop or bundle you choose. Nothing renews.'],
   ...(GUARANTEE_DAYS > 0 ? [['What if it\'s not for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full. No forms, no arguing.`] as [string, string]] : []),
   ['Can I buy for my team or get a company invoice?', `Yes. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>. We also run <a class="link" href="/teams/">live workshops for teams</a>.`],
 ];
+const origin = `https://${SITE.domain}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI workshops', itemListElement: WORKSHOPS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/learn/${w.slug}/`, name: w.title })) },
+];
 ---
-<Base>
-  <!-- 1. Promise, one action, trust right under it -->
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <p class="kicker reveal">Recorded AI workshops for any job</p>
-      <h1 class="display reveal">Learn one useful AI skill <span class="acc">by lunch.</span></h1>
-      <p class="lead reveal">Short video workshops that walk you through a real project from the first click to the finished result. No code, no jargon, no 40-hour course.</p>
-      <div class="reveal">
-        <a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a>
-        <Trust />
+<Base schema={schema} description="Two-hour recorded AI workshops on ChatGPT, Claude, Nano Banana, Midjourney, Higgsfield and more. Finish a real project today. One-time payment, no code.">
+  <!-- 1. Dark hero: promise, one action, trust right under it -->
+  <section class="dark-sec grid-bg hero-sec">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="chip reveal"><span class="dot"></span>Recorded AI workshops · {WORKSHOPS.length} ready to watch</p>
+        <h1 class="display reveal">Learn one useful AI skill <span class="acc">by lunch.</span></h1>
+        <p class="lead reveal">Two-hour video workshops on ChatGPT, Claude, Nano Banana, Higgsfield and more. Follow along, finish a real project, no code.</p>
+        <div class="reveal">
+          <a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a>
+          <Trust />
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <figure class="hero-art"><img data-parallax="0.04" src="/img/hero.webp" alt="A laptop on a desk at midday with an AI chat open, a product photo and a video pinned beside it" width="1400" height="1600" fetchpriority="high" /></figure>
+        <div class="glass float f1"><span class="muted small">Now playing</span><strong>Nano Banana: edit any image by describing it</strong></div>
+        <div class="glass float f2"><strong>~2 h</strong><span class="muted small">per workshop</span></div>
       </div>
     </div>
-    <figure class="hero-art reveal"><img data-parallax="0.05" src="/img/hero.webp" alt="" width="1400" height="1600" fetchpriority="high" /></figure>
+    <div class="ticker" aria-label="Tools covered in the workshops">
+      <div class="ticker-track">{[...tickerTools, ...tickerTools].map((t) => <span>{t}</span>)}</div>
+    </div>
   </section>
 
   <!-- 2. Self-selection: pick your goal -->
@@ -49,13 +65,17 @@ const faq: [string, string][] = [
     </div>
   </section>
 
-  <!-- 3. The problem, then the promise -->
-  <section class="section wrap">
-    <p class="h2 words statement">Most people open an AI tool, type one question, get something average and close the tab. The problem isn't you. It's that nobody showed you the process.</p>
-    <div class="diff">
-      <div class="reveal"><span class="num">01</span><h3 class="h3">Real projects, not theory</h3><p class="muted">Each workshop builds something you can use: product photos, a video ad, a deck, a campaign.</p></div>
-      <div class="reveal"><span class="num">02</span><h3 class="h3">About two hours each</h3><p class="muted">Short enough to finish today. Pause, rewind and follow along at your own pace.</p></div>
-      <div class="reveal"><span class="num">03</span><h3 class="h3">Prompts and files included</h3><p class="muted">Copy the exact prompts, templates and checklists used in the video.</p></div>
+  <!-- 3. The problem in one line, then the promise -->
+  <section class="section">
+    <div class="tint-sec band-pad">
+      <div class="wrap">
+        <p class="h2 statement reveal">Most people type one question into AI and give up. <span class="acc">We show you the whole process.</span></p>
+        <div class="diff">
+          <div class="reveal"><span class="num">01</span><h3 class="h3">Real projects</h3><p class="muted">Product photos, a video ad, a deck, a campaign: something you can use.</p></div>
+          <div class="reveal"><span class="num">02</span><h3 class="h3">About two hours</h3><p class="muted">Short enough to finish today. Pause and rewind any time.</p></div>
+          <div class="reveal"><span class="num">03</span><h3 class="h3">Prompts included</h3><p class="muted">Copy the exact prompts, templates and checklists from the video.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -75,98 +95,96 @@ const faq: [string, string][] = [
     </section>
   )}
 
-  <!-- 5. How it works -->
+  <!-- 5. How it works, dark with glass steps -->
   <section class="section">
-    <div class="band">
+    <div class="dark-sec grid-bg band-pad">
+      <div class="glow g1" style="right:auto;left:30%;top:-200px"></div>
       <div class="wrap">
-        <h2 class="h2 reveal">How it works</h2>
+        <h2 class="h2 reveal">How it <span class="acc">works</span></h2>
         <ol class="steps">
-          <li class="reveal"><strong>Choose</strong><span>Pick one workshop, or save with a bundle.</span></li>
-          <li class="reveal"><strong>Pay once</strong><span>Secure checkout by Stripe. Card, Apple Pay or Google Pay.</span></li>
-          <li class="reveal"><strong>Learn</strong><span>Your access arrives by email. Follow along and make the project yourself.</span></li>
+          <li class="glass reveal"><span class="n">1</span><strong>Choose</strong><span>One workshop, or save with a bundle.</span></li>
+          <li class="glass reveal"><span class="n">2</span><strong>Pay once</strong><span>Secure Stripe checkout. Card, Apple Pay or Google Pay.</span></li>
+          <li class="glass reveal"><span class="n">3</span><strong>Learn</strong><span>Your access arrives by email. Make the project yourself.</span></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 6. Risk reversal -->
-  {GUARANTEE_DAYS > 0 && (
-    <section class="section wrap">
-      <div class="guarantee reveal">
-        <div class="seal" aria-hidden="true"><span>{GUARANTEE_DAYS}</span>days</div>
-        <div>
-          <h2 class="h3" style="font-size:clamp(24px,2.6vw,34px)">Try it. If it's not useful, get your money back.</h2>
-          <p class="muted" style="margin:10px 0 0">Email us within {GUARANTEE_DAYS} days of buying and we refund you in full. You don't have to explain.</p>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- 7. Teams -->
+  <!-- 6. Teams -->
   <section class="section wrap">
     <a class="teams reveal" href="/teams/">
-      <span class="kicker" style="color:var(--mint)">For companies</span>
-      <span class="h2" style="color:var(--paper)">Want this live, <span style="color:var(--mint)">for your whole team?</span></span>
-      <span style="opacity:.85">A 2-hour hands-on session, online or at your office, built around your own work. →</span>
+      <div class="glow g1" style="width:380px;height:380px;right:-80px;top:-120px"></div>
+      <span class="kicker">For companies</span>
+      <span class="h2">Want this live, <span class="acc">for your whole team?</span></span>
+      <span class="muted">A 2-hour hands-on session, online or at your office, built around your own work. →</span>
     </a>
   </section>
 
-  <!-- 8. Objections -->
+  <!-- 7. Objections -->
   <section class="section wrap faq-wrap">
     <h2 class="h2 reveal">Questions</h2>
     <Faq items={faq} />
   </section>
 
-  <!-- 9. Final push -->
-  <section class="section wrap end">
-    <h2 class="display reveal">Pick one. <span class="acc">Finish it today.</span></h2>
-    <div class="reveal"><a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a><Trust /></div>
+  <!-- 8. Final push -->
+  <section class="section">
+    <div class="dark-sec grid-bg band-pad end">
+      <div class="glow g2" style="left:auto;right:-100px"></div>
+      <div class="wrap end-inner">
+        <h2 class="display reveal">Pick one. <span class="acc">Finish it today.</span></h2>
+        <div class="reveal"><a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a><Trust /></div>
+      </div>
+    </div>
   </section>
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(32px, 6vw, 80px); }
-  .hero-copy { display: grid; gap: 26px; }
-  .hero-art { border-radius: 22px; overflow: hidden; aspect-ratio: 7 / 8; }
-  .hero-art img { width: 100%; height: 108%; object-fit: cover; }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-art { aspect-ratio: 4 / 3; } }
+  .hero-sec { padding-top: clamp(28px, 5vw, 64px); }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-bottom: clamp(48px, 7vw, 88px); }
+  .hero-copy { display: grid; gap: 26px; justify-items: start; }
+  .hero-visual { position: relative; }
+  .hero-art { border-radius: 26px; overflow: hidden; aspect-ratio: 7 / 8; border: 1px solid rgba(239,233,225,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 8px rgba(255,255,255,.03); }
+  .hero-art img { width: 100%; height: 106%; object-fit: cover; }
+  .float { position: absolute; display: grid; gap: 4px; padding: 14px 16px; max-width: 260px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .float strong { font-size: 15px; line-height: 1.3; }
+  .f1 { left: -28px; bottom: 56px; animation: bob 6s ease-in-out infinite; }
+  .f2 { right: -18px; top: 40px; text-align: center; animation: bob 7s ease-in-out infinite reverse; }
+  .f2 strong { font: 800 28px/1 var(--head); color: var(--mint); }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-art { aspect-ratio: 4 / 3; } .f1 { left: 12px; bottom: 12px; } .f2 { right: 12px; top: 12px; } }
 
   .goals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .goal { display: grid; gap: 8px; text-decoration: none; }
-  .goal img { border-radius: 12px; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s; }
-  .goal:hover img { transform: translateY(-4px); }
+  .goal img { border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s, box-shadow .3s; }
+  .goal:hover img { transform: translateY(-4px); box-shadow: 0 18px 36px -18px rgba(31,26,22,.45); }
   .goal:hover .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   @media (max-width: 900px) { .goals { grid-template-columns: repeat(2, 1fr); } }
 
-  .statement { max-width: 24ch; font-size: clamp(30px, 4vw, 54px); }
-  .diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 6vw, 72px); }
+  .band-pad { padding: clamp(64px, 9vw, 112px) 0; }
+  .statement { max-width: 22ch; font-size: clamp(30px, 4vw, 54px); }
+  .diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 6vw, 64px); }
   .diff > div { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 8px; align-content: start; }
   .diff p { margin: 0; }
-  .num { font-weight: 800; color: var(--green); }
+  .num { font-weight: 800; color: var(--green-dark); }
   @media (max-width: 760px) { .diff { grid-template-columns: 1fr; } }
 
-  .band { background: var(--dark); color: var(--paper); padding: clamp(56px, 8vw, 96px) 0; }
-  .band .h2 { color: var(--paper); }
-  .steps span { color: #c9cec8; }
-  .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; gap: 6px; font-size: 18px; align-content: start; }
-  .steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--mint); color: var(--ink); display: grid; place-items: center; font-weight: 800; margin-bottom: 10px; }
-  .steps strong { font-size: 24px; letter-spacing: -0.02em; }
+  .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .steps li { display: grid; gap: 8px; padding: 26px; font-size: 17px; align-content: start; }
+  .steps li span:last-child { color: var(--on-dark-2); }
+  .steps .n { width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--ink); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; box-shadow: 0 0 24px rgba(110,226,143,.45); }
+  .steps strong { font: 700 24px/1.1 var(--head); letter-spacing: -0.02em; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
-  .guarantee { display: flex; gap: clamp(20px, 3vw, 40px); align-items: center; border: 2px solid var(--green); border-radius: 22px; background: var(--white); padding: clamp(24px, 4vw, 44px); }
-  .seal { flex: none; width: 110px; height: 110px; border-radius: 50%; background: var(--green); color: var(--paper); display: grid; place-content: center; text-align: center; font-weight: 700; font-size: 14px; line-height: 1; }
-  .seal span { font-size: 42px; font-weight: 800; }
-  @media (max-width: 560px) { .guarantee { flex-direction: column; align-items: start; } }
-
-  .teams { display: grid; gap: 16px; background: var(--dark); color: var(--paper); border-radius: 22px; padding: clamp(32px, 6vw, 72px); text-decoration: none; }
+  .teams { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 16px; background: var(--dark); color: var(--on-dark); border-radius: 26px; padding: clamp(32px, 6vw, 72px); text-decoration: none; }
+  .teams .h2 { color: var(--on-dark); }
+  .teams .acc, .teams .kicker { color: var(--mint); }
+  .teams .muted { color: var(--on-dark-2); }
   .teams:hover .h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
-
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .quotes blockquote { margin: 0 0 12px; font-size: 20px; }
-
-  .end { display: grid; gap: 32px; justify-items: start; }
+  .end-inner { display: grid; gap: 32px; justify-items: start; }
 </style>

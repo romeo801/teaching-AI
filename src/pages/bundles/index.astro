@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { BUNDLES, BY_SLUG, eur, bundleWorth } from '../../data/site';
 const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.length);
 ---
-<Base title="Bundles" description="Save by buying workshops that work well together.">
+<Base title="Bundles" description="Save on AI workshop bundles: images, video, design and business workshops grouped together for less than buying them one by one.">
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
     <p class="kicker reveal">{BUNDLES.length} bundles</p>
     <h1 class="display reveal" style="margin:16px 0 24px">Learn more, <span class="acc">pay less</span></h1>

@@ -10,7 +10,7 @@
   {
    "slug": "first-ai-project",
    "goal": "start",
-   "title": "Your first AI project, start to finish",
+   "title": "AI from scratch: your first project with 16 no-code tools",
    "promise": "Go from \"where do I even start\" to a finished project in one sitting.",
    "who": "Anyone who feels behind on AI and wants one clear method instead of fifty open tabs.",
    "outcomes": [
@@ -30,15 +30,13 @@
    "goalLabel": "Start with AI",
    "image": "/img/w/first-ai-project.webp",
    "tools": [
-    "ChatGPT",
-    "Claude",
-    "16 no-code tools"
+    "16 no-code AI tools"
    ]
   },
   {
    "slug": "delegate-to-ai-assistants",
    "goal": "start",
-   "title": "Hand real work to your AI assistant",
+   "title": "ChatGPT & Claude: hand over real work, get it finished",
    "promise": "Stop getting answers. Start getting finished work.",
    "who": "People who already use a chat assistant but only ask it one question at a time.",
    "outcomes": [
@@ -58,14 +56,14 @@
    "goalLabel": "Start with AI",
    "image": "/img/w/delegate-to-ai-assistants.webp",
    "tools": [
-    "Claude",
-    "ChatGPT"
+    "ChatGPT",
+    "Claude"
    ]
   },
   {
    "slug": "publish-ai-work-safely",
    "goal": "start",
-   "title": "Publish AI work without legal worries",
+   "title": "AI copyright & consent: publish without legal worries",
    "promise": "Know who owns what you make, before you publish it.",
    "who": "Anyone publishing AI-made images, text or video for work, and teams writing their first AI rules.",
    "outcomes": [
@@ -85,13 +83,13 @@
    "goalLabel": "Start with AI",
    "image": "/img/w/publish-ai-work-safely.webp",
    "tools": [
-    "Any AI tool"
+    "Applies to any AI tool"
    ]
   },
   {
    "slug": "product-photos-from-your-phone",
    "goal": "images",
-   "title": "Shop-ready product photos from your phone",
+   "title": "Midjourney, Krea & Nano Banana: shop-ready product photos",
    "promise": "One phone photo of your product. A full set of shop and social images.",
    "who": "Shop owners, sellers and marketers who need product images often and can't book a shoot every time.",
    "outcomes": [
@@ -116,13 +114,14 @@
     "Krea",
     "Freepik",
     "Nano Banana",
-    "+8 more"
+    "Higgsfield",
+    "+7 more"
    ]
   },
   {
    "slug": "edit-images-by-describing",
    "goal": "images",
-   "title": "Edit any image just by describing it",
+   "title": "Nano Banana: edit any image just by describing it",
    "promise": "25 real jobs you can do with Google's image model, not just quick edits.",
    "who": "Anyone who has tried Nano Banana for a quick edit and wants to use it for real work.",
    "outcomes": [
@@ -148,7 +147,7 @@
   {
    "slug": "make-ai-images-look-real",
    "goal": "images",
-   "title": "Make AI images look real",
+   "title": "Photoreal AI images: real skin, texture and faces",
    "promise": "Fix the plastic skin, flat textures and blank faces that give AI images away.",
    "who": "Anyone whose AI images look \"off\" and who wants them to pass a close look.",
    "outcomes": [
@@ -168,13 +167,13 @@
    "goalLabel": "Make images",
    "image": "/img/w/make-ai-images-look-real.webp",
    "tools": [
-    "Image generators of your choice"
+    "AI image generators"
    ]
   },
   {
    "slug": "consistent-characters-and-products",
    "goal": "images",
-   "title": "Keep characters and products identical",
+   "title": "Same face, every shot: consistent AI characters and products",
    "promise": "Keep a person or product identical from shot to shot.",
    "who": "Anyone making a series of images, such as a brand character, a product line or a story, where everything must match.",
    "outcomes": [
@@ -194,13 +193,13 @@
    "goalLabel": "Make images",
    "image": "/img/w/consistent-characters-and-products.webp",
    "tools": [
-    "Image generators of your choice"
+    "AI image generators"
    ]
   },
   {
    "slug": "photos-of-you-from-one-selfie",
    "goal": "images",
-   "title": "A month of photos of you, from one selfie",
+   "title": "AI photos of you: a month of content from one selfie",
    "promise": "One selfie in. A month of professional photos and clips of you out.",
    "who": "Freelancers, founders, coaches and creators who need fresh photos of themselves all the time.",
    "outcomes": [
@@ -220,13 +219,13 @@
    "goalLabel": "Make images",
    "image": "/img/w/photos-of-you-from-one-selfie.webp",
    "tools": [
-    "Image and video generators"
+    "AI image and video generators"
    ]
   },
   {
    "slug": "still-images-to-video-ads",
    "goal": "video",
-   "title": "Turn still images into video ads",
+   "title": "Higgsfield: turn still images into video ads and avatars",
    "promise": "Turn still images into ads, avatars and moving content in one browser tool.",
    "who": "Marketers and creators who want video without cameras or editing software.",
    "outcomes": [
@@ -252,7 +251,7 @@
   {
    "slug": "social-videos-without-filming",
    "goal": "video",
-   "title": "Short social videos without filming",
+   "title": "AI video for social: product clips without filming",
    "promise": "Make short ads and social videos around your real product, without filming.",
    "who": "Small brands and marketers who need regular short videos for social media and ads.",
    "outcomes": [
@@ -272,13 +271,13 @@
    "goalLabel": "Make video and audio",
    "image": "/img/w/social-videos-without-filming.webp",
    "tools": [
-    "AI video tools"
+    "AI video generators"
    ]
   },
   {
    "slug": "music-and-voiceovers",
    "goal": "video",
-   "title": "Create music, voice-overs and podcasts",
+   "title": "AI music & voice: soundtracks, voice-overs and podcasts",
    "promise": "Your own soundtrack and voice, instead of the same stock music everyone uses.",
    "who": "Anyone making videos, ads, courses or podcasts who needs audio without a studio.",
    "outcomes": [
@@ -303,7 +302,7 @@
   {
    "slug": "brief-to-deck-or-prototype",
    "goal": "build",
-   "title": "Turn a brief into a deck or prototype",
+   "title": "Claude Design: decks, prototypes and brand kits from a brief",
    "promise": "Go from a rough brief to a finished deck or clickable prototype.",
    "who": "Founders, marketers and designers who need polished presentations and prototypes fast.",
    "outcomes": [
@@ -322,13 +321,13 @@
    "goalLabel": "Design and build",
    "image": "/img/w/brief-to-deck-or-prototype.webp",
    "tools": [
-    "Claude"
+    "Claude Design"
    ]
   },
   {
    "slug": "show-spaces-before-built",
    "goal": "build",
-   "title": "Show a space before it is built",
+   "title": "AI renders for architects & interiors: show a space before it exists",
    "promise": "Show clients a space before it exists.",
    "who": "Architects, interior designers, property sellers and anyone who has to sell a space that isn't built yet.",
    "outcomes": [
@@ -354,7 +353,7 @@
   {
    "slug": "first-ad-campaign",
    "goal": "business",
-   "title": "Your first ad campaign, with AI doing the work",
+   "title": "ChatGPT, Midjourney & Meta Ads: your first campaign that sells",
    "promise": "Plan, write and launch your first ad campaigns, with AI doing the heavy lifting.",
    "who": "Small business owners and beginners who want to sell online but have never run ads.",
    "outcomes": [
@@ -383,7 +382,7 @@
   {
    "slug": "selling-when-ai-shops",
    "goal": "business",
-   "title": "Selling when AI does the shopping",
+   "title": "AI shopping agents: how selling changes in 2026",
    "promise": "What shops and brands should do now, as AI assistants start buying for people.",
    "who": "Shop owners, brand managers and anyone in retail planning the next two years.",
    "outcomes": [
@@ -407,7 +406,7 @@
   {
    "slug": "ai-in-beauty-brands",
    "goal": "business",
-   "title": "Where AI fits in a beauty brand",
+   "title": "AI in beauty brands: where it pays off in 2026",
    "promise": "Where AI really helps a beauty brand, and where to leave it out.",
    "who": "Founders and teams at beauty, skincare and wellness brands.",
    "outcomes": [
@@ -431,7 +430,7 @@
   {
    "slug": "green-claims-and-eu-rules",
    "goal": "business",
-   "title": "Green claims, EU rules and AI",
+   "title": "EU green rules & AI: product passports and honest claims",
    "promise": "Make green claims you can back up, before the rules catch you out.",
    "who": "Product brands, especially in clothing and textiles, preparing for the new EU rules.",
    "outcomes": [

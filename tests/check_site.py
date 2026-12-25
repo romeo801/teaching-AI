@@ -40,6 +40,15 @@ async def main():
             title = await pg.title(); desc = await pg.get_attribute('meta[name=description]', 'content')
             if not title or len(title) > 70: bad(path, f'title missing or long ({len(title)}): {title}')
             if not desc: bad(path, 'no meta description')
+            canon = await pg.get_attribute('link[rel=canonical]', 'href')
+            if not canon or not canon.startswith('https://learnbylunch.com'): bad(path, f'canonical missing or wrong: {canon}')
+            if not await pg.get_attribute('meta[property="og:image"]', 'content'): bad(path, 'no og:image')
+            for raw in await pg.eval_on_selector_all('script[type="application/ld+json"]', 'els => els.map(e => e.textContent)'):
+                try:
+                    j = json.loads(raw)
+                    if '@type' not in j: bad(path, 'structured data without @type')
+                except Exception as e: bad(path, f'invalid JSON-LD: {e}')
+            if desc and not (50 <= len(desc) <= 165): bad(path, f'description length {len(desc)}')
             h1 = await pg.locator('h1').count()
             if h1 != 1: bad(path, f'{h1} h1 elements')
             # images: force-load and check

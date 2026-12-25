@@ -8,7 +8,7 @@
     { "pattern": "learnbylunch.com", "custom_domain": true },
     { "pattern": "www.learnbylunch.com", "custom_domain": true }
   ],
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
   // Database for accounts, purchases and course progress. Created automatically on first deploy.
   "d1_databases": [{ "binding": "DB", "database_name": "learnbylunch" }],
   "vars": { "SITE_URL": "https://learnbylunch.com", "EMAIL_FROM": "Learn by Lunch <hello@learnbylunch.com>" }

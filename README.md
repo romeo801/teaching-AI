@@ -1,4 +1,4 @@
-# Afternoon AI (working name)
+# Learn by Lunch (learnbylunch.com)
 
 Static website built with [Astro](https://astro.build). No server, no database, no AI tokens. Payments go through Stripe Payment Links.
 

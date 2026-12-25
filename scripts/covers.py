@@ -219,7 +219,7 @@ def dressing(p, n, dark):
     """Small print at the edges, like a poster: a label, a number, a barcode."""
     c = p.c; ink = '#C9CDC4' if dark else '#2C322E'
     c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(22)
-    c.set_source_rgba(*rgb(ink)); c.move_to(56, 66); c.show_text('AFTERNOON AI')
+    c.set_source_rgba(*rgb(ink)); c.move_to(56, 66); c.show_text('LEARN BY LUNCH')
     c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(18)
     c.move_to(56, 94); c.show_text('recorded workshop')
     t = f'No. {n:02d}'; c.set_font_size(26); ext = c.text_extents(t); c.move_to(W - 56 - ext[2], 70); c.show_text(t)
@@ -240,7 +240,7 @@ if __name__ == '__main__':
     print('drew', len(C['workshops']))
 
 def hero(path, w=1400, h=1600):
-    """Afternoon desk: sun through the window, laptop with a chat, finished work pinned up."""
+    """Desk at midday: sun through the window, laptop with a chat, finished work pinned up."""
     theme(False)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); cr = cairo.Context(surf); p = P(cr)
     g = cairo.RadialGradient(w / 2, h * .4, 150, w / 2, h * .5, w * .9); g.add_color_stop_rgb(0, *rgb('#F4F6EF')[:3]); g.add_color_stop_rgb(1, *rgb('#D3D7CD')[:3]); cr.rectangle(0, 0, w, h); cr.set_source(g); cr.fill()

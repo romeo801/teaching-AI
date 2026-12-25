@@ -2,10 +2,10 @@ import catalog from './catalog.json';
 
 // Change these in one place. Nothing here is secret.
 export const SITE = {
-  name: 'Afternoon AI', // working name: check trademark and domain before launch
-  tagline: 'Learn one useful AI skill this afternoon.',
-  domain: 'afternoon-ai.com', // placeholder until the domain is bought
-  email: 'hello@afternoon-ai.com', // placeholder
+  name: 'Learn by Lunch',
+  tagline: 'Learn one useful AI skill by lunch.',
+  domain: 'learnbylunch.com',
+  email: 'hello@learnbylunch.com', // set up with Cloudflare Email Routing
   company: '[Company name]', // required by EU law before launch
   address: '[Street, postcode, city, country]', // required by EU law before launch
   vat: '[VAT number]',

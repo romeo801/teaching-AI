@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import { SITE } from '../data/site';
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = 'Recorded AI workshops that walk you through real projects, step by step. No code, no jargon.', image = '/img/og.jpg' } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: short AI workshops you can finish today`;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/learn/', label: 'Workshops' },

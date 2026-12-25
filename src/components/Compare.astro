@@ -1,0 +1,19 @@
+---
+// Drag-to-compare: basic prompt result vs. this prompt's result.
+// Until real example images exist, each side shows designed placeholder art.
+interface Props { before?: string; after?: string; title: string }
+const { before, after, title } = Astro.props;
+---
+<div class="cmp" style="--pos:50%">
+  <div class="cmp-side cmp-after">
+    {after ? <img src={after} alt={`Result of the full prompt: ${title}`} /> : <div class="ph-after" aria-hidden="true"><span class="haze"></span><span class="sun"></span><span class="fig"></span><span class="street"></span></div>}
+    <span class="cmp-tag right">With this prompt</span>
+  </div>
+  <div class="cmp-side cmp-before">
+    {before ? <img src={before} alt="Result of a basic one-line prompt" /> : <div class="ph-before" aria-hidden="true"><span class="fig"></span><span class="street"></span></div>}
+    <span class="cmp-tag">Basic prompt</span>
+  </div>
+  <div class="cmp-line" aria-hidden="true"><span class="cmp-knob">‹ ›</span></div>
+  <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the basic prompt with this prompt" />
+</div>
+<p class="cmp-note">Drag to compare · {after ? 'Real results from both prompts' : 'Example images coming soon'}</p>

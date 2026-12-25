@@ -1,0 +1,6 @@
+---
+// Renders a prompt with its [blanks] highlighted.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\[[^\]]+\])/g);
+---
+<p class="ptext">{parts.map((s) => (s.startsWith('[') ? <mark>{s}</mark> : s))}</p>

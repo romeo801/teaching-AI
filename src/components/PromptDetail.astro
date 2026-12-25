@@ -1,0 +1,41 @@
+---
+// The full prompt view: used on the prompt's own page and inside the popup.
+import Compare from './Compare.astro';
+import PromptText from './PromptText.astro';
+import type { Prompt } from '../data/prompts';
+import { BY_SLUG, eur } from '../data/site';
+interface Props { p: Prompt; inModal?: boolean }
+const { p, inModal = false } = Astro.props;
+const w = BY_SLUG[p.workshop];
+const filled = Object.entries(p.blanks).reduce((t, [k, v]) => t.replace(`[${k}]`, v), p.prompt);
+const H = inModal ? 'h2' : 'h1';
+---
+<div class="pd">
+  <p class="pd-cat"><span class="dot"></span>{p.category} · {p.ratio}</p>
+  <H class="pd-title">{p.title}</H>
+  <Compare before={p.basicImage} after={p.image} title={p.title} />
+  <p class="pd-sum">{p.summary}</p>
+
+  <div class="pd-box">
+    <div class="pd-head"><span class="kicker">Prompt template</span><button class="copy" type="button" data-copy={p.prompt}>Copy prompt</button></div>
+    <PromptText text={p.prompt} />
+  </div>
+
+  <div class="pd-grid">
+    <div><h3 class="pd-h">Fill in</h3><dl class="blanks">{Object.entries(p.blanks).map(([k, v]) => <><dt><mark>[{k}]</mark></dt><dd>e.g. {v}</dd></>)}</dl></div>
+    <div><h3 class="pd-h">Tips</h3><ul class="ticks small-ticks">{p.tips.map((t) => <li>{t}</li>)}</ul></div>
+  </div>
+
+  <div class="pd-box light">
+    <div class="pd-head"><span class="kicker">Ready-made example</span><button class="copy" type="button" data-copy={filled}>Copy example</button></div>
+    <p class="ptext">{filled}</p>
+    <p class="pd-basic">Instead of the basic prompt: <em>"{p.basic}"</em></p>
+  </div>
+
+  <p class="pd-tools">Works in {p.tools.map((t) => <span class="chip">{t}</span>)}</p>
+
+  <a class="pd-ws" href={`/learn/${w.slug}/`}>
+    <img src={w.image} alt="" width="160" height="100" loading="lazy" />
+    <span><span class="kicker">Go deeper in the workshop</span><strong>{w.title}</strong><span class="muted small">{eur(w.price)} · one-time</span></span>
+  </a>
+</div>

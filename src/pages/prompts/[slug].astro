@@ -1,30 +1,100 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PromptDetail from '../../components/PromptDetail.astro';
-import { PROMPTS, type Prompt } from '../../data/prompts';
-import { SITE } from '../../data/site';
+import PromptCard from '../../components/PromptCard.astro';
+import Faq from '../../components/Faq.astro';
+import { PROMPTS, FIELDS, kw, relatedPrompts, type Prompt } from '../../data/prompts';
+import { COLLECTIONS } from '../../data/collections';
+import { BY_SLUG, SITE } from '../../data/site';
+import { promptImages } from '../../lib/promptImages';
+
 export function getStaticPaths() { return PROMPTS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Prompt };
 const origin = `https://${SITE.domain}`;
-import { FIELDS } from '../../data/prompts';
-const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${p.title}: AI prompt`, text: p.prompt, description: p.summary, url: `${origin}/prompts/${p.slug}/`, genre: FIELDS[p.field], author: { '@type': 'Organization', name: SITE.name, url: origin }, isAccessibleForFree: true }];
+const url = `${origin}/prompts/${p.slug}/`;
+const k = kw(p);
+const kl = /^[A-Z][a-z]/.test(k) ? k.charAt(0).toLowerCase() + k.slice(1) : k;
+const w = BY_SLUG[p.workshop];
+const blanks = Object.keys(p.blanks);
+const example = Object.entries(p.blanks).reduce((t, [b, v]) => t.replace(`[${b}]`, v), p.prompt);
+const related = relatedPrompts(p);
+const cols = COLLECTIONS.filter((c) => c.match(p));
+const img = promptImages(p.slug).result;
+const MODIFIED = '2026-12-26';
+
+// Title: keyword first, under ~65 characters with the brand.
+const title = `${k}: free template and example`.length <= 52 ? `${k}: free template and example` : `${k} (free template)`.length <= 52 ? `${k} (free template)` : k;
+let description = `${p.summary} Free ${kl} to copy, with blanks to fill in, a ready-made example and tips.`;
+if (description.length > 160) description = `${p.summary} Free ${kl} with blanks to fill in.`;
+if (description.length > 160) description = p.summary.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+
+const faq: [string, string][] = [
+  [`How do I use this ${kl}?`, `Copy the template, replace ${blanks.map((b) => `[${b}]`).join(', ')} with your own details, and paste it into ${p.tools[0]}. You can also type your details into the boxes on this page and copy the finished prompt.`],
+  [`When should I use it?`, p.why],
+  [`Which AI tools does this prompt work in?`, `It works in ${p.tools.join(', ')}.${p.ratio ? ` It was written for a ${p.ratio} format.` : ''}`],
+  [`What's a good example?`, `Try this ready-made version: “${example}”`],
+];
+const steps = [
+  ['Copy the template', 'Press Copy prompt, or type your details into the fill-in boxes first.'],
+  ['Fill in the blanks', `Replace ${blanks.map((b) => `[${b}]`).join(', ')} with your own details.`],
+  [`Paste it into ${p.tools[0]}`, `It also works in ${p.tools.slice(1).join(' and ')}.`],
+  ['Refine the result', p.tips[0]],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CreativeWork', name: k, headline: k, text: p.prompt, description: p.summary, url,
+    genre: FIELDS[p.field], keywords: [k, p.title, p.group, ...p.tools].join(', '), inLanguage: 'en', isAccessibleForFree: true,
+    dateModified: MODIFIED, ...(img ? { image: `${origin}${img}` } : {}),
+    author: { '@type': 'Organization', name: SITE.name, url: origin }, publisher: { '@type': 'Organization', name: SITE.name, url: origin } },
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use the ${kl}`, totalTime: 'PT2M',
+    tool: p.tools.map((t) => ({ '@type': 'HowToTool', name: t })),
+    step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: `${url}#step-${i + 1}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Free AI prompts', item: `${origin}/prompts/` },
+    { '@type': 'ListItem', position: 3, name: k, item: url }] },
+];
 ---
-<Base title={`${p.title}: free AI prompt template`} description={`${p.summary} Free prompt template with blanks to fill in, for ${p.tools.join(', ')}.`.slice(0, 158)} schema={schema}>
+<Base title={title} description={description} schema={schema} image={img}>
   <section class="dark-sec grid-bg" style="padding:clamp(24px,4vw,48px) 0 clamp(48px,7vw,88px)">
     <div class="glow g1"></div>
     <div class="wrap">
-      <a class="crumb" href="/prompts/">← Prompt library</a>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/prompts/">Free AI prompts</a> <span aria-hidden="true">›</span> <a href={`/prompts/#${p.field}`}>{FIELDS[p.field]}</a></nav>
       <div class="sheet"><PromptDetail p={p} /></div>
     </div>
   </section>
+
+  <section class="section wrap narrow">
+    <h2 class="h2">How to use the {kl}</h2>
+    <ol class="steps">{steps.map(([n, t], i) => <li id={`step-${i + 1}`}><strong>{n}.</strong> {t}</li>)}</ol>
+    <h2 class="h2" style="margin-top:clamp(40px,6vw,64px)">Questions</h2>
+    <Faq items={faq} />
+    {cols.length > 0 && <p class="more">More in: {cols.map((c, i) => <>{i > 0 && ' · '}<a href={`/${c.slug}/`}>{c.keyword}</a></>)}</p>}
+  </section>
+
+  {related.length > 0 && (
+    <section class="section wrap" style="padding-top:0">
+      <h2 class="h2">Related prompts</h2>
+      <div class="rel">{related.map((r) => <PromptCard p={r} />)}</div>
+    </section>
+  )}
 </Base>
 <script>
   import { wireCopy } from '../../lib/copy';
-  import { wireCompare } from '../../lib/prompts';
-  wireCopy(); wireCompare();
+  import { wireCompare, wireFill } from '../../lib/prompts';
+  wireCopy(); wireCompare(); wireFill();
 </script>
 <style>
-  .crumb { color: var(--on-dark-2); font-weight: 700; text-decoration: none; display: inline-block; margin-bottom: 24px; }
-  .crumb:hover { text-decoration: underline; }
+  .crumb { color: var(--on-dark-2); font-weight: 700; margin-bottom: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .crumb a { color: var(--on-dark-2); text-decoration: none; padding: 10px 0; }
+  .crumb a:hover { color: var(--on-dark); text-decoration: underline; }
+  .crumb span { padding: 10px 0; }
   .sheet { max-width: 820px; margin: 0 auto; background: var(--paper); color: var(--ink); border-radius: 26px; padding: clamp(22px, 4vw, 44px); box-shadow: 0 40px 90px -40px rgba(0,0,0,.7); }
+  .narrow { max-width: 820px; }
+  .steps { padding-left: 22px; display: grid; gap: 12px; font-size: 17px; }
+  .more { margin-top: 28px; font-weight: 600; }
+  .more a { color: var(--green-dark); }
+  .rel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+  @media (max-width: 1100px) { .rel { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .rel { grid-template-columns: 1fr; } }
 </style>

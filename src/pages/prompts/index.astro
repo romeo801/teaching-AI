@@ -1,20 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PromptCard from '../../components/PromptCard.astro';
-import PromptDetail from '../../components/PromptDetail.astro';
+import PromptDialog from '../../components/PromptDialog.astro';
+import Faq from '../../components/Faq.astro';
+import { COLLECTIONS } from '../../data/collections';
 import { PROMPTS, FIELDS, GROUPS_BY_FIELD } from '../../data/prompts';
 import { SITE } from '../../data/site';
 const origin = `https://${SITE.domain}`;
+const FAQ: [string, string][] = [
+  ['What is an AI prompt?', 'A prompt is the instruction you type into an AI tool like ChatGPT, Gemini or Midjourney. The more specific it is (who it\'s for, what you want, the format and the style), the better and more usable the result.'],
+  ['How do I use these prompt templates?', 'Open a prompt, type your details into the boxes under "Fill in the blanks" and press Copy prompt. Then paste it into the AI tool named on the prompt. Every prompt also has a ready-made example you can copy as it is.'],
+  ['Are these prompts free to use?', 'Yes. All prompts in the library are free for personal and business use. New prompts are added every week.'],
+  ['Which AI tools do the prompts work in?', 'Image prompts work in Nano Banana (Gemini), Midjourney, ChatGPT images and Krea. Video prompts work in Veo, Higgsfield and Kling. Work prompts work in ChatGPT, Claude and Gemini.'],
+  ['What makes a prompt better than a basic one?', 'A basic prompt names only the subject ("a woman in a street"). A good one adds the details a professional would decide: for images the camera, angle, light and mood; for text the role, your real information, the output format and a length limit.'],
+];
 const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free AI prompt library', url: `${origin}/prompts/`,
-  hasPart: PROMPTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${origin}/prompts/${p.slug}/`, genre: FIELDS[p.field] })) }];
+  hasPart: PROMPTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${origin}/prompts/${p.slug}/`, genre: FIELDS[p.field] })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Base title="Free AI prompt library" description={`${PROMPTS.length} free AI prompt templates with before-and-after examples: camera angles, lighting, product photos, portraits and ChatGPT and Claude work prompts.`} schema={schema}>
+<Base title="Free AI prompts for ChatGPT, Gemini and Midjourney" description={`${PROMPTS.length} free AI prompts to copy and paste: ChatGPT work prompts, Gemini photo trends, Midjourney shots, portraits, products and video. Fill in the blanks.`} schema={schema}>
   <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(40px,6vw,72px)">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap">
       <p class="chip reveal"><span class="dot"></span>{PROMPTS.length} free prompts · new every week</p>
-      <h1 class="display reveal" style="margin:18px 0 22px">The prompt <span class="acc">library.</span></h1>
-      <p class="lead reveal">A visual dictionary of techniques. See the difference, copy the prompt, fill in the blanks.</p>
+      <h1 class="display reveal" style="margin:18px 0 22px">Free AI <span class="acc">prompts.</span></h1>
+      <p class="lead reveal">Copy-and-paste prompts for ChatGPT, Gemini, Midjourney and more. See what each one makes, fill in the blanks, copy.</p>
+      <nav class="cols reveal" aria-label="Prompt collections">{COLLECTIONS.map((c) => <a class="chip" href={`/${c.slug}/`}>{c.keyword}</a>)}</nav>
       <div class="tools-bar reveal">
         <div class="tabs" role="group" aria-label="Fields">
           <button type="button" class="f" aria-pressed="true" data-f="all">All</button>
@@ -38,19 +49,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   ))}
   <p class="wrap none muted" hidden>No prompts match your search.</p>
 
-  {PROMPTS.map((p) => <template data-prompt={p.slug}><PromptDetail p={p} inModal /></template>)}
-  <dialog id="prompt-dialog" class="dlg" aria-label="Prompt">
-    <div class="dlg-bar">
-      <a class="dlg-btn dlg-full" href="#" aria-label="Open as a full page" title="Open as a full page">↗</a>
-      <button class="dlg-btn dlg-close" type="button" aria-label="Close">✕</button>
-    </div>
-    <div class="dlg-body"></div>
-  </dialog>
+  <section class="section wrap">
+    <h2 class="h2 reveal">Questions about AI prompts</h2>
+    <div style="max-width:70ch"><Faq items={FAQ} /></div>
+  </section>
+  <PromptDialog prompts={PROMPTS} />
 </Base>
 <script>
-  import { wireCopy } from '../../lib/copy';
-  import { wirePromptModal } from '../../lib/prompts';
-  wireCopy(); wirePromptModal();
   const tabs = document.querySelectorAll<HTMLButtonElement>('.f');
   const search = document.querySelector<HTMLInputElement>('.search input')!;
   let field = 'all';
@@ -75,6 +80,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   search.addEventListener('input', apply);
 </script>
 <style>
+  .cols { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .cols .chip { text-decoration: none; padding: 11px 16px; font-size: 14px; min-height: 42px; }
+  .cols .chip:hover { border-color: var(--mint); color: var(--mint); }
   .tools-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .f { font: 700 15px var(--sans); padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(239,233,225,.3); background: transparent; color: var(--on-dark); cursor: pointer; }

@@ -1,6 +1,6 @@
 ---
-// Renders a prompt with its [blanks] highlighted.
+// Renders a prompt with its [blanks] highlighted. Each blank can be filled in live (see wireFill).
 interface Props { text: string }
 const parts = Astro.props.text.split(/(\[[^\]]+\])/g);
 ---
-<p class="ptext">{parts.map((s) => (s.startsWith('[') ? <mark>{s}</mark> : s))}</p>
+<p class="ptext">{parts.map((s) => (s.startsWith('[') ? <mark data-b={s.slice(1, -1)}>{s}</mark> : s))}</p>

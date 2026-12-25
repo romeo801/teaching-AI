@@ -2,7 +2,7 @@
 // The full prompt view: used on the prompt's own page and inside the popup.
 import Compare from './Compare.astro';
 import PromptText from './PromptText.astro';
-import { FIELDS, type Prompt } from '../data/prompts';
+import { FIELDS, kw, type Prompt } from '../data/prompts';
 import { BY_SLUG, eur } from '../data/site';
 import { promptImages } from '../lib/promptImages';
 interface Props { p: Prompt; inModal?: boolean }
@@ -11,10 +11,11 @@ const w = BY_SLUG[p.workshop];
 const img = promptImages(p.slug);
 const filled = Object.entries(p.blanks).reduce((t, [k, v]) => t.replace(`[${k}]`, v), p.prompt);
 const H = inModal ? 'h2' : 'h1';
+const heading = inModal ? p.title : kw(p);
 ---
 <div class="pd">
   <p class="pd-cat"><span class="dot"></span>{FIELDS[p.field]} · {p.group}</p>
-  <H class="pd-title">{p.title}</H>
+  <H class="pd-title">{heading}</H>
   {p.field === 'work'
     ? <div class="tcmp">
         <div class="tcmp-a"><span class="cmp-tag static">Basic prompt</span><p>"{p.basic}"</p><p class="muted small">Gets a generic answer that you have to rewrite.</p></div>
@@ -24,13 +25,21 @@ const H = inModal ? 'h2' : 'h1';
   <p class="pd-sum">{p.summary}</p>
   <p class="pd-why">{p.why}</p>
 
-  <div class="pd-box">
+  <div class="pd-box" data-template={p.prompt}>
     <div class="pd-head"><span class="kicker">Prompt template</span><button class="copy" type="button" data-copy={p.prompt}>Copy prompt</button></div>
     <PromptText text={p.prompt} />
   </div>
 
   <div class="pd-grid">
-    <div><h3 class="pd-h">Fill in</h3><dl class="blanks">{Object.entries(p.blanks).map(([k, v]) => <><dt><mark>[{k}]</mark></dt><dd>e.g. {v}</dd></>)}</dl></div>
+    <div class="fill">
+      <h3 class="pd-h">Fill in the blanks</h3>
+      <p class="muted small">Type your details and the prompt above updates. Copy it when it's ready.</p>
+      {Object.entries(p.blanks).map(([k, v]) => (
+        <label class="fill-row"><span class="fill-k">[{k}]</span>
+          {v.startsWith('(') ? <textarea data-fill={k} rows="2" placeholder={v}></textarea> : <input type="text" data-fill={k} placeholder={`e.g. ${v}`} />}
+        </label>
+      ))}
+    </div>
     <div><h3 class="pd-h">Tips</h3><ul class="ticks small-ticks">{p.tips.map((t) => <li>{t}</li>)}</ul></div>
   </div>
 

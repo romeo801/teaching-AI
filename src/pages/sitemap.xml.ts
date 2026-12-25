@@ -1,6 +1,7 @@
 import { SITE, WORKSHOPS, BUNDLES } from '../data/site';
 import { GUIDES } from '../data/guides';
 import { PROMPTS } from '../data/prompts';
+import { COLLECTIONS } from '../data/collections';
 
 // Every public page, so search engines find them all.
 export function GET() {
@@ -11,6 +12,7 @@ export function GET() {
     ...WORKSHOPS.map((w) => `/learn/${w.slug}/`),
     ...BUNDLES.map((b) => `/bundles/${b.slug}/`),
     ...GUIDES.map((g) => `/guides/${g.slug}/`),
+    ...COLLECTIONS.map((c) => `/${c.slug}/`),
     ...PROMPTS.map((p) => `/prompts/${p.slug}/`),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths

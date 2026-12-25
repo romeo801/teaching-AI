@@ -1,0 +1,20 @@
+---
+// The popup that opens a prompt without leaving the page, plus one <template> per prompt.
+import PromptDetail from './PromptDetail.astro';
+import type { Prompt } from '../data/prompts';
+interface Props { prompts: Prompt[] }
+const { prompts } = Astro.props;
+---
+{prompts.map((p) => <template data-prompt={p.slug}><PromptDetail p={p} inModal /></template>)}
+<dialog id="prompt-dialog" class="dlg" aria-label="Prompt">
+  <div class="dlg-bar">
+    <a class="dlg-btn dlg-full" href="#" aria-label="Open as a full page" title="Open as a full page">↗</a>
+    <button class="dlg-btn dlg-close" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body"></div>
+</dialog>
+<script>
+  import { wireCopy } from '../lib/copy';
+  import { wirePromptModal } from '../lib/prompts';
+  wireCopy(); wirePromptModal();
+</script>

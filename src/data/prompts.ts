@@ -7,6 +7,7 @@
 
 export const FIELDS = {
   cinema: 'Cinematography',
+  trends: 'AI photo trends',
   product: 'Product photos',
   people: 'People & characters',
   work: 'Work with ChatGPT & Claude',
@@ -15,7 +16,8 @@ export type FieldKey = keyof typeof FIELDS;
 
 export type Prompt = {
   slug: string;
-  title: string;
+  keyword?: string; // the Google search phrase this page targets; becomes the H1
+  title: string; // short name for cards
   field: FieldKey;
   group: string;
   summary: string; // what the technique is, in one sentence
@@ -30,11 +32,12 @@ export type Prompt = {
   result?: string; // work prompts: what a good answer looks like
 };
 
+import { MORE } from './prompts-more';
 const IMG = ['Nano Banana (Gemini)', 'Midjourney', 'Krea'];
 const VID = ['Higgsfield', 'Veo (Gemini)', 'Kling'];
 const CHAT = ['ChatGPT', 'Claude', 'Gemini'];
 
-export const PROMPTS: Prompt[] = [
+const BASE: Prompt[] = [
   // ---------- Cinematography: shot sizes ----------
   {
     slug: 'establishing-shot', title: 'Establishing shot', field: 'cinema', group: 'Shot sizes',
@@ -414,9 +417,37 @@ export const PROMPTS: Prompt[] = [
   },
 ];
 
+// Search phrases for the first 40 prompts (the new ones carry their own).
+const KEYWORDS: Record<string, string> = {
+  'establishing-shot': 'Establishing shot prompt', 'close-up': 'Close-up shot prompt', 'extreme-close-up': 'Extreme close-up prompt',
+  'medium-shot': 'Medium shot prompt', 'low-angle-shot': 'Low angle shot prompt', 'high-angle-shot': 'High angle shot prompt',
+  'birds-eye-view': "Bird's eye view prompt", 'dutch-angle': 'Dutch angle prompt', 'dolly-in': 'Dolly in camera movement prompt',
+  'tracking-shot': 'Tracking shot prompt', 'orbit-shot': 'Orbit shot prompt for AI video', 'wide-angle-lens': 'Wide angle lens prompt',
+  'telephoto-compression': 'Telephoto lens prompt', 'shallow-depth-of-field': 'Shallow depth of field prompt', 'neon-rain-street': 'Cinematic AI image prompt',
+  'golden-hour-backlight': 'Golden hour prompt', 'rembrandt-lighting': 'Rembrandt lighting prompt', silhouette: 'Silhouette prompt',
+  'rule-of-thirds': 'Rule of thirds prompt', 'leading-lines': 'Leading lines prompt', 'frame-within-a-frame': 'Frame within a frame prompt',
+  'white-background-packshot': 'Product photography prompt', 'floating-product': 'Floating product prompt', 'splash-shot': 'Product splash photography prompt',
+  'product-in-use': 'Lifestyle product photo prompt', 'flat-lay': 'Flat lay prompt', 'seasonal-scene': 'Christmas product photo prompt',
+  'professional-headshot': 'Professional headshot prompt', 'editorial-fashion-portrait': 'Fashion photography prompt', 'character-sheet': 'Character sheet prompt',
+  'candid-street-portrait': 'Street photography prompt', 'brand-mascot': 'Mascot prompt', 'deck-outline': 'ChatGPT presentation prompt',
+  'cold-outreach-email': 'Cold email prompt', 'meeting-notes-to-actions': 'Meeting notes prompt', 'social-content-calendar': 'Social media post prompt',
+  'research-brief': 'ChatGPT research prompt', 'product-description': 'Product description prompt', 'customer-reply': 'Customer service reply prompt',
+  'job-post': 'Job description prompt',
+};
+for (const p of BASE) p.keyword = KEYWORDS[p.slug];
+export const PROMPTS: Prompt[] = [...BASE, ...MORE];
+// Order on the library page follows FIELDS.
+
 export const PROMPT_BY_SLUG = Object.fromEntries(PROMPTS.map((p) => [p.slug, p]));
 export const GROUPS_BY_FIELD = (Object.keys(FIELDS) as FieldKey[]).map((f) => ({
   field: f,
   label: FIELDS[f],
   groups: [...new Set(PROMPTS.filter((p) => p.field === f).map((p) => p.group))],
 }));
+
+export const kw = (p: Prompt) => p.keyword ?? `${p.title} prompt`;
+export function relatedPrompts(p: Prompt, n = 4) {
+  const same = PROMPTS.filter((x) => x.slug !== p.slug && x.group === p.group && x.field === p.field);
+  const field = PROMPTS.filter((x) => x.slug !== p.slug && x.field === p.field && x.group !== p.group);
+  return [...same, ...field].slice(0, n);
+}

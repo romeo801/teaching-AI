@@ -309,3 +309,13 @@ main:has(> section:last-child .dark-sec) + .site-foot { margin-top: 0; }
 .blanks { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: baseline; margin: 0; }
 .blanks dt, .blanks dd { margin: 0; }
 .blanks dd { color: var(--ink-2); }
+
+/* Fill in the blanks */
+.fill { display: grid; gap: 10px; align-content: start; }
+.fill .pd-h { margin-bottom: 0; }
+.fill .muted { margin: 0 0 4px; }
+.fill-row { display: grid; gap: 4px; }
+.fill-k { font: 700 13px var(--sans); color: var(--green-dark); }
+.fill-row input, .fill-row textarea { font: 500 16px var(--sans); width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); resize: vertical; }
+.fill-row input:focus, .fill-row textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.ptext mark.filled { background: var(--mint); color: var(--ink); border-style: solid; }

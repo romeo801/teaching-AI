@@ -2,8 +2,8 @@
 // Renders the blocks of one lesson.
 import type { Block } from '../../data/courses/types';
 import { rich, promptHtml } from '../../lib/rich';
-interface Props { blocks: Block[]; lessonKey: string; done?: string[] }
-const { blocks, lessonKey, done = [] } = Astro.props;
+interface Props { blocks: Block[]; lessonKey: string; lesson?: string; done?: string[]; saved?: Record<string, Record<string, string>> }
+const { blocks, lessonKey, lesson = '', done = [], saved = {} } = Astro.props;
 const fill = (out: string) => out;
 ---
 <div class="blocks">
@@ -40,7 +40,7 @@ const fill = (out: string) => out;
         </figure>
       );
       case 'template': return (
-        <section class="b-tpl" data-tpl={`${lessonKey}.${b.id}`} data-output={b.output}>
+        <section class="b-tpl" data-tpl={`${lessonKey}.${b.id}`} data-tpl-id={b.id} data-output={b.output} data-saved={saved[`${lesson}.${b.id}`] ? JSON.stringify(saved[`${lesson}.${b.id}`]) : undefined}>
           <h3 class="b-sub">{b.title}</h3>
           <div class="tpl-fields">
             {b.fields.map((f) => (
@@ -53,7 +53,7 @@ const fill = (out: string) => out;
             <div class="b-prompt-h"><span class="kicker">Your result</span><button class="copy" type="button" data-copy={b.output}>Copy</button></div>
             <p class="ptext tpl-text" aria-live="polite" set:html={promptHtml(b.output.replace(/\{(\w+)\}/g, (_m, k) => `[${b.fields.find((f) => f.key === k)?.label ?? k}]`))} />
           </div>
-          <p class="muted small">Saved on this device as you type.</p>
+          <p class="muted small tpl-note">Saved as you type.</p>
         </section>
       );
       case 'tip': return <aside class:list={['b-tip', b.kind ?? 'tip']}><strong>{b.kind === 'warn' ? 'Watch out' : b.kind === 'win' ? 'Quick win' : 'Tip'}</strong><span set:html={rich(b.text)} /></aside>;

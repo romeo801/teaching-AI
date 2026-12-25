@@ -4,7 +4,7 @@ import { grants, type Item } from '../../data/products';
 
 export async function ownedItems(email: string) {
   await ensureSchema();
-  const { results } = await db().prepare('SELECT product FROM purchases WHERE email = ? AND refunded_at IS NULL').bind(email).all<{ product: string }>();
+  const { results } = await db().prepare('SELECT product FROM purchases WHERE email = ? AND refunded_at IS NULL AND disputed_at IS NULL').bind(email).all<{ product: string }>();
   const set = new Set<Item>();
   for (const r of results) for (const i of grants(r.product)) set.add(i);
   return set;

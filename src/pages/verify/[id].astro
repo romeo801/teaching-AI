@@ -1,0 +1,29 @@
+---
+// Public page to check a certificate is genuine.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { db, ensureSchema } from '../../lib/server/db';
+import { COURSE_BY_SLUG } from '../../data/courses/meta';
+const id = String(Astro.params.id ?? '').toUpperCase().slice(0, 20);
+await ensureSchema();
+const cert = /^[A-Z0-9]+$/.test(id) ? await db().prepare('SELECT name, course, issued_at FROM certificates WHERE id = ?').bind(id).first<{ name: string; course: string; issued_at: number }>() : null;
+if (!cert) Astro.response.status = 404;
+const course = cert ? COURSE_BY_SLUG[cert.course] : null;
+---
+<Base title="Check a certificate" description="Check that a Learn by Lunch certificate is genuine." noindex>
+  <section class="section wrap" style="max-width:720px">
+    {cert && course ? (
+      <>
+        <p class="kicker">Certificate {id}</p>
+        <h1 class="h2" style="margin:10px 0 14px">This certificate is genuine</h1>
+        <p><strong>{cert.name}</strong> completed <strong>{course.title}</strong> on {new Date(cert.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}, finishing every lesson and passing the final check.</p>
+        <p><a href={`/courses/${course.slug}/`}>See what the course covers</a></p>
+      </>
+    ) : (
+      <>
+        <h1 class="h2">Certificate not found</h1>
+        <p>We have no certificate with the number <strong>{id || '(empty)'}</strong>. Check the number on the certificate, or write to hello@learnbylunch.com.</p>
+      </>
+    )}
+  </section>
+</Base>

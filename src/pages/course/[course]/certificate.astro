@@ -1,44 +1,72 @@
 ---
+// Certificate of completion: all lessons done and the final check passed.
 export const prerender = false;
 import Base from '../../../layouts/Base.astro';
 import { courseGate } from '../../../lib/server/gate';
 import { progressFor } from '../../../lib/server/courses';
+import { db, now } from '../../../lib/server/db';
+import { randomToken } from '../../../lib/server/crypto';
+import { SITE } from '../../../data/site';
+
 const g = await courseGate(Astro);
 if ('notFound' in g) return new Response(null, { status: 404 });
-const { meta, user, owns, slug } = g;
+const { course, meta, user, owns, slug } = g;
 if (!user) return Astro.redirect(`/login/?next=${encodeURIComponent(`/course/${slug}/certificate/`)}`);
 if (!owns) return Astro.redirect(`/course/${slug}/`);
 const p = await progressFor(user.id, slug);
-if (!p.quiz?.passed_at) return Astro.redirect(`/course/${slug}/quiz/`);
-const date = new Date(p.quiz.passed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const certId = (user.id.slice(0, 8) + slug.slice(0, 4)).toUpperCase();
+const missing = course.lessons.filter((l) => !p.done.has(l.slug));
+const passed = !!p.quiz?.passed_at;
+let cert: { id: string; name: string; issued_at: number } | null = null;
+if (passed && !missing.length && user.name) {
+  cert = await db().prepare('SELECT id, name, issued_at FROM certificates WHERE user_id = ? AND course = ?').bind(user.id, slug).first();
+  if (!cert) {
+    const id = randomToken(9).replace(/[-_]/g, 'x').slice(0, 12).toUpperCase();
+    await db().prepare('INSERT OR IGNORE INTO certificates (id, user_id, course, name, issued_at) VALUES (?, ?, ?, ?, ?)').bind(id, user.id, slug, user.name, now()).run();
+    cert = await db().prepare('SELECT id, name, issued_at FROM certificates WHERE user_id = ? AND course = ?').bind(user.id, slug).first();
+  }
+}
+const date = cert ? new Date(cert.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const verifyUrl = cert ? `https://${SITE.domain}/verify/${cert.id}/` : '';
 ---
 <Base title={`Certificate · ${meta.short}`} description="Certificate of completion" noindex>
   <section class="section wrap cert-wrap">
     <div class="no-print">
       <a class="back" href={`/course/${slug}/`}>← Course home</a>
-      {!user.name ? (
+      {(!passed || missing.length > 0) ? (
+        <div class="todo">
+          <h1 class="h2">Almost there</h1>
+          <p>Your certificate unlocks when you've finished every lesson and passed the final check.</p>
+          <ul class="ticks small-ticks">
+            {missing.length > 0 && <li>Lessons left: {missing.map((l, i) => <>{i > 0 && ', '}<a href={`/course/${slug}/${l.slug}/`}>{l.title}</a></>)}</li>}
+            {!passed && <li><a href={`/course/${slug}/quiz/`}>Pass the final check</a></li>}
+          </ul>
+        </div>
+      ) : !user.name ? (
         <form method="post" action="/api/profile/" class="name-form">
+          <h1 class="h2">Your certificate is ready</h1>
           <label for="name"><strong>Your name as it should appear on the certificate</strong></label>
-          <div><input id="name" name="name" required maxlength="80" autocomplete="name" /><input type="hidden" name="back" value={`/course/${slug}/certificate/`} /><button class="btn" type="submit">Save name</button></div>
+          <div><input id="name" name="name" required maxlength="80" autocomplete="name" /><input type="hidden" name="back" value={`/course/${slug}/certificate/`} /><button class="btn" type="submit">Create my certificate</button></div>
         </form>
       ) : (
-        <p class="muted">Print it or save it as a PDF from your browser's print menu. <button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p>
+        <p class="muted">Print it or save it as a PDF from your browser. Anyone can check it's real at <a href={verifyUrl}>{verifyUrl.replace('https://', '')}</a>. <button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p>
       )}
     </div>
-    <div class="cert">
-      <p class="cert-brand">Learn by Lunch</p>
-      <p class="cert-k">Certificate of completion</p>
-      <p class="cert-name">{user.name ?? 'Your name'}</p>
-      <p>has completed the hands-on course</p>
-      <p class="cert-course">{meta.title}</p>
-      <p class="cert-meta">Passed the final check on {date} · Certificate {certId}</p>
-    </div>
+    {cert && (
+      <div class="cert">
+        <p class="cert-brand">Learn by Lunch</p>
+        <p class="cert-k">Certificate of completion</p>
+        <p class="cert-name">{cert.name}</p>
+        <p>has completed the hands-on course</p>
+        <p class="cert-course">{meta.title}</p>
+        <p class="cert-meta">Completed on {date} · Certificate {cert.id}<br />Verify at {verifyUrl.replace('https://', '')}</p>
+      </div>
+    )}
   </section>
 </Base>
 <style>
   .back { font-weight: 700; color: var(--green-dark); display: inline-block; padding: 8px 0; }
-  .name-form { display: grid; gap: 8px; margin: 12px 0 24px; }
+  .todo { max-width: 640px; } .todo .h2, .name-form .h2 { margin: 12px 0; }
+  .name-form { display: grid; gap: 8px; margin: 12px 0 24px; max-width: 640px; }
   .name-form div { display: flex; gap: 10px; flex-wrap: wrap; }
   .name-form input { font: 500 17px var(--sans); min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); flex: 1 1 240px; }
   .cert { margin-top: 20px; aspect-ratio: 1.414; max-width: 900px; border: 10px solid var(--dark); outline: 2px solid var(--green); outline-offset: -22px; background: var(--white); display: grid; place-content: center; text-align: center; gap: 10px; padding: 40px; }

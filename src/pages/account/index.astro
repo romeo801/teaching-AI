@@ -67,8 +67,11 @@ const empty = !courses.length && !workshops.length;
       </>
     )}
     <div class="acc-foot">
-      <form method="post" action="/logout/"><button class="link-btn" type="submit">Sign out</button></form>
-      <p class="muted small">Want your account and data deleted? Email <a href="mailto:hello@learnbylunch.com">hello@learnbylunch.com</a>.</p>
+      <div class="acc-actions">
+        <form method="post" action="/logout/"><button class="link-btn" type="submit">Sign out</button></form>
+        <form method="post" action="/logout/"><input type="hidden" name="everywhere" value="1" /><button class="link-btn" type="submit">Sign out on all devices</button></form>
+      </div>
+      <p class="muted small"><a href="/account/delete/">Delete my account</a> · Questions? <a href="mailto:hello@learnbylunch.com">hello@learnbylunch.com</a></p>
     </div>
   </section>
 </Base>
@@ -90,5 +93,6 @@ const empty = !courses.length && !workshops.length;
   .ws-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); flex-wrap: wrap; }
   .ws-list li > span { display: grid; gap: 2px; }
   .acc-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .acc-actions { display: flex; gap: 22px; flex-wrap: wrap; }
   .link-btn { background: none; border: 0; font: 700 16px var(--sans); color: var(--green-dark); text-decoration: underline; cursor: pointer; padding: 10px 0; }
 </style>

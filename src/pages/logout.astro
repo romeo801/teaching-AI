@@ -1,6 +1,9 @@
 ---
 export const prerender = false;
 import { endSession, sameOrigin } from '../lib/server/auth';
-if (Astro.request.method === 'POST' && sameOrigin(Astro.request)) await endSession(Astro.cookies);
+if (Astro.request.method === 'POST' && sameOrigin(Astro.request)) {
+  const form = await Astro.request.formData();
+  await endSession(Astro.cookies, form.get('everywhere') === '1');
+}
 return Astro.redirect('/', 303);
 ---

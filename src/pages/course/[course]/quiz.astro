@@ -12,7 +12,7 @@ const p = await progressFor(user.id, slug);
 const need = Math.ceil(course.quiz.length * 0.75);
 ---
 <Base title={`Final check · ${meta.short}`} description="Final check" noindex>
-  <section class="section wrap quiz-wrap" data-course={slug}>
+  <section class="section wrap quiz-wrap" data-course={slug} data-all-done={p.pct === 100 ? '1' : '0'}>
     <p class="print-note">Learn by Lunch courses are read online in your account at learnbylunch.com and can't be printed.</p>
     <a class="back" href={`/course/${slug}/`}>← Course home</a>
     <h1 class="h2">Final check: {meta.short}</h1>
@@ -44,10 +44,18 @@ const need = Math.ceil(course.quiz.length * 0.75);
     if (answers.some((a) => a === undefined)) { err.hidden = false; sets.find((s, i) => answers[i] === undefined)?.querySelector('input')?.focus(); return; }
     err.hidden = true;
     const btn = form.querySelector('button')!; btn.disabled = true; btn.textContent = 'Checking…';
-    const r = await fetch('/api/quiz/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: wrap.dataset.course, answers: answers.map(Number) }) });
-    btn.disabled = false; btn.textContent = 'Check my answers';
-    if (!r.ok) { err.textContent = 'Something went wrong. Please try again.'; err.hidden = false; return; }
-    const data = await r.json();
+    let data;
+    try {
+      const r = await fetch('/api/quiz/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: wrap.dataset.course, answers: answers.map(Number) }) });
+      if (r.status === 401) { location.href = `/login/?next=${encodeURIComponent(location.pathname)}`; return; }
+      if (!r.ok) throw new Error(String(r.status));
+      data = await r.json();
+    } catch {
+      err.textContent = 'We couldn\'t check your answers. Check your internet connection and try again; your answers are still selected.'; err.hidden = false;
+      return;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Check my answers';
+    }
     data.results.forEach((x: { correct: boolean; answer: number; why: string }, i: number) => {
       const s = sets[i];
       s.classList.toggle('ok', x.correct); s.classList.toggle('bad', !x.correct);
@@ -59,7 +67,7 @@ const need = Math.ceil(course.quiz.length * 0.75);
     res.hidden = false;
     res.className = 'qres ' + (data.passed ? 'pass' : 'fail');
     res.innerHTML = data.passed
-      ? `<h2 class="h3">You passed: ${data.score}/${data.total}</h2><p>Your certificate is ready.</p><a class="btn" href="/course/${c}/certificate/">Get your certificate →</a>`
+      ? `<h2 class="h3">You passed: ${data.score}/${data.total}</h2><p>${wrap.dataset.allDone === '1' ? 'Your certificate is ready.' : 'Finish the remaining lessons to unlock your certificate.'}</p><a class="btn" href="/course/${c}/certificate/">${wrap.dataset.allDone === '1' ? 'Get your certificate →' : 'See what\'s left →'}</a>`
       : `<h2 class="h3">${data.score}/${data.total}: almost there</h2><p>Read the explanations above, then try again. You need ${Math.ceil(data.total * 0.75)} correct.</p><button class="btn" type="button" id="again">Try again</button>`;
     res.focus();
     res.querySelector('#again')?.addEventListener('click', () => { form.reset(); sets.forEach((s) => { s.classList.remove('ok', 'bad'); s.querySelector<HTMLElement>('.qwhy')!.hidden = true; s.querySelectorAll('label').forEach((l) => l.classList.remove('right')); }); res.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); });

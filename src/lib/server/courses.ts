@@ -14,9 +14,12 @@ export async function progressFor(userId: string, course: string) {
   const { results } = await db().prepare('SELECT lesson, steps, done_at FROM progress WHERE user_id = ? AND course = ?').bind(userId, course).all<{ lesson: string; steps: string | null; done_at: number | null }>();
   const done = new Set(results.filter((r) => r.done_at).map((r) => r.lesson));
   const steps: Record<string, string[]> = {};
-  for (const r of results) steps[r.lesson] = r.steps ? JSON.parse(r.steps) : [];
+  for (const r of results) { try { steps[r.lesson] = r.steps ? JSON.parse(r.steps) : []; } catch { steps[r.lesson] = []; } }
   const quiz = await db().prepare('SELECT score, total, passed_at FROM quiz_results WHERE user_id = ? AND course = ?').bind(userId, course).first<{ score: number; total: number; passed_at: number | null }>();
+  const ws = await db().prepare('SELECT tpl, data FROM worksheets WHERE user_id = ? AND course = ?').bind(userId, course).all<{ tpl: string; data: string }>();
+  const worksheets: Record<string, Record<string, string>> = {};
+  for (const r of ws.results) { try { worksheets[r.tpl] = JSON.parse(r.data); } catch { /* skip */ } }
   const c = CONTENT[course];
   const pct = c ? Math.round((c.lessons.filter((l) => done.has(l.slug)).length / c.lessons.length) * 100) : 0;
-  return { done, steps, quiz, pct };
+  return { done, steps, quiz, pct, worksheets };
 }

@@ -20,6 +20,7 @@ if (Astro.request.method === 'POST') {
   }
 }
 Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 Astro.response.headers.set('Referrer-Policy', 'same-origin'); // keeps the token out of links to other sites
 ---
 <Base title="Finish signing in" description="Finish signing in to Learn by Lunch." noindex>

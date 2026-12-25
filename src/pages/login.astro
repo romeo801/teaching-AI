@@ -2,7 +2,7 @@
 // Sign in or create an account: enter your email, get a one-time link.
 export const prerender = false;
 import Base from '../layouts/Base.astro';
-import { currentUser, createLoginLink, normEmail, validEmail, safeNext, LINK_MINUTES } from '../lib/server/auth';
+import { currentUser, createLoginLink, normEmail, validEmail, safeNext, sameOrigin, LINK_MINUTES } from '../lib/server/auth';
 import { rateLimit } from '../lib/server/db';
 import { sendEmail, signInEmail } from '../lib/server/email';
 import { env } from '../lib/server/env';
@@ -23,16 +23,23 @@ if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   email = normEmail(String(form.get('email') ?? ''));
   const postNext = safeNext(String(form.get('next') ?? ''));
-  if (!validEmail(email)) {
+  const local = ['localhost', '127.0.0.1'].includes(url.hostname);
+  if (!sameOrigin(Astro.request)) {
+    error = 'Something went wrong. Please reload the page and try again.';
+  } else if (!validEmail(email)) {
     error = 'Please enter a valid email address, like name@example.com.';
   } else if (!(await rateLimit(`login:${email}`, 5, 3_600_000)) || !(await rateLimit(`login-ip:${clientIp(Astro.request)}`, 30, 3_600_000))) {
     error = 'Too many sign-in links were requested. Please wait a few minutes and try again, or use the last link we sent.';
   } else {
     const link = await createLoginLink(email, postNext);
     const m = signInEmail(link);
-    await sendEmail(email, m.subject, m.html, m.text);
-    if (env.DEV_SHOW_LINK === '1' && ['localhost', '127.0.0.1'].includes(url.hostname)) devLink = link.replace(env.SITE_URL, url.origin);
-    state = 'sent';
+    const sent = await sendEmail(email, m.subject, m.html, m.text);
+    if (env.DEV_SHOW_LINK === '1' && local) devLink = link.replace(env.SITE_URL, url.origin);
+    if (sent.ok || devLink) state = 'sent';
+    else {
+      console.error(JSON.stringify({ event: 'signin_email_failed', skipped: sent.skipped }));
+      error = `We couldn't send the email just now. Please try again in a few minutes. If it keeps happening, write to ${env.EMAIL_FROM.replace(/.*</, '').replace('>', '')} and we'll get you in.`;
+    }
   }
 }
 Astro.response.headers.set('Cache-Control', 'no-store');

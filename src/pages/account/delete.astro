@@ -1,0 +1,40 @@
+---
+// Delete your account: removes progress, worksheets, certificates and sessions.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import { currentUser, deleteAccount, endSession, normEmail, sameOrigin } from '../../lib/server/auth';
+const user = await currentUser(Astro.cookies);
+if (!user) return Astro.redirect('/login/?next=/account/delete/');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (!sameOrigin(Astro.request)) error = 'Something went wrong. Please reload the page and try again.';
+  else if (normEmail(String(form.get('confirm') ?? '')) !== user.email) error = 'Type your email address exactly as shown to confirm.';
+  else {
+    await deleteAccount(user.id);
+    await endSession(Astro.cookies);
+    return Astro.redirect('/?account=deleted', 303);
+  }
+}
+---
+<Base title="Delete your account" description="Delete your Learn by Lunch account." noindex>
+  <section class="section wrap" style="max-width:640px">
+    <a href="/account/" style="font-weight:700;color:var(--green-dark);display:inline-block;padding:8px 0">← My learning</a>
+    <h1 class="h2" style="margin:12px 0">Delete your account</h1>
+    <p>This permanently deletes your account, your lesson progress, worksheet answers, quiz results and certificates, and signs you out on every device. It can't be undone.</p>
+    <p class="muted">We keep the record of what you bought, because tax law requires it. If you sign in again with the same email, your purchases will still be there, but your progress starts from zero.</p>
+    <form method="post" class="del">
+      <label for="confirm">To confirm, type your email: <strong>{user.email}</strong></label>
+      <input id="confirm" name="confirm" type="email" autocomplete="off" required aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'del-err' : undefined} />
+      {error && <p id="del-err" class="err" role="alert">{error}</p>}
+      <button class="btn danger" type="submit">Delete my account</button>
+    </form>
+  </section>
+</Base>
+<style>
+  .del { display: grid; gap: 10px; margin-top: 20px; }
+  .del input { font: 500 17px var(--sans); min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); }
+  .err { color: #a3261b; font-weight: 600; margin: 0; }
+  .btn.danger { background: #a3261b; justify-self: start; }
+</style>

@@ -1,38 +1,42 @@
 # Learn by Lunch (learnbylunch.com)
 
-Static website built with [Astro](https://astro.build). No server, no database, no AI tokens. Payments go through Stripe Payment Links.
+An [Astro](https://astro.build) site deployed to **Cloudflare Workers**:
+
+- **Public pages** (home, workshops, courses, bundles, prompts, guides, help, legal) are prerendered to static files and served from Cloudflare's static assets.
+- **Server pages** (sign-in, account, courses, certificates, API) run in the Worker via `@astrojs/cloudflare` and use a **D1** database.
+- **Payments**: Stripe Payment Links. A Stripe webhook records purchases, refunds and disputes.
+- **Email**: Resend sends sign-in links and order emails.
 
 ## Change things
-- Name, email, company details: `src/data/site.ts`
-- Payment links: `PAYMENT_LINKS` in `src/data/site.ts` (one per workshop slug, and `bundle-<slug>` for bundles)
+- Name, email, company details, payment links: `src/data/site.ts`
 - Workshops and bundles: `src/data/catalog.json`
-- Images: `public/img/` (workshop covers are drawn by `scripts/covers.py`; run `python3 scripts/covers.py` after adding a workshop)
+- Hands-on courses: `src/data/courses/` (`meta.ts` for sales info, one file per course for lessons)
+- What each Stripe product unlocks: `src/data/products.ts`
+- Security headers: `src/lib/security-headers.ts` (written to `public/_headers` on build, applied to server pages by `src/middleware.ts`)
+- Images: `public/img/` (workshop covers: `scripts/covers.py`; course covers: `scripts/course_covers.py`)
 
-## Run locally
+## Run and test locally
+```
 npm install
-npm run dev
+npm run build && npx astro preview     # builds and runs the Worker locally (workerd + local D1)
+npm test                                # in another terminal: crawls every public page at 4 widths
+```
+`npm test` needs `pip install playwright && playwright install chromium`. It checks links, images, sideways scrolling,
+headings, titles, descriptions, structured data, accessibility (axe-core), the phone menu, FAQs and the 404 page.
 
-## Put it online (Cloudflare Pages, free)
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repository.
-2. Framework preset: Astro. Build command: `npm run build`. Output folder: `dist`.
-3. Deploy. Every push to `main` updates the site automatically.
-4. Custom domain: Pages project → Custom domains → add your domain.
+## Deploy
+Cloudflare Workers Builds is connected to GitHub: build command `npm run build`, deploy command `npx wrangler deploy`.
+Every push to `main` goes live. The build writes `.wrangler/deploy/config.json`, so `wrangler deploy` uses the generated
+Worker config (`dist/server`) and static assets (`dist/client`).
 
 ## Before launch
-- Final name and domain
 - Company name, address and VAT number in `src/data/site.ts`
-- Choose a refund policy and get Terms and Privacy reviewed
-- Create the Stripe Payment Links and set each one's redirect to `https://<domain>/thanks/`
-
-## Test before every change goes live
-npm run build && npm run preview   # in one terminal
-python3 tests/check_site.py        # in another (needs: pip install playwright && playwright install chromium)
-Checks every page at 320, 390, 768 and 1440 px: broken links and images, sideways scrolling,
-headings, page titles, accessibility (axe-core), the phone menu, FAQ, sticky buy bar and the 404 page.
+- Terms and Privacy reviewed by a lawyer; VAT (OSS) checked with an accountant
+- The one-time setup below, then a full test in Stripe test mode
 
 ## Accounts, courses and payments
 
-The site is static except for these server pages (Cloudflare Worker + D1 database):
+Server pages (Cloudflare Worker + D1 database):
 
 | Path | What it does |
 | --- | --- |
@@ -40,14 +44,18 @@ The site is static except for these server pages (Cloudflare Worker + D1 databas
 | `/auth/verify/` | The emailed link lands here; one button press finishes sign-in |
 | `/account/` | "My learning": everything bought with the signed-in email |
 | `/course/<slug>/…` | Course home, lessons, final check, certificate (buyers only; lesson 1 is a free preview) |
-| `/api/stripe/webhook/` | Stripe tells us about payments and refunds here |
+| `/api/stripe/webhook/` | Stripe tells us about payments, refunds and disputes here |
+| `/verify/<id>/` | Public page to check a certificate is genuine |
+| `/account/delete/` | Delete an account (purchase records are kept for tax law) |
 
 Access is based on email: a purchase made with `name@example.com` appears for whoever signs in with that email.
 Logged-in buyers get their email prefilled at Stripe checkout so purchases land in the right account.
 
 ### One-time setup (do these yourself; never paste keys into a chat)
 
-1. **Database.** Created automatically on the first deploy (`d1_databases` in `wrangler.jsonc`, tables are made on first use).
+1. **Database.** Wrangler creates the D1 database automatically on the first deploy when `wrangler.jsonc` lists the binding
+   without a `database_id` (automatic resource provisioning, on by default since Wrangler 4.45). Tables are created by the
+   numbered migrations in `src/lib/server/db.ts` the first time the Worker uses the database.
    If the deploy log says it has no permission to create a D1 database: Cloudflare → Storage & databases → D1 → Create
    database named `learnbylunch`, then Worker → Settings → Bindings → add D1 binding, variable name `DB`.
 2. **Sign-in emails (Resend, free tier).** Create an account at resend.com → Domains → add `learnbylunch.com` and add the
@@ -70,9 +78,22 @@ Logged-in buyers get their email prefilled at Stripe checkout so purchases land 
    | Any bundle | `bundle-<slug>`, e.g. `bundle-get-started` | see catalog |
 4. **Stripe webhook.** Stripe → Developers → Webhooks → Add endpoint `https://learnbylunch.com/api/stripe/webhook/`
    (with the final slash), events `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-   `charge.refunded`. Copy its signing secret (`whsec_…`) into a Cloudflare secret named `STRIPE_WEBHOOK_SECRET`.
+   `checkout.session.async_payment_failed`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`. Copy its signing secret (`whsec_…`) into a Cloudflare secret named `STRIPE_WEBHOOK_SECRET`.
 5. **Test with Stripe test mode** before going live: buy each product with a test card, check the email arrives, the
    course appears under My learning, and a test refund removes it.
+
+### Access rules
+- Paid → access. Fully refunded → access removed. Partly refunded → access kept, amount recorded.
+- Dispute opened → access paused; won → restored; lost → stays removed.
+- Every Stripe event is stored in `stripe_events`, so retries are processed once. A database failure answers 500 so Stripe retries.
+- Certificates need every lesson marked done and the final check passed. Each has a random ID and a public check page.
+
+### Security notes
+- Sign-in links: random 32-byte tokens, only their SHA-256 hash is stored, 20-minute expiry (7 days in the order email), single use.
+- Sessions: random, stored hashed, `HttpOnly`, `Secure`, `SameSite=Lax`, 30 days. "Sign out on all devices" deletes every session.
+- Form posts and API calls must come from this site (exact `Origin` match or `Sec-Fetch-Site: same-origin`).
+- Rate limits: 5 sign-in links per email and 30 per IP per hour, recorded atomically.
+- Expired links, sessions and rate-limit rows are cleaned up automatically.
 
 ### Changing course content
 

@@ -31,4 +31,13 @@ export function productTitle(product: string) {
   if (product === `pack-${PACK.slug}`) return PACK.title;
   return product;
 }
+// List price in euros, used to sanity-check payments (discount codes may make the paid amount lower).
+export function expectedPrice(product: string): number | null {
+  const w = WORKSHOPS.find((x) => x.slug === product);
+  if (w) return w.price;
+  if (product.startsWith('bundle-')) return BUNDLES.find((x) => x.slug === product.slice(7))?.price ?? null;
+  if (product.startsWith('course-')) return COURSES.find((x) => x.slug === product.slice(7))?.price ?? null;
+  if (product === `pack-${PACK.slug}`) return PACK.price;
+  return null;
+}
 export const isKnownProduct = (p: string) => grants(p).length > 0;

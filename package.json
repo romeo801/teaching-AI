@@ -4,8 +4,9 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/write-headers.mjs && astro build",
+    "preview": "astro preview",
+    "test": "python3 tests/check_site.py"
   },
   "keywords": [],
   "author": "",

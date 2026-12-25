@@ -150,3 +150,6 @@ a { color: inherit; }
   .cards.swipe::-webkit-scrollbar { display: none; }
   .cards.swipe > * { scroll-snap-align: start; }
 }
+
+.foot-refund { margin: 40px 0 0; font-size: 13px; opacity: .75; }
+.foot-refund a { text-decoration: underline; }

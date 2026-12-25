@@ -1,10 +1,12 @@
 ---
 import Text from '../layouts/Text.astro';
-import { SITE, GUARANTEE_DAYS } from '../data/site';
+import { SITE } from '../data/site';
 ---
-<Text title="Refunds" kicker="Draft: confirm before launch">
-  {GUARANTEE_DAYS > 0
-    ? <><h2>{GUARANTEE_DAYS}-day money-back guarantee</h2><p>If a workshop isn't useful to you, email {SITE.email} within {GUARANTEE_DAYS} days of your purchase and we refund the full amount to your original payment method. You don't need to give a reason.</p></>
-    : <p>Under EU law, your 14-day right to withdraw from a digital purchase ends once you start watching, if you agreed to start straight away. If something doesn't work, email {SITE.email} and we will fix it or refund you.</p>}
-  <h2>How long a refund takes</h2><p>We send refunds through Stripe within 3 working days. Your bank may take a few more days to show it.</p>
+<Text title="Refund policy" kicker="Refunds" description="When we refund a workshop purchase.">
+  <h2>Workshops are digital content</h2>
+  <p>Once you have access to a workshop and start watching it, the purchase can't be refunded. At checkout you agree that access starts right away, and that this ends your 14-day right to withdraw under EU law.</p>
+  <h2>When we do refund</h2>
+  <p>If a video doesn't play, is incomplete, or something else is technically wrong and we can't fix it, we refund you in full. Write to {SITE.email} with your order email and what went wrong.</p>
+  <h2>How long it takes</h2>
+  <p>We reply within one working day. Refunds go back to your original payment method through Stripe within 3 working days. Your bank may take a few more days to show it.</p>
 </Text>

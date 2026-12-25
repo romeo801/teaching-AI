@@ -13,7 +13,7 @@ export const SITE = {
 
 // Money-back guarantee shown next to every buy button. Set to 0 to hide it everywhere.
 // Must match the refund policy you publish.
-export const GUARANTEE_DAYS = 14;
+export const GUARANTEE_DAYS = 0; // no money-back guarantee: refunds only for technical problems (see /refunds/)
 
 // Real customer quotes only, with permission. The section stays hidden while this is empty.
 export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];

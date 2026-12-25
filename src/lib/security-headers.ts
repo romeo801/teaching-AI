@@ -5,7 +5,7 @@ export const CSP = [
   "script-src 'self' 'unsafe-inline'", // Astro inlines small scripts and JSON-LD
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  "font-src 'self'",
+  "font-src 'self' data:",
   "connect-src 'self'",
   "frame-ancestors 'none'",
   "form-action 'self'",

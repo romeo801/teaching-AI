@@ -12,7 +12,10 @@ export type Block =
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'check'; q: string; options: string[]; answer: number; why: string } // quick question, instant feedback
   | { t: 'fix'; items: { problem: string; fix: string }[] } // "Stuck?" troubleshooting toggles
-  | { t: 'task'; title: string; text: string; done: string }; // "Your turn" exercise with a clear finish line
+  | { t: 'task'; title: string; text: string; done: string } // "Your turn" exercise with a clear finish line
+  | { t: 'story'; who: string; text: string } // the running example: what the example business did
+  | { t: 'flow'; items: { title: string; text: string }[] } // a process drawn as connected steps
+  | { t: 'img'; id: string; alt: string; caption?: string }; // example image; shown only once the file exists (see course-images.ts)
 
 export type Lesson = {
   slug: string;
@@ -27,6 +30,8 @@ export type QuizQ = { q: string; options: string[]; answer: number; why: string 
 
 export type Course = {
   slug: string;
+  checked: string; // when the tool steps were last checked, e.g. "December 2026"
+  example: string; // the running example used in every lesson
   welcome: string; // intro on the course home page
   before: string[]; // what to have ready
   lessons: Lesson[];

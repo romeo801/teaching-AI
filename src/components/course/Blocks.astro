@@ -2,8 +2,9 @@
 // Renders the blocks of one lesson.
 import type { Block } from '../../data/courses/types';
 import { rich, promptHtml } from '../../lib/rich';
-interface Props { blocks: Block[]; lessonKey: string; lesson?: string; done?: string[]; saved?: Record<string, Record<string, string>> }
-const { blocks, lessonKey, lesson = '', done = [], saved = {} } = Astro.props;
+import { COURSE_IMAGES } from '../../data/course-images';
+interface Props { blocks: Block[]; lessonKey: string; lesson?: string; course?: string; done?: string[]; saved?: Record<string, Record<string, string>> }
+const { blocks, lessonKey, lesson = '', course = '', done = [], saved = {} } = Astro.props;
 const fill = (out: string) => out;
 ---
 <div class="blocks">
@@ -82,6 +83,15 @@ const fill = (out: string) => out;
           {b.items.map((x) => <details><summary>{x.problem}</summary><p set:html={rich(x.fix)} /></details>)}
         </section>
       );
+      case 'story': return (
+        <aside class="b-story"><span class="who">{b.who}</span><p set:html={rich(b.text)} /></aside>
+      );
+      case 'flow': return (
+        <ol class="b-flow">{b.items.map((x, j) => <li><span class="n" aria-hidden="true">{j + 1}</span><strong>{x.title}</strong><span set:html={rich(x.text)} /></li>)}</ol>
+      );
+      case 'img': return COURSE_IMAGES[`${course}/${b.id}`] ? (
+        <figure class="b-img"><img src={`/img/course/${course}/${b.id}.${COURSE_IMAGES[`${course}/${b.id}`]}`} alt={b.alt} loading="lazy" />{b.caption && <figcaption set:html={rich(b.caption)} />}</figure>
+      ) : null;
       case 'task': return (
         <section class="b-task"><span class="kicker">Your turn</span><h3 class="b-sub">{b.title}</h3><p set:html={rich(b.text)} />
           <p class="done-line"><strong>You're done when:</strong> <span set:html={rich(b.done)} /></p></section>

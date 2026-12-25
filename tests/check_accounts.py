@@ -62,7 +62,7 @@ r = s.get(B + f'/course/{course}/'); check('course home for buyer', 'Start the c
 r = s.get(B + f'/course/{course}/{lessons[1]}/'); check('paid lesson for buyer', r.status_code == 200 and 'Prepare your product photo' in r.text)
 r = s.post(B + '/api/progress/', json={'course': course, 'lesson': lessons[1], 'steps': ['shoot.light', 'evil']}, headers=H); check('checklist saves only real steps', r.json().get('steps') == ['shoot.light'])
 r = s.post(B + '/api/progress/', json={'course': course, 'lesson': lessons[1], 'done': True}, headers={'Origin': 'https://evil.example'}); check('cross-site progress refused', r.status_code == 403)
-r = s.post(B + '/api/progress/', json={'course': 'first-ai-agent', 'lesson': 'what-an-agent-is', 'done': True}, headers=H); check('progress on unowned course refused', r.status_code == 403)
+r = s.post(B + '/api/progress/', json={'course': 'first-ai-agent', 'lesson': 'what-youll-build', 'done': True}, headers=H); check('progress on unowned course refused', r.status_code == 403)
 r = s.post(B + '/api/worksheet/', json={'course': course, 'lesson': lessons[0], 'id': 'offer', 'data': {'product': 'Juice', 'evil': 'x'}}, headers=H); check('worksheet saves', r.json().get('ok') is True)
 r = s.get(B + f'/course/{course}/{lessons[0]}/'); check('worksheet answer comes back from the account', '&quot;product&quot;:&quot;Juice&quot;' in r.text and 'evil' not in r.text.split('data-saved')[1][:200] if 'data-saved' in r.text else False)
 

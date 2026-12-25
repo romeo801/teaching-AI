@@ -51,12 +51,12 @@ const isDone = !!p?.done.has(lesson.slug);
         <ol>{course.lessons.map((l, i) => (!owns && !l.free) ? <li class="locked">🔒 {l.title}</li> : <li><a href={`/course/${slug}/${l.slug}/`} aria-current={i === idx ? 'page' : undefined}>{p?.done.has(l.slug) ? '✓ ' : ''}{l.title}</a></li>)}</ol>
       </details>
       <header class="p-head">
-        <p class="kicker">Lesson {idx + 1} · {lesson.minutes} min</p>
+        <p class="kicker">Lesson {idx + 1} · {lesson.minutes} min · tool steps checked {course.checked}</p>
         <h1 class="h2">{lesson.title}</h1>
         <p class="p-goal"><strong>By the end:</strong> you'll {lesson.goal}.</p>
       </header>
 
-      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} />
+      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} course={slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} />
       <p class="report muted small">Something wrong or out of date in this lesson? <a href={`mailto:hello@learnbylunch.com?subject=${encodeURIComponent(`Problem in "${meta.short}", lesson ${idx + 1}: ${lesson.title}`)}`}>Tell us</a> and we'll fix it.</p>
 
       {owns ? (

@@ -10,7 +10,8 @@ ICONS = {
   'first-ai-agent': '<circle cx="40" cy="100" r="22" fill="#6ee28f"/><circle cx="160" cy="45" r="16" fill="#efe9e1"/><circle cx="160" cy="100" r="16" fill="#efe9e1"/><circle cx="160" cy="155" r="16" fill="#efe9e1"/><path d="M62 100 L144 45 M62 100 L144 100 M62 100 L144 155" stroke="#efe9e1" stroke-width="7"/>',
   'website-ai-chatbot': '<path d="M25 40 h120 a18 18 0 0 1 18 18 v60 a18 18 0 0 1 -18 18 h-70 l-35 30 v-30 h-15 a18 18 0 0 1 -18 -18 v-60 a18 18 0 0 1 18 -18z" fill="none" stroke="#efe9e1" stroke-width="10" stroke-linejoin="round"/><circle cx="60" cy="88" r="9" fill="#6ee28f"/><circle cx="90" cy="88" r="9" fill="#6ee28f"/><circle cx="120" cy="88" r="9" fill="#6ee28f"/>',
 }
-NAMES = {'ai-video-ads': 'AI video ads', 'claude-code-for-non-coders': 'Claude Code for non-coders', 'first-ai-agent': 'Your first AI agent', 'website-ai-chatbot': 'AI chatbot for your website'}
+ICONS['grow-on-social-media'] = '<path d="M30 160 L80 110 L110 135 L170 60" fill="none" stroke="#6ee28f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M135 55 H172 V92" fill="none" stroke="#6ee28f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="55" r="20" fill="none" stroke="#efe9e1" stroke-width="9"/><path d="M22 100 a28 22 0 0 1 56 0" fill="none" stroke="#efe9e1" stroke-width="9" stroke-linecap="round"/>'
+NAMES = {'ai-video-ads': 'AI video ads', 'claude-code-for-non-coders': 'Claude Code for non-coders', 'first-ai-agent': 'Your first AI agent', 'website-ai-chatbot': 'AI chatbot for your website', 'grow-on-social-media': 'Grow on social media'}
 TPL = """<html><head><style>
 @font-face{{font-family:IT;font-weight:800;src:url('file://{F}/inter-tight/files/inter-tight-latin-800-normal.woff2')}}
 @font-face{{font-family:MR;font-weight:700;src:url('file://{F}/manrope/files/manrope-latin-700-normal.woff2')}}

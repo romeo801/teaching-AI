@@ -4,9 +4,10 @@ import { course as videoAds } from '../../data/courses/ai-video-ads';
 import { course as claudeCode } from '../../data/courses/claude-code-for-non-coders';
 import { course as agent } from '../../data/courses/first-ai-agent';
 import { course as chatbot } from '../../data/courses/website-ai-chatbot';
+import { course as social } from '../../data/courses/grow-on-social-media';
 import { db, ensureSchema } from './db';
 
-export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot].map((c) => [c.slug, c]));
+export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot, social].map((c) => [c.slug, c]));
 export const PASS = 0.75;
 
 export async function progressFor(userId: string, course: string) {

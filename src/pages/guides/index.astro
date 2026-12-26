@@ -3,10 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { GUIDES, type Guide } from '../../data/guides';
 const TOPIC: Record<string, string> = {
   'first-ai-agent': 'AI automation and agents', 'website-ai-chatbot': 'AI chatbots for your website',
-  'claude-code-for-non-coders': 'Websites with AI', 'ai-video-ads': 'AI video ads',
+  'claude-code-for-non-coders': 'Websites with AI', 'ai-video-ads': 'AI video ads', 'grow-on-social-media': 'Social media growth',
 };
 const topicOf = (g: Guide) => (g.course && TOPIC[g.course]) || (/character|image|photo|prompt/.test(g.slug) ? 'AI images and prompts' : 'AI assistants at work');
-const ORDER = ['AI automation and agents', 'AI chatbots for your website', 'Websites with AI', 'AI video ads', 'AI images and prompts', 'AI assistants at work'];
+const ORDER = ['AI automation and agents', 'AI chatbots for your website', 'Websites with AI', 'AI video ads', 'Social media growth', 'AI images and prompts', 'AI assistants at work'];
 const groups = ORDER.map((t) => [t, GUIDES.filter((g) => topicOf(g) === t)] as const).filter(([, l]) => l.length);
 const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free AI guides', url: 'https://learnbylunch.com/guides/',
   mainEntity: { '@type': 'ItemList', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://learnbylunch.com/guides/${g.slug}/`, name: g.title })) } }];

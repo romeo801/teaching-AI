@@ -18,7 +18,7 @@ export type CourseMeta = {
 export const COURSES: CourseMeta[] = [
   {
     slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
-    promise: 'Turn one product photo into three short video ads: a product reveal, a review-style ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
+    promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',
     outcome: '3 finished video ads for your own product', price: 39, minutes: 120,
     tools: ['Higgsfield', 'Veo (Gemini)', 'Nano Banana', 'CapCut'], image: '/img/c/ai-video-ads.webp', goal: 'video',
@@ -38,6 +38,13 @@ export const COURSES: CourseMeta[] = [
     tools: ['Zapier (AI by Zapier)', 'Gmail', 'Google Docs', 'n8n (optional)'], image: '/img/c/first-ai-agent.webp', goal: 'business',
   },
   {
+    slug: 'grow-on-social-media', updated: '2026-12-26', title: 'Instagram, TikTok & LinkedIn: grow your business on social media with AI', short: 'Grow on social media',
+    promise: 'Set up a social media routine you can keep in two hours a week: the right platform, a profile that converts, a 30-day plan, short videos people watch and share, search keywords, and the few numbers that show what to change.',
+    who: 'Small business owners, freelancers and personal brands who post without results, or don\'t know where to start.',
+    outcome: 'A converting profile, a 30-day plan and your first posts', price: 29, minutes: 160,
+    tools: ['Instagram', 'TikTok', 'LinkedIn or YouTube Shorts', 'ChatGPT, Claude or Gemini', 'CapCut'], image: '/img/c/grow-on-social-media.webp', goal: 'business',
+  },
+  {
     slug: 'website-ai-chatbot', updated: '2026-12-26', title: 'Tidio: put an AI chat assistant on your website that answers customers 24/7', short: 'AI chatbot for your website',
     promise: 'Give a chat assistant your own information, test it against the mistakes that matter, cover GDPR, and let it answer questions, collect leads and pass tricky chats to you.',
     who: 'Shop, café, clinic, salon and service business owners, and freelancers who want to sell chatbot setups.',
@@ -48,9 +55,9 @@ export const COURSES: CourseMeta[] = [
 
 export const PACK = {
   slug: 'ai-builder-pack', title: 'AI Builder Pack: all 4 hands-on courses', price: 139,
-  courses: COURSES.map((c) => c.slug),
+  courses: ['ai-video-ads', 'claude-code-for-non-coders', 'first-ai-agent', 'website-ai-chatbot'],
   promise: 'Video ads, your own website, your first AI agent and a website chatbot. Four finished results, with every template and checklist.',
 };
 
 export const COURSE_BY_SLUG = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
-export const packWorth = () => COURSES.reduce((s, c) => s + c.price, 0);
+export const packWorth = () => PACK.courses.reduce((s, slug) => s + (COURSE_BY_SLUG[slug]?.price ?? 0), 0);

@@ -17,7 +17,7 @@ import Reviews from '../../components/Reviews.astro';
   <section class="section wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <a class="pack reveal" href={`/courses/${PACK.slug}/`} style="margin-top:32px">
-      <span class="kicker">All 4 courses · save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
+      <span class="kicker">AI Builder Pack · 4 courses · save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
       <span class="h3">{PACK.title}: {eur(PACK.price)} <s>{eur(packWorth())}</s></span>
       <span class="muted">{PACK.promise} →</span>
     </a>

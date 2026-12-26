@@ -5,6 +5,7 @@ import Faq from '../../components/Faq.astro';
 import { GUIDES, type Guide } from '../../data/guides';
 import CourseCard from '../../components/CourseCard.astro';
 import Compare from '../../components/Compare.astro';
+import { FOUNDER } from '../../data/team';
 import { SITE, BY_SLUG } from '../../data/site';
 import { COURSE_BY_SLUG } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
@@ -21,7 +22,7 @@ const origin = `https://${SITE.domain}`;
 const url = `${origin}/guides/${g.slug}/`;
 const howTo = g.sections.find((s) => s.steps);
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, datePublished: g.published, dateModified: modified, mainEntityOfPage: url, image: origin + image, author: { '@type': 'Organization', name: SITE.name, url: origin }, publisher: { '@type': 'Organization', name: SITE.name, url: origin } },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, datePublished: g.published, dateModified: modified, mainEntityOfPage: url, image: origin + image, author: { '@type': 'Person', '@id': `${origin}/about/#romeo`, name: FOUNDER.name, url: `${origin}/about/`, sameAs: FOUNDER.sameAs }, publisher: { '@type': 'Organization', name: SITE.name, url: origin } },
   ...(howTo ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: g.title, step: howTo.steps!.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) }] : []),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -36,7 +37,7 @@ const schema = [
       <div class="wrap" style="max-width:920px">
         <a class="crumb" href="/guides/">← Guides</a>
         <h1 class="display reveal" style="font-size:clamp(36px,5vw,68px);margin:20px 0 18px">{g.title}</h1>
-        <p class="muted small">Updated <time datetime={modified}>{fmt(modified)}</time> · {SITE.name}</p>
+        <p class="muted small">Updated <time datetime={modified}>{fmt(modified)}</time> · By <a class="by" href="/about/">{FOUNDER.name}</a>, {FOUNDER.role.toLowerCase()}</p>
       </div>
     </header>
     <div class="wrap body">
@@ -70,6 +71,7 @@ const schema = [
   </section>
 </Base>
 <style>
+  .by { color: inherit; }
   .crumb { color: var(--on-dark-2); font-weight: 700; text-decoration: none; }
   .crumb:hover { text-decoration: underline; }
   .body { max-width: 920px; padding-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }

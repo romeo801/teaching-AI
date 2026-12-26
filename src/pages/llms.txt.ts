@@ -3,13 +3,17 @@ import { GUIDES } from '../data/guides';
 import { PROMPTS, FIELDS, kw } from '../data/prompts';
 import { COLLECTIONS } from '../data/collections';
 import { COURSES } from '../data/courses/meta';
+import { FOUNDER } from '../data/team';
 
 // A plain-text summary for AI assistants (llms.txt convention).
 export function GET() {
   const o = `https://${SITE.domain}`;
   const body = `# ${SITE.name}
 
-> ${SITE.name} sells recorded, two-hour AI workshops for beginners and professionals, and runs live 2-hour AI workshops for company teams. Each workshop walks through one real project step by step, with the prompts and files included. No coding is needed. Prices are one-time payments in euros.
+> ${SITE.name} sells interactive hands-on AI courses and recorded AI workshops for beginners and small businesses, and runs live 2-hour AI workshops for company teams. Each one walks through one real project step by step, with the prompts and files included. No coding is needed. Prices are one-time payments in euros.
+
+## About
+- [About ${SITE.name}](${o}/about/): Run by ${FOUNDER.name}, ${FOUNDER.role.toLowerCase()}. ${FOUNDER.short}
 
 ## Workshops
 ${WORKSHOPS.map((w) => `- [${w.title}](${o}/learn/${w.slug}/): ${w.promise} ${lengthLabel(w)}, ${w.level}, ${eur(w.price)}. Tools: ${w.tools.join(', ')}.`).join('\n')}

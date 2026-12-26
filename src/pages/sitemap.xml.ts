@@ -14,7 +14,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function GET() {
   const origin = `https://${SITE.domain}`;
   const entries: Entry[] = [
-    ...['/', '/courses/', '/courses/ai-builder-pack/', '/learn/', '/bundles/', '/teams/', '/prompts/', '/guides/', '/help/', '/terms/', '/privacy/', '/refunds/'].map((path) => ({ path })),
+    ...['/', '/courses/', '/courses/ai-builder-pack/', '/learn/', '/bundles/', '/teams/', '/prompts/', '/guides/', '/about/', '/help/', '/terms/', '/privacy/', '/refunds/'].map((path) => ({ path })),
     ...WORKSHOPS.map((w) => ({ path: `/learn/${w.slug}/`, images: [{ loc: w.image, title: w.title }] })),
     ...BUNDLES.map((b) => ({ path: `/bundles/${b.slug}/` })),
     ...GUIDES.map((g) => ({ path: `/guides/${g.slug}/`, lastmod: g.updated ?? g.published })),

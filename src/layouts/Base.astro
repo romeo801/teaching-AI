@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import { FOUNDER } from '../data/team';
 import { SITE } from '../data/site';
 interface Props { title?: string; description?: string; image?: string; schema?: object[]; noindex?: boolean }
 const { title, description = 'Recorded AI workshops that walk you through real projects, step by step. No code, no jargon.', image = '/img/og.jpg', schema = [], noindex = false } = Astro.props;
@@ -12,7 +13,7 @@ const canonical = new URL(path, origin).href;
 const ogImage = new URL(image, origin).href;
 // Site-wide structured data: who we are and what the site is.
 const baseSchema = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${origin}/#org`, name: SITE.name, url: origin, logo: { '@type': 'ImageObject', url: `${origin}/logo.png`, width: 512, height: 512 }, image: `${origin}/logo.png`, email: SITE.email, description: 'Recorded AI workshops, interactive hands-on courses and live team sessions for beginners and small businesses, on tools such as ChatGPT, Claude, Claude Code, Zapier, Nano Banana and Higgsfield.', knowsAbout: ['Generative AI', 'AI image generation', 'AI video ads', 'AI chatbots', 'AI automation', 'Prompt writing', 'Claude Code'], ...(SITE.social.length ? { sameAs: SITE.social } : {}) },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${origin}/#org`, name: SITE.name, url: origin, logo: { '@type': 'ImageObject', url: `${origin}/logo.png`, width: 512, height: 512 }, image: `${origin}/logo.png`, email: SITE.email, description: 'Recorded AI workshops, interactive hands-on courses and live team sessions for beginners and small businesses, on tools such as ChatGPT, Claude, Claude Code, Zapier, Nano Banana and Higgsfield.', knowsAbout: ['Generative AI', 'AI image generation', 'AI video ads', 'AI chatbots', 'AI automation', 'Prompt writing', 'Claude Code'], ...(SITE.social.length ? { sameAs: SITE.social } : {}), founder: { '@type': 'Person', '@id': `${origin}/about/#romeo`, name: FOUNDER.name, url: `${origin}/about/`, sameAs: FOUNDER.sameAs } },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${origin}/#site`, name: SITE.name, url: origin, publisher: { '@id': `${origin}/#org` }, inLanguage: 'en' },
 ];
 const nav = [
@@ -85,7 +86,7 @@ const nav = [
           <p style="max-width:34ch;margin:14px 0 0;opacity:.85">{SITE.tagline} Recorded workshops, real projects, no jargon.</p>
         </div>
         <div><h4>Learn</h4><ul><li><a href="/courses/">Hands-on courses</a></li><li><a href="/learn/">All workshops</a></li><li><a href="/bundles/">Bundles</a></li><li><a href="/teams/">For teams</a></li><li><a href="/prompts/">Prompt library</a></li><li><a href="/guides/">Free guides</a></li></ul></div>
-        <div><h4>Support</h4><ul><li><a href="/help/">Help and FAQ</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul></div>
+        <div><h4>Support</h4><ul><li><a href="/about/">About</a></li><li><a href="/help/">Help and FAQ</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/refunds/">Refunds</a></li></ul></div>
       </div>
       <p class="foot-refund">Courses and workshops are digital content: refunds only if there is a technical problem we can't fix. <a href="/refunds/">Refund policy</a></p>

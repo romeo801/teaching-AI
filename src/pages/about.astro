@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { FOUNDER } from '../data/team';
+const origin = `https://${SITE.domain}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${SITE.name}`, url: `${origin}/about/`, about: { '@id': `${origin}/#org` }, mainEntity: { '@id': `${origin}/about/#romeo` } },
+  { '@context': 'https://schema.org', '@type': 'Person', '@id': `${origin}/about/#romeo`, name: FOUNDER.name, jobTitle: FOUNDER.role, url: `${origin}/about/`,
+    worksFor: { '@id': `${origin}/#org` }, sameAs: FOUNDER.sameAs, knowsAbout: FOUNDER.knowsAbout, description: FOUNDER.short },
+];
+const facts = [
+  ['13 years', 'in marketing'],
+  ['6+ years', 'teaching online'],
+  ['7 years', 'working with AI'],
+];
+---
+<Base title={`About ${SITE.name}: who teaches the courses`} description="Learn by Lunch is run by Romeo, a marketer and online teacher with 13 years in marketing, 6+ years teaching online and about 7 years working with AI." schema={schema}>
+  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
+    <div class="glow g1"></div>
+    <div class="wrap">
+      <p class="kicker reveal">About</p>
+      <h1 class="display reveal" style="margin:16px 0 24px">Hi, I'm <span class="acc">Romeo.</span></h1>
+      <p class="lead reveal" style="max-width:60ch">I run Learn by Lunch and create the courses, workshops and guides on it. My aim is simple: you finish each one with something real, built with AI, in about the time of a long lunch.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="facts">{facts.map(([n, l]) => <div class="fact reveal"><span class="n">{n}</span><span class="muted">{l}</span></div>)}</div>
+  </section>
+
+  <section class="section wrap prose about" style="padding-top:0">
+    <h2 class="h2">My background</h2>
+    <p>I have worked in marketing for 13 years and have taught online for more than 6 years, through different companies. I have also worked as a consultant for several startups and large businesses.</p>
+    <p>My work with AI started about 7 years ago, before ChatGPT existed. I was part of a team that researched AI and built an AI system of our own, so I watched the technology grow from the inside long before it reached everyone's phone.</p>
+
+    <h2 class="h2">Why Learn by Lunch</h2>
+    <p>Most people don't need to know how AI works. They need to know how to get one useful thing done with it, today. So every course here is built around a single project: an inbox assistant, a chatbot on your website, your own website, a set of video ads. You follow one example business from start to finish, with the prompts, templates and checks I use myself.</p>
+    <p>I keep the courses honest. They say what a tool costs, when you need a paid plan, what can go wrong and how to undo it. When tools change, I update the lessons and show the date at the top of each course.</p>
+
+    <h2 class="h2">How I check the content</h2>
+    <ul class="ticks">
+      <li>Tool steps and plan limits are checked against each tool's own pages, and every course shows when it was last updated.</li>
+      <li>Guides start with a short, direct answer and say when facts were checked.</li>
+      <li>Reviews on the site come from real buyers and say where they come from.</li>
+    </ul>
+
+    <h2 class="h2">Get in touch</h2>
+    <p>Questions about a course, or a live session for your team? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or connect with me on <a href={FOUNDER.sameAs[0]} rel="me noopener">LinkedIn</a>.</p>
+  </section>
+</Base>
+<style>
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fact { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 22px 24px; display: grid; gap: 4px; }
+  .fact .n { font-family: var(--head); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1; color: var(--green); }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+  .about.prose { max-width: var(--max); }
+  .about > * { max-width: 70ch; margin-left: 0; margin-right: 0; }
+  .about .h2 { margin: 36px 0 12px; }
+  .about p { font-size: 18px; line-height: 1.65; }
+  .about .ticks { margin-bottom: 1em; }
+</style>

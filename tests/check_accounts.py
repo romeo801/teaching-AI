@@ -67,6 +67,8 @@ r = s.post(B + '/api/worksheet/', json={'course': course, 'lesson': lessons[0], 
 r = s.get(B + f'/course/{course}/{lessons[0]}/'); check('worksheet answer comes back from the account', '&quot;product&quot;:&quot;Juice&quot;' in r.text and 'evil' not in r.text.split('data-saved')[1][:200] if 'data-saved' in r.text else False)
 
 # Quiz and certificate rules
+r = s.post(B + '/api/quiz/', json={'course': course, 'answers': [2, 2, 2, 2, 2, 2, 2, 2]}, headers=H); j = r.json()
+check('failed quiz hides the answer key', j.get('passed') is False and all(x['answer'] is None and x['why'] is None for x in j['results'] if not x['correct']), r.text)
 r = s.post(B + '/api/quiz/', json={'course': course, 'answers': [1, 0, 0, 1, 1, 1, 0, 1]}, headers=H); check('quiz pass', r.json().get('passed') is True, r.text)
 r = s.get(B + f'/course/{course}/certificate/'); check('certificate needs every lesson', 'Almost there' in r.text and 'Lessons left' in r.text)
 for l in lessons: s.post(B + '/api/progress/', json={'course': course, 'lesson': l, 'done': True}, headers=H)

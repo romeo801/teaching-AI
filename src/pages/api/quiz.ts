@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { currentUser, sameOrigin } from '../../lib/server/auth';
 import { ownsCourse } from '../../lib/server/access';
 import { CONTENT, PASS } from '../../lib/server/courses';
-import { db, now } from '../../lib/server/db';
+import { db, now, rateLimit } from '../../lib/server/db';
 import { json } from '../../lib/server/http';
 
 export const POST: APIRoute = async ({ request, cookies }) => {
@@ -16,6 +16,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   const c = CONTENT[String(b.course)];
   if (!c) return json({ error: 'not found' }, 404);
   if (!(await ownsCourse(user.email, c.slug))) return json({ error: 'not owned' }, 403);
+  if (!(await rateLimit(`quiz:${user.id}:${c.slug}`, 10, 3_600_000))) return json({ error: 'too many attempts' }, 429);
   const answers = Array.isArray(b.answers) ? b.answers : [];
   const results = c.quiz.map((q, i) => ({ correct: Number(answers[i]) === q.answer, answer: q.answer, why: q.why }));
   const score = results.filter((r) => r.correct).length;
@@ -26,5 +27,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       ON CONFLICT(user_id, course) DO UPDATE SET score = MAX(score, excluded.score), total = excluded.total, passed_at = COALESCE(passed_at, excluded.passed_at), updated_at = excluded.updated_at`)
       .bind(user.id, c.slug, score, c.quiz.length, passed ? now() : null, now()).run();
   }
-  return json({ score, total: c.quiz.length, passed, results });
+  // The full answer key is only shown once the quiz is passed. Before that, learners see which
+  // questions were right and the explanation for those, so the key can't be read off one attempt.
+  const shown = results.map((r) => (passed || r.correct ? r : { correct: false, answer: null, why: null }));
+  return json({ score, total: c.quiz.length, passed, results: shown });
 };

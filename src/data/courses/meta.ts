@@ -38,6 +38,27 @@ export const COURSES: CourseMeta[] = [
     tools: ['Lovable (free plan to start, Pro for a month recommended)', 'Lovable Cloud', 'A domain (optional)'], image: '/img/c/first-app-without-code.webp', goal: 'build',
   },
   {
+    slug: 'use-ai-safely', updated: '2026-12-26', title: 'Use AI safely: privacy, GDPR and the EU AI Act for small businesses', short: 'Use AI safely',
+    promise: 'What never to paste, how to switch off training, what the GDPR and EU AI Act ask of you in 2026, and a one-page AI policy for your team.',
+    who: 'Business owners, managers and teams who use AI tools at work and want to do it without risking client data or breaking rules.',
+    outcome: 'A one-page AI policy and a training record for your team', price: 29, minutes: 128,
+    tools: ['ChatGPT, Claude, Gemini or Copilot (any plan)', 'Your current AI tools and their settings'], image: '/img/c/use-ai-safely.webp', goal: 'business',
+  },
+  {
+    slug: 'ai-for-spreadsheets', updated: '2026-12-26', title: 'Excel and Google Sheets with AI: formulas, clean data and reports', short: 'Spreadsheets with AI',
+    promise: 'Describe what you want in plain words and get formulas, clean data, summary tables, charts and a monthly report that updates in minutes.',
+    who: 'Anyone who works in spreadsheets and knows little more than SUM: owners, office staff, freelancers and managers.',
+    outcome: 'A monthly report that updates in minutes', price: 29, minutes: 129,
+    tools: ['Excel or Google Sheets', 'ChatGPT or Claude (free)', 'Copilot in Excel or Gemini in Sheets (optional)'], image: '/img/c/ai-for-spreadsheets.webp', goal: 'business',
+  },
+  {
+    slug: 'connect-ai-to-your-tools', updated: '2026-12-26', title: 'Connect AI to your business tools: Gmail, Calendar, Drive and more', short: 'Connect AI to your tools',
+    promise: 'Connect Claude or ChatGPT to Gmail, Calendar, Drive, your other apps and Zapier, keep it safe, and get a daily briefing that runs by itself.',
+    who: 'Business owners and teams who copy and paste between their apps and an AI assistant all day.',
+    outcome: 'Your AI assistant connected to your tools, with a daily briefing', price: 39, minutes: 124,
+    tools: ['Claude or ChatGPT', 'Gmail, Google Calendar and Drive (or Microsoft 365)', 'Zapier (optional)'], image: '/img/c/connect-ai-to-your-tools.webp', goal: 'business',
+  },
+  {
     slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
     promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',

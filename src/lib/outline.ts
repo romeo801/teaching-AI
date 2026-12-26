@@ -7,7 +7,10 @@ import { course as e } from '../data/courses/grow-on-social-media';
 import { course as f } from '../data/courses/claude-for-beginners';
 import { course as g } from '../data/courses/chatgpt-for-beginners';
 import { course as h } from '../data/courses/first-app-without-code';
-export const OUTLINE = Object.fromEntries([a, b, c, d, e, f, g, h].map((x) => [x.slug, {
+import { course as i } from '../data/courses/use-ai-safely';
+import { course as j } from '../data/courses/ai-for-spreadsheets';
+import { course as k } from '../data/courses/connect-ai-to-your-tools';
+export const OUTLINE = Object.fromEntries([a, b, c, d, e, f, g, h, i, j, k].map((x) => [x.slug, {
   before: x.before,
   lessons: x.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, goal: l.goal, free: !!l.free })),
   quiz: x.quiz.length,

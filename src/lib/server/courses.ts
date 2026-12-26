@@ -8,9 +8,12 @@ import { course as social } from '../../data/courses/grow-on-social-media';
 import { course as beginners } from '../../data/courses/claude-for-beginners';
 import { course as chatgpt } from '../../data/courses/chatgpt-for-beginners';
 import { course as firstApp } from '../../data/courses/first-app-without-code';
+import { course as useSafely } from '../../data/courses/use-ai-safely';
+import { course as sheets } from '../../data/courses/ai-for-spreadsheets';
+import { course as connect } from '../../data/courses/connect-ai-to-your-tools';
 import { db, ensureSchema } from './db';
 
-export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot, social, beginners, chatgpt, firstApp].map((c) => [c.slug, c]));
+export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot, social, beginners, chatgpt, firstApp, useSafely, sheets, connect].map((c) => [c.slug, c]));
 export const PASS = 0.75;
 
 export async function progressFor(userId: string, course: string) {

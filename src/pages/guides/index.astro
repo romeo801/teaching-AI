@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { GUIDES, type Guide } from '../../data/guides';
 const TOPIC: Record<string, string> = {
   'first-ai-agent': 'AI automation and agents', 'website-ai-chatbot': 'AI chatbots for your website',
-  'claude-code-for-non-coders': 'Websites with AI', 'ai-video-ads': 'AI video ads', 'grow-on-social-media': 'Social media growth', 'claude-for-beginners': 'AI assistants at work', 'chatgpt-for-beginners': 'AI assistants at work',
+  'claude-code-for-non-coders': 'Websites with AI', 'ai-video-ads': 'AI video ads', 'grow-on-social-media': 'Social media growth', 'claude-for-beginners': 'AI assistants at work', 'chatgpt-for-beginners': 'AI assistants at work', 'first-app-without-code': 'Websites with AI',
 };
 const topicOf = (g: Guide) => (g.course && TOPIC[g.course]) || (/character|image|photo|prompt/.test(g.slug) ? 'AI images and prompts' : 'AI assistants at work');
 const ORDER = ['AI automation and agents', 'AI chatbots for your website', 'Websites with AI', 'AI video ads', 'Social media growth', 'AI images and prompts', 'AI assistants at work'];

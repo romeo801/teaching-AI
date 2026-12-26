@@ -31,6 +31,13 @@ export const COURSES: CourseMeta[] = [
     tools: ['ChatGPT (free plan for lessons 1–11)', 'ChatGPT Go or Plus for scheduled tasks in lesson 12'], image: '/img/c/chatgpt-for-beginners.webp', goal: 'business',
   },
   {
+    slug: 'first-app-without-code', updated: '2026-12-26', title: 'Build your first app without code: from idea to live app with Lovable', short: 'First app without code',
+    promise: 'Plan a small app on one page, build it by describing it to Lovable, add a database and a login, check it is safe and publish it online.',
+    who: 'Business owners, freelancers and team members with an idea for a simple app and no coding experience.',
+    outcome: 'A small, safe web app live online', price: 49, minutes: 148,
+    tools: ['Lovable (free plan to start, Pro for a month recommended)', 'Lovable Cloud', 'A domain (optional)'], image: '/img/c/first-app-without-code.webp', goal: 'build',
+  },
+  {
     slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
     promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',

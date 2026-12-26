@@ -280,7 +280,7 @@ export const course: Course = {
         { t: 'list', items: [
           'Once a month: open the app as a customer and send a test request.',
           'Run the security scan again after any big change.',
-          'Now and then, ask Lovable in Chat mode how to export your data, and keep a copy as a backup.',
+          'Lovable backs up your database every day and keeps about two weeks of backups (Cloud tab › Database › Backups). For your own copy, open a table in the Database view and use **Export CSV**, and keep the file somewhere outside Lovable.',
           'Optional: connect the project to GitHub so your code is also stored outside Lovable.',
         ] },
         { t: 'h', text: 'Good next features' },

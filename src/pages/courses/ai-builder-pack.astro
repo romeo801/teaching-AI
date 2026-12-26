@@ -9,6 +9,7 @@ const origin = `https://${SITE.domain}`;
 const lessons = COURSES.reduce((s, c) => s + OUTLINE[c.slug].lessons.length, 0);
 const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: PACK.title, description: PACK.promise, url: `${origin}/courses/${PACK.slug}/`, brand: { '@type': 'Brand', name: SITE.name },
   offers: { '@type': 'Offer', price: PACK.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${origin}/courses/${PACK.slug}/` } }];
+import Reviews from '../../components/Reviews.astro';
 ---
 <Base title="AI Builder Pack: 4 hands-on AI courses" description={`All 4 hands-on courses for ${eur(PACK.price)} instead of ${eur(packWorth())}: video ads, your own website, your first AI agent and a website chatbot.`} schema={schema}>
   <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
@@ -24,5 +25,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: PA
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <p class="muted" style="margin-top:24px">Every course has a free first lesson, so you can try the format before you buy.</p>
   </section>
+  <Reviews title="What buyers said" />
 </Base>
 <style>.pack-buy :global(.vat), .pack-buy :global(.trust) { color: var(--on-dark-2); }</style>

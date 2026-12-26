@@ -2,6 +2,7 @@
 // Sales page for one hands-on course.
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
+import Reviews from '../../components/Reviews.astro';
 import Faq from '../../components/Faq.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import { COURSES, PACK, packWorth, type CourseMeta } from '../../data/courses/meta';
@@ -86,6 +87,8 @@ const schema = [
       <li><span class="n" aria-hidden="true">★</span><span><strong>Final check and certificate</strong><span class="muted small">{o.quiz} questions · pass to get your certificate</span></span></li>
     </ol>
   </section>
+
+  <Reviews course={c.slug} />
 
   <section class="section wrap cs-two">
     <div>

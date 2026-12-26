@@ -411,3 +411,13 @@ main:has(> section:last-child .dark-sec) + .site-foot { margin-top: 0; }
 .b-img { margin: 0; }
 .b-img img { display: block; max-width: 100%; width: auto; height: auto; max-height: 620px; margin: 0 auto; border-radius: 16px; border: 1px solid var(--rule); }
 .b-img figcaption { font-size: 15px; color: var(--ink-2); margin-top: 8px; }
+/* Reviews */
+.reviews .rv-src { margin: 4px 0 22px; font-size: 15px; max-width: 62ch; }
+.rv-grid { columns: 3 300px; column-gap: 16px; }
+.rv { break-inside: avoid; margin: 0 0 16px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 20px 22px; display: grid; gap: 12px; }
+.rv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.rv-stars { display: inline-flex; gap: 2px; color: var(--green); }
+.rv-chip { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--paper-2); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+.rv-chip:hover { background: var(--mint); }
+.rv blockquote { margin: 0; }
+.rv blockquote p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }

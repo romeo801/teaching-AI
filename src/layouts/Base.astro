@@ -12,7 +12,7 @@ const canonical = new URL(path, origin).href;
 const ogImage = new URL(image, origin).href;
 // Site-wide structured data: who we are and what the site is.
 const baseSchema = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${origin}/#org`, name: SITE.name, url: origin, logo: `${origin}/favicon.svg`, email: SITE.email, description: 'Recorded, two-hour AI workshops and live team sessions on tools such as ChatGPT, Claude, Nano Banana, Midjourney and Higgsfield.' },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${origin}/#org`, name: SITE.name, url: origin, logo: { '@type': 'ImageObject', url: `${origin}/logo.png`, width: 512, height: 512 }, image: `${origin}/logo.png`, email: SITE.email, description: 'Recorded AI workshops, interactive hands-on courses and live team sessions for beginners and small businesses, on tools such as ChatGPT, Claude, Claude Code, Zapier, Nano Banana and Higgsfield.', knowsAbout: ['Generative AI', 'AI image generation', 'AI video ads', 'AI chatbots', 'AI automation', 'Prompt writing', 'Claude Code'], ...(SITE.social.length ? { sameAs: SITE.social } : {}) },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${origin}/#site`, name: SITE.name, url: origin, publisher: { '@id': `${origin}/#org` }, inLanguage: 'en' },
 ];
 const nav = [
@@ -47,6 +47,7 @@ const nav = [
   <meta name="theme-color" content="#221c17" />
   <link rel="sitemap" href="/sitemap.xml" />
   {[...baseSchema, ...schema].map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>document.documentElement.classList.remove('no-js')</script>
 </head>

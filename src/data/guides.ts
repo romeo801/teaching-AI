@@ -3,15 +3,20 @@
 export type Guide = {
   slug: string;
   title: string;
+  seoTitle?: string; // shorter browser title when the headline is long
   description: string;
   published: string; // YYYY-MM-DD
-  workshop: string; // slug of the related workshop
+  updated?: string; // YYYY-MM-DD, when facts were last checked
+  workshop?: string; // slug of the related workshop
+  course?: string; // slug of the related hands-on course
   answer: string; // the short direct answer shown first (what answer engines quote)
-  sections: { h: string; p?: string[]; steps?: string[] }[];
+  sections: { h: string; p?: string[]; steps?: string[]; table?: { head: string[]; rows: string[][] }; compare?: string[] }[];
   faq: [string, string][];
 };
 
-export const GUIDES: Guide[] = [
+import { MORE_GUIDES } from './guides-more';
+
+const BASE_GUIDES: Guide[] = [
   {
     slug: 'ai-product-photos-from-a-phone-photo',
     title: 'How to make product photos with AI from one phone photo',
@@ -131,4 +136,5 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+export const GUIDES: Guide[] = [...BASE_GUIDES, ...MORE_GUIDES];
 export const GUIDE_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));

@@ -7,11 +7,13 @@ import Faq from '../../components/Faq.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import { COURSES, PACK, packWorth, type CourseMeta } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
+import { GUIDES } from '../../data/guides';
 import { SITE, eur } from '../../data/site';
 
 export function getStaticPaths() { return COURSES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props as { c: CourseMeta };
 const o = OUTLINE[c.slug];
+const guides = GUIDES.filter((g) => g.course === c.slug);
 const free = o.lessons.find((l) => l.free)!;
 const total = o.lessons.reduce((s, l) => s + l.minutes, 0);
 const origin = `https://${SITE.domain}`;
@@ -29,6 +31,7 @@ const faq: [string, string][] = [
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.promise, url: `${origin}/courses/${c.slug}/`, image: `${origin}${c.image}`, inLanguage: 'en',
     provider: { '@type': 'Organization', name: SITE.name, url: origin }, educationalLevel: 'Beginner', teaches: c.outcome,
+    dateModified: c.updated,
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${Math.floor(total / 60)}H${total % 60}M` },
     offers: { '@type': 'Offer', price: c.price, priceCurrency: 'EUR', category: 'Paid', availability: 'https://schema.org/InStock', url: `${origin}/courses/${c.slug}/` },
     syllabusSections: o.lessons.map((l) => ({ '@type': 'Syllabus', name: l.title, timeRequired: `PT${l.minutes}M` })) },
@@ -48,6 +51,7 @@ const schema = [
         <p class="chip"><span class="dot"></span>{o.lessons.length} interactive lessons · about {Math.round(total / 60 * 2) / 2} hours</p>
         <h1 class="h2 cs-title">{c.title}</h1>
         <p class="lead">{c.promise}</p>
+        <p class="upd">Last updated <time datetime={c.updated}>{new Date(c.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
         <div class="cs-actions">
           <Buy slug={`course-${c.slug}`} price={c.price} />
           <a class="free-link" href={`/course/${c.slug}/${free.slug}/`}>Read lesson 1 free <span aria-hidden="true">→</span></a>
@@ -110,6 +114,13 @@ const schema = [
     </a>
   </section>
 
+  {guides.length > 0 && (
+    <section class="section wrap" style="padding-top:0">
+      <h2 class="h3" style="margin-bottom:14px">Free guides on this topic</h2>
+      <ul class="rel">{guides.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+    </section>
+  )}
+
   <section class="section wrap faq-wrap">
     <h2 class="h2">Questions</h2>
     <Faq items={faq} />
@@ -121,6 +132,8 @@ const schema = [
   </section>
 </Base>
 <style>
+  .rel { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 18px; font-weight: 600; }
+  .upd { color: var(--on-dark-2); font-size: 15px; margin: -4px 0 18px; }
   .cs-hero { padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); }
   .cs-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
   @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-img { order: -1; } }

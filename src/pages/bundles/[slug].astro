@@ -2,13 +2,38 @@
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import Card from '../../components/Card.astro';
-import { BUNDLES, BY_SLUG, eur, bundleWorth, type Bundle } from '../../data/site';
+import Faq from '../../components/Faq.astro';
+import { SITE, BUNDLES, BY_SLUG, eur, bundleWorth, lengthLabel, type Bundle } from '../../data/site';
 export function getStaticPaths() { return BUNDLES.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
 const { b } = Astro.props as { b: Bundle };
 const items = b.workshops.map((s) => BY_SLUG[s]);
 const worth = bundleWorth(b);
+const origin = `https://${SITE.domain}`;
+const url = `${origin}/bundles/${b.slug}/`;
+const short = (t: string) => t.split(':')[0];
+const lv = [...new Set(items.map((w) => w.level))];
+const levels = [lv.length === 1 ? lv[0] : lv.includes('Intermediate') ? `Mixed: ${items.map((w) => `${short(w.title)} (${w.level.toLowerCase()})`).join(', ')}` : 'Beginner-friendly, suitable for all levels'];
+const tools = [...new Set(items.flatMap((w) => w.tools))];
+const includes = [...new Set(items.flatMap((w) => w.includes))];
+const faq: [string, string][] = [
+  [`What's in the ${b.title} bundle?`, `${items.length} recorded workshops: ${items.map((w) => short(w.title)).join(', ')}. You get lifetime access to all of them for one payment of ${eur(b.price)}.`],
+  ['How much do I save?', `Bought separately the workshops cost ${eur(worth)}. The bundle costs ${eur(b.price)}, so you save ${eur(worth - b.price)} (${Math.round((1 - b.price / worth) * 100)}%).`],
+  ['Who is this bundle for?', items.map((w) => w.who).join(' ')],
+  ['What level are the workshops?', `${levels[0]}. No coding is needed.`],
+  ['Which tools do the workshops use?', tools.join(', ') + '.'],
+  ['Is it a subscription?', 'No. It is a one-time payment in euros with lifetime access to the recordings and their files.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: `${b.title} bundle: ${items.length} AI workshops`, description: b.promise, url, image: origin + items[0].image,
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: { '@type': 'Offer', price: b.price, priceCurrency: 'EUR', url, availability: 'https://schema.org/InStock' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Bundles', item: `${origin}/bundles/` },
+    { '@type': 'ListItem', position: 2, name: b.title, item: url } ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
 ---
-<Base title={b.title} description={`${b.promise} ${items.length} recorded AI workshops for ${eur(b.price)} instead of ${eur(worth)}: ${items.map((w) => w.title.split(":")[0]).join(", ")}.`.slice(0, 160)} image={items[0].image}>
+<Base title={b.title} description={`${b.promise} ${items.length} recorded AI workshops for ${eur(b.price)} instead of ${eur(worth)}: ${items.map((w) => w.title.split(":")[0]).join(", ")}.`.slice(0, 160)} image={items[0].image} schema={schema}>
   <section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
     <a class="crumb" href="/bundles/">← All bundles</a>
     <div class="head">
@@ -27,6 +52,35 @@ const worth = bundleWorth(b);
     <h2 class="h2 reveal" style="margin-bottom:32px">What's inside</h2>
     <div class="cards">{items.map((w) => <Card w={w} />)}</div>
   </section>
+  <section class="wrap two blk">
+    <div>
+      <h2 class="h3">Who it's for</h2>
+      <ul class="ticks">{items.map((w) => <li><strong>{short(w.title)}:</strong> {w.who}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="h3">What you'll be able to do</h2>
+      <ul class="ticks">{items.flatMap((w) => w.outcomes.slice(0, items.length > 3 ? 2 : 3)).slice(0, 10).map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="wrap two blk">
+    <div>
+      <h2 class="h3">What's included</h2>
+      <ul class="ticks">
+        <li>{items.length} recorded workshops: {items.map((w) => lengthLabel(w).toLowerCase()).join(', ')}</li>
+        {includes.map((x) => <li>{x}</li>)}
+        <li>Lifetime access, one payment of {eur(b.price)}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h3">Tools you'll use</h2>
+      <p>{tools.join(', ')}.</p>
+      <p class="muted">Level: {levels[0]}. No coding needed.</p>
+    </div>
+  </section>
+  <section class="section wrap faq-wrap">
+    <h2 class="h2">Questions</h2>
+    <Faq items={faq} />
+  </section>
 </Base>
 <style>
   .crumb { display: inline-block; font-weight: 700; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
@@ -34,5 +88,8 @@ const worth = bundleWorth(b);
   .box { background: var(--paper-2); border-radius: 22px; padding: 28px; }
   .price { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 16px; }
   .price .muted { font-size: 16px; font-weight: 400; letter-spacing: 0; }
-  @media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+  .blk { padding-bottom: clamp(36px, 5vw, 64px); }
+  .two { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); }
+  .two .h3 { margin: 0 0 14px; }
+  @media (max-width: 860px) { .head, .two { grid-template-columns: 1fr; } }
 </style>

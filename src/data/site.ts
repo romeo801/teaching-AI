@@ -9,6 +9,8 @@ export const SITE = {
   company: '[Company name]', // required by EU law before launch
   address: '[Street, postcode, city, country]', // required by EU law before launch
   vat: '[VAT number]',
+  // Official profiles of Learn by Lunch (Instagram, LinkedIn, YouTube...). Used in structured data so search and AI tools link them to the site.
+  social: [] as string[],
 };
 
 // Money-back guarantee shown next to every buy button. Set to 0 to hide it everywhere.

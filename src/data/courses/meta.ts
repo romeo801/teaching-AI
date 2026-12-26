@@ -1,6 +1,7 @@
 // Public information about the interactive courses (used on sales pages and in the account).
 // Lesson content lives in the other files of this folder and is only rendered for buyers.
 export type CourseMeta = {
+  updated: string; // YYYY-MM-DD, when the lessons were last checked against the tools
   slug: string;
   title: string; // shown on cards and the sales page
   short: string; // short name for the account and player
@@ -16,28 +17,28 @@ export type CourseMeta = {
 
 export const COURSES: CourseMeta[] = [
   {
-    slug: 'ai-video-ads', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
+    slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
     promise: 'Turn one product photo into three short video ads: a product reveal, a review-style ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',
     outcome: '3 finished video ads for your own product', price: 39, minutes: 120,
     tools: ['Higgsfield', 'Veo (Gemini)', 'Nano Banana', 'CapCut'], image: '/img/c/ai-video-ads.webp', goal: 'video',
   },
   {
-    slug: 'claude-code-for-non-coders', title: 'Claude Code for non-coders: build and publish your own website today', short: 'Claude Code for non-coders',
+    slug: 'claude-code-for-non-coders', updated: '2026-12-26', title: 'Claude Code for non-coders: build and publish your own website today', short: 'Claude Code for non-coders',
     promise: 'Go from an empty folder to a live website on your own domain by describing what you want, without writing code yourself.',
     who: 'Freelancers, small business owners and creators who pay others for websites or feel stuck in site builders.',
     outcome: 'Your own website, live on a real domain', price: 49, minutes: 160,
     tools: ['Claude (Code tab)', 'GitHub', 'Cloudflare'], image: '/img/c/claude-code-for-non-coders.webp', goal: 'build',
   },
   {
-    slug: 'first-ai-agent', title: 'Zapier AI: build your first AI assistant that sorts your inbox and drafts replies', short: 'Your first AI agent',
+    slug: 'first-ai-agent', updated: '2026-12-26', title: 'Zapier AI: build your first AI assistant that sorts your inbox and drafts replies', short: 'Your first AI agent',
     promise: 'Build one AI assistant, start to finish: it labels every new email and drafts replies to simple questions from your own FAQ, and you approve before anything is sent. Needs a paid Zapier plan to run; lesson 2 explains the cost first.',
     who: 'Business owners, freelancers and office workers who repeat the same task every week. No coding.',
     outcome: 'An AI inbox assistant running on your own Gmail', price: 49, minutes: 140,
     tools: ['Zapier (AI by Zapier)', 'Gmail', 'Google Docs', 'n8n (optional)'], image: '/img/c/first-ai-agent.webp', goal: 'business',
   },
   {
-    slug: 'website-ai-chatbot', title: 'Tidio: put an AI chat assistant on your website that answers customers 24/7', short: 'AI chatbot for your website',
+    slug: 'website-ai-chatbot', updated: '2026-12-26', title: 'Tidio: put an AI chat assistant on your website that answers customers 24/7', short: 'AI chatbot for your website',
     promise: 'Give a chat assistant your own information, test it against the mistakes that matter, cover GDPR, and let it answer questions, collect leads and pass tricky chats to you.',
     who: 'Shop, café, clinic, salon and service business owners, and freelancers who want to sell chatbot setups.',
     outcome: 'A tested chat assistant live on your website', price: 49, minutes: 115,

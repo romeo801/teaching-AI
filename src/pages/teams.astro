@@ -2,54 +2,124 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../data/site';
-const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Live AI workshop for our team')}&body=${encodeURIComponent('Company:\nTeam size:\nWhat the team works on:\nPreferred dates:\nOnline or on-site:\n')}`;
+import { FOUNDER } from '../data/team';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('AI training for our team')}&body=${encodeURIComponent('Company:\nTeam size:\nWhat the team works on:\nWhich AI tools you use today (if any):\nWhat you would like AI to help with:\nOnline or on-site:\n')}`;
+const origin = `https://${SITE.domain}`;
+const stats = [
+  { n: '66%', t: 'of US small businesses now use AI, up from 55% a year earlier.', src: 'Thryv, AI & Small Business Adoption Survey 2026', url: 'https://www.cpapracticeadvisor.com/2026/07/14/ai-adoption-continues-to-rise-but-70-say-they-need-more-training-to-use-it-effectively/186565/' },
+  { n: '70%', t: 'of those owners say they need more training to use it effectively.', src: 'Thryv, 2026', url: 'https://www.cpapracticeadvisor.com/2026/07/14/ai-adoption-continues-to-rise-but-70-say-they-need-more-training-to-use-it-effectively/186565/' },
+  { n: '14%', t: 'have built AI into their core operations. Most have the app, few have a way of working.', src: 'Goldman Sachs 10,000 Small Businesses survey, March 2026', url: 'https://fortune.com/2026/03/18/small-business-ai-slow-integration-across-operations/' },
+];
+const offers = [
+  { name: 'Team workshop', len: '2 hours · online or on-site', price: 'From €990', items: ['Your team\'s real tasks, not generic demos', 'The right tools for your work: ChatGPT, Claude, Gemini, image and video tools', 'What never to share with AI, and how to check its work', 'Prompts and step-by-step notes to keep'] },
+  { name: 'AI in your operations', len: 'Half day or full day', price: 'On request', items: ['Map the tasks that eat your team\'s week', 'Build 3–5 working AI routines live: emails, quotes, reports, content', 'Set up shared projects, templates and simple rules for the team', 'A written plan for the next 30 days'] },
+  { name: 'Ongoing support', len: 'Monthly', price: 'On request', items: ['A monthly session to fix what isn\'t working', 'New routines as tools change', 'Answers to the team\'s questions between sessions', 'Access to our hands-on courses for every team member'] },
+];
+const faq: [string, string][] = [
+  ['We already use ChatGPT. Why do we need training?', 'Most teams use AI like a search box: one question, one answer, copy and paste. The value comes from giving it your context, checking its output and turning repeated tasks into routines. That is what we teach, on your own work.'],
+  ['Does the team need any experience?', 'No. We adjust to the room, from people who have never opened an AI tool to people who use it every day.'],
+  ['Which tools do you teach?', 'The ones that fit your work and your company rules, for example ChatGPT, Claude, Gemini, Microsoft Copilot and image or video tools. We are not tied to any tool.'],
+  ['What about privacy and company data?', 'Every session covers what should never go into an AI tool, how to use business plans and settings, and the basics of GDPR and the EU AI Act rules that apply to everyday use.'],
+  ['How many people can join?', 'A workshop works best for up to about 20 people. For bigger teams we run several groups.'],
+  ['Can we get an invoice?', 'Yes, with your company and VAT details.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'AI training for teams', serviceType: 'AI training and workshops for companies', url: `${origin}/teams/`,
+  provider: { '@id': `${origin}/#org` }, areaServed: 'Europe', description: 'Hands-on AI training for small and medium businesses: live workshops, AI routines built into daily operations, and ongoing support.',
+  offers: { '@type': 'Offer', price: 990, priceCurrency: 'EUR', description: '2-hour team workshop, from €990' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Base title="For teams" description="A live, hands-on 2-hour AI workshop for your team, built around your own work.">
+<Base title="AI training for teams and companies" description="Your team uses AI but gets little from it? We train teams on their real work: live workshops, AI routines for daily operations and ongoing support." schema={schema}>
   <section class="wrap hero">
     <div style="display:grid;gap:24px">
-      <p class="kicker reveal">Live workshops for companies</p>
-      <h1 class="display reveal" style="font-size:clamp(42px,6.4vw,96px)">Get your whole team using AI <span class="acc">by Friday.</span></h1>
-      <p class="lead reveal">A 2-hour live session, online or at your office. We use your own products, documents and daily tasks, so people leave with work done, not notes.</p>
-      <div class="reveal"><a class="btn" href={mail}>Ask about a date <span class="arrow" aria-hidden="true">→</span></a><p class="muted small" style="margin:12px 0 0">From €990 per session. Reply within one working day.</p></div>
+      <p class="kicker reveal">AI training for teams and companies</p>
+      <h1 class="display reveal" style="font-size:clamp(40px,6vw,88px)">Your team uses AI. <span class="acc">We teach it to use AI well.</span></h1>
+      <p class="lead reveal">Most businesses have the tools and none of the training. We fix that: hands-on sessions on your own tasks, so your people stop copy-pasting answers and start saving real hours every week.</p>
+      <div class="reveal"><a class="btn" href={mail}>Talk about your team <span class="arrow" aria-hidden="true">→</span></a><p class="muted small" style="margin:12px 0 0">Workshops from €990. Reply within one working day.</p></div>
     </div>
     <figure class="art reveal"><img src="/img/w/delegate-to-ai-assistants.webp" alt="" width="1600" height="1000" /></figure>
   </section>
 
   <section class="section wrap">
-    <h2 class="h2 reveal" style="margin-bottom:32px">What the session covers</h2>
+    <h2 class="h2 reveal">The problem isn't the tools. It's the training.</h2>
+    <div class="stats">{stats.map((s) => <div class="stat reveal"><span class="n">{s.n}</span><p>{s.t}</p><a class="src" href={s.url} rel="noopener">{s.src}</a></div>)}</div>
+    <p class="lead reveal" style="max-width:62ch;margin-top:28px">Having AI isn't the same as knowing how to use it. Without training, teams get average answers, don't trust the output, and give up after a few weeks. With the right habits, the same tools write the quotes, summarise the reports and answer the routine emails.</p>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="h2 reveal">What we do for your team</h2>
+    <div class="offers">{offers.map((o) => (
+      <div class="offer reveal">
+        <h3 class="h3">{o.name}</h3>
+        <p class="muted small">{o.len}</p>
+        <ul class="ticks">{o.items.map((x) => <li>{x}</li>)}</ul>
+        <p class="price">{o.price}</p>
+      </div>
+    ))}</div>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="h2 reveal" style="margin-bottom:32px">How it works</h2>
     <div class="cols">
-      <div class="reveal"><span class="num">Before</span><p>A short call to learn what your team does, which tools you already use and what you want to get out of AI.</p></div>
-      <div class="reveal"><span class="num">During</span><p>Two hands-on hours. Everyone works on real tasks from your business: writing, research, images, presentations or product content.</p></div>
-      <div class="reveal"><span class="num">After</span><p>The prompts and step-by-step notes from the session, so the team can keep going on their own.</p></div>
+      <div class="reveal"><span class="num">1. Call</span><p>A short call about what your team does, the tools you use and where the time goes.</p></div>
+      <div class="reveal"><span class="num">2. Train</span><p>Hands-on sessions on your real tasks. Everyone leaves with routines that work, not slides.</p></div>
+      <div class="reveal"><span class="num">3. Keep going</span><p>Prompts, templates and a 30-day plan, plus support if you want it as tools change.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap who">
+    <div>
+      <h2 class="h2 reveal">Who teaches</h2>
+      <p class="lead reveal">{FOUNDER.name} has 13 years in marketing, more than 6 years teaching online, and has studied and worked with AI for about 7 years, since before ChatGPT. <a href="/about/">More about Romeo</a></p>
+    </div>
+    <div>
+      <h2 class="h3 reveal">Built for teams like these</h2>
+      <ul class="ticks reveal">
+        <li>Agencies and studios: marketing, design, architecture</li>
+        <li>Shops, e-commerce and fashion brands</li>
+        <li>Accounting, legal and consulting offices</li>
+        <li>Hotels, restaurants and tourism businesses</li>
+        <li>Clinics, salons and local service businesses</li>
+      </ul>
     </div>
   </section>
 
   <section class="section wrap faq-wrap">
     <h2 class="h2 reveal">Questions</h2>
-    <Faq items={[
-      ['How many people can join?', 'The session works best for up to about 20 people. For bigger groups we split into two sessions.'],
-      ['Does the team need experience?', 'No. We adjust the level to the room, from first-timers to people who already use AI every day.'],
-      ['Which tools do you use?', 'The ones that fit your work and your company rules, for example ChatGPT, Claude, Gemini and image or video tools. We also cover what should not be shared with AI.'],
-      ['Can we get an invoice?', 'Yes, with your company and VAT details.'],
-    ]} />
+    <Faq items={faq} />
   </section>
 
   <section class="section wrap end">
     <h2 class="h2 reveal">Tell us about your team.</h2>
-    <a class="btn reveal" href={mail}>Ask about a date <span class="arrow" aria-hidden="true">→</span></a>
+    <p class="lead reveal" style="max-width:56ch">Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your team size and what you'd like AI to help with. We'll suggest the right format.</p>
+    <a class="btn reveal" href={mail}>Talk about your team <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </Base>
 <style>
   .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(32px, 6vw, 80px); }
-  .art { border-radius: 22px; overflow: hidden; }
-  .art img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .art { border-radius: 22px; overflow: hidden; margin: 0; }
+  .art img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; display: block; }
   @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .art img { aspect-ratio: 16 / 10; } }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .stat { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; display: grid; gap: 8px; align-content: start; }
+  .stat .n { font-family: var(--head); font-weight: 800; font-size: clamp(44px, 6vw, 64px); line-height: 1; color: var(--green); }
+  .stat p { margin: 0; font-size: 18px; }
+  .stat .src { font-size: 13px; color: var(--ink-2); }
+  .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .offer { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; align-content: start; }
+  .offer .h3 { margin: 0; }
+  .offer .muted { margin: 0; }
+  .offer .ticks li { font-size: 16px; }
+  .price { font-weight: 800; font-size: 20px; margin: 6px 0 0; }
+  @media (max-width: 900px) { .stats, .offers { grid-template-columns: 1fr; } }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
   .cols > div { border-top: 2px solid var(--ink); padding-top: 16px; }
   .cols p { font-size: 18px; margin: 8px 0 0; }
   .num { font-weight: 800; color: var(--green); }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .who .h3 { margin: 0 0 14px; }
+  @media (max-width: 860px) { .who { grid-template-columns: 1fr; } }
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
-  .end { display: grid; gap: 28px; justify-items: start; }
+  .end { display: grid; gap: 20px; justify-items: start; }
 </style>

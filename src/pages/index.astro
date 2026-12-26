@@ -11,7 +11,7 @@ import Reviews from '../components/Reviews.astro';
 import Trust from '../components/Trust.astro';
 import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS } from '../data/site';
 
-const popular = ['first-ai-project', 'delegate-to-ai-assistants', 'product-photos-from-your-phone', 'edit-images-by-describing', 'social-videos-without-filming', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
+const popular = ['first-ai-project', 'product-photos-from-your-phone', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
 const goalCount = (g: string) => WORKSHOPS.filter((w) => w.goal === g).length;
 const goalArt: Record<string, string> = { start: 'first-ai-project', images: 'product-photos-from-your-phone', video: 'still-images-to-video-ads', build: 'brief-to-deck-or-prototype', business: 'first-ad-campaign' };
 const tickerTools = ['ChatGPT', 'Claude', 'Claude Design', 'Nano Banana', 'Midjourney', 'Higgsfield', 'Krea', 'Freepik', 'Meta Ads', 'Google Ads'];
@@ -34,19 +34,20 @@ const schema = [
   <section class="dark-sec grid-bg hero-sec">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap hero">
-      <div class="hero-copy">
-        <p class="chip reveal"><span class="dot"></span>Recorded AI workshops · {WORKSHOPS.length} ready to watch</p>
-        <h1 class="display reveal">Learn one useful AI skill <span class="acc">by lunch.</span></h1>
-        <p class="lead reveal">Two-hour video workshops on ChatGPT, Claude, Nano Banana, Higgsfield and more. Follow along, finish a real project, no code.</p>
-        <div class="reveal">
-          <a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="hero-copy enter">
+        <p class="chip"><span class="dot"></span>{COURSES.length} hands-on courses · {WORKSHOPS.length} video workshops</p>
+        <h1 class="display">Learn one useful AI skill <span class="acc">by lunch.</span></h1>
+        <p class="lead">Short courses and video workshops on ChatGPT, Claude, Nano Banana, Higgsfield and more. Follow along, finish a real project, no code.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="/courses/">Try a free lesson <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link hero-alt" href="/learn/">or watch a workshop</a>
           <Trust />
         </div>
       </div>
-      <div class="hero-visual reveal">
+      <div class="hero-visual enter-art">
         <figure class="hero-art"><img data-parallax="0.04" src="/img/hero.webp" alt="A laptop on a desk at midday with an AI chat open, a product photo and a video pinned beside it" width="1400" height="1600" fetchpriority="high" /></figure>
-        <div class="glass float f1"><span class="muted small">Now playing</span><strong>Nano Banana: edit any image by describing it</strong></div>
-        <div class="glass float f2"><strong>~2 h</strong><span class="muted small">per workshop</span></div>
+        <div class="glass float f1"><span class="small">Now playing</span><strong>Nano Banana: edit any image by describing it</strong></div>
+        <div class="glass float f2"><strong>~2 h</strong><span class="small">per project</span></div>
       </div>
     </div>
     <div class="ticker" aria-label="Tools covered in the workshops">
@@ -85,16 +86,26 @@ const schema = [
     </div>
   </section>
 
-  <!-- 4. Most popular -->
+  <!-- 4. Hands-on courses (the main product): six, then a link to the rest -->
   <section class="section wrap">
     <div class="sec-head">
-      <h2 class="h2 reveal">Where most people <span class="acc">start</span></h2>
-      <a class="link reveal" href="/learn/">See all {WORKSHOPS.length} workshops</a>
+      <div><p class="kicker reveal">Hands-on courses</p><h2 class="h2 reveal" style="margin-top:10px">Courses that end with <span class="acc">something real</span></h2></div>
+      <a class="link reveal" href="/courses/">See all {COURSES.length} courses <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="lead reveal" style="margin:-12px 0 32px">Interactive lessons, checklists and worksheets. Lesson 1 of every course is free.</p>
+    <div class="cards swipe">{COURSES.slice(0, 6).map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
+  </section>
+
+  <!-- 5. Most popular workshops -->
+  <section class="section wrap">
+    <div class="sec-head">
+      <div><p class="kicker reveal">Video workshops</p><h2 class="h2 reveal" style="margin-top:10px">Prefer to watch? <span class="acc">Start here</span></h2></div>
+      <a class="link reveal" href="/learn/">See all {WORKSHOPS.length} workshops <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="cards swipe">{popular.map((w) => <Card w={w} />)}</div>
   </section>
 
-  <Reviews title="What buyers said about our courses" limit={6} more />
+  <Reviews title="What buyers said about our courses" carousel more />
 
   <!-- 5. How it works, dark with glass steps -->
   <section class="section">
@@ -103,7 +114,7 @@ const schema = [
       <div class="wrap">
         <h2 class="h2 reveal">How it <span class="acc">works</span></h2>
         <ol class="steps">
-          <li class="glass reveal"><span class="n">1</span><strong>Choose</strong><span>One workshop, or save with a bundle.</span></li>
+          <li class="glass reveal"><span class="n">1</span><strong>Choose</strong><span>A course, a workshop, or save with a bundle.</span></li>
           <li class="glass reveal"><span class="n">2</span><strong>Pay once</strong><span>Secure Stripe checkout. Card, Apple Pay or Google Pay.</span></li>
           <li class="glass reveal"><span class="n">3</span><strong>Learn</strong><span>Your access arrives by email. Make the project yourself.</span></li>
         </ol>
@@ -121,22 +132,14 @@ const schema = [
     </a>
   </section>
 
-  <!-- 6a. Hands-on courses -->
-  <section class="section wrap" style="padding-top:0">
-    <span class="kicker reveal">New</span>
-    <h2 class="h2 reveal" style="margin:8px 0 10px">Hands-on courses that end with something real.</h2>
-    <p class="muted reveal" style="margin-bottom:28px;max-width:60ch">Interactive lessons, checklists and worksheets. Try lesson 1 of any course free. <a href="/courses/">See all courses</a></p>
-    <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
-  </section>
-
   <!-- 6b. Free prompt library (internal links for SEO) -->
-  <section class="section wrap" style="padding-top:0">
+  <section class="section wrap">
     <div class="pl reveal">
       <div>
         <span class="kicker">Free, no sign-up</span>
         <h2 class="h2" style="margin:10px 0 12px">{PROMPTS.length} free AI prompts, ready to copy.</h2>
         <p class="muted">See what each prompt makes, fill in your details, copy. For ChatGPT, Gemini, Midjourney and more.</p>
-        <a class="btn" href="/prompts/" style="margin-top:18px">Open the prompt library</a>
+        <a class="btn" href="/prompts/" style="margin-top:18px">Open the prompt library <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ul class="pl-links">{COLLECTIONS.map((c) => <li><a href={`/${c.slug}/`}>{c.keyword} →</a></li>)}</ul>
     </div>
@@ -154,7 +157,7 @@ const schema = [
       <div class="glow g2" style="left:auto;right:-100px"></div>
       <div class="wrap end-inner">
         <h2 class="display reveal">Pick one. <span class="acc">Finish it today.</span></h2>
-        <div class="reveal"><a class="btn" href="/learn/">Find your workshop <span class="arrow" aria-hidden="true">→</span></a><Trust /></div>
+        <div class="reveal"><a class="btn" href="/courses/">Try a free lesson <span class="arrow" aria-hidden="true">→</span></a><Trust /></div>
       </div>
     </div>
   </section>
@@ -168,16 +171,22 @@ const schema = [
   .hero-art { border-radius: 26px; overflow: hidden; aspect-ratio: 7 / 8; border: 1px solid rgba(239,233,225,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 8px rgba(255,255,255,.03); }
   .hero-art img { width: 100%; height: 106%; object-fit: cover; }
   .float { position: absolute; display: grid; gap: 4px; padding: 14px 16px; max-width: 260px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .float { background: rgba(34,28,23,.82); }
+  .float span { color: var(--on-dark-2); }
   .float strong { font-size: 15px; line-height: 1.3; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .hero-ctas :global(.trust) { flex-basis: 100%; margin-top: 2px; }
+  .hero-alt { color: var(--on-dark); }
   .f1 { left: -28px; bottom: 56px; animation: bob 6s ease-in-out infinite; }
-  .f2 { right: -18px; top: 40px; text-align: center; animation: bob 7s ease-in-out infinite reverse; }
+  .f2 { right: -18px; top: 40px; text-align: center; min-width: 120px; animation: bob 7s ease-in-out infinite reverse; }
   .f2 strong { font: 800 28px/1 var(--head); color: var(--mint); }
   @keyframes bob { 50% { transform: translateY(-10px); } }
   @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-art { aspect-ratio: 4 / 3; } .f1 { left: 12px; bottom: 12px; } .f2 { right: 12px; top: 12px; } }
 
   .goals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .goal { display: grid; gap: 8px; text-decoration: none; }
+  .goal { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; text-decoration: none; }
+  .goal .h3 { align-self: start; }
   .goal img { border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s, box-shadow .3s; }
   .goal:hover img { transform: translateY(-4px); box-shadow: 0 18px 36px -18px rgba(31,26,22,.45); }
   .goal:hover .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

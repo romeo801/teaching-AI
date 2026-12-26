@@ -15,12 +15,12 @@ const facts = [
 ];
 ---
 <Base title={`About ${SITE.name}: who teaches the courses`} description="Learn by Lunch is run by Romeo: 13 years in marketing, 6+ years teaching online, and about 7 years studying and working with AI, since before ChatGPT." schema={schema}>
-  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
+  <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
     <div class="glow g1"></div>
     <div class="wrap">
       <p class="kicker reveal">About</p>
-      <h1 class="display reveal" style="margin:16px 0 24px">Hi, I'm <span class="acc">Romeo.</span></h1>
-      <p class="lead reveal" style="max-width:60ch">I run Learn by Lunch and create the courses, workshops and guides on it. My aim is simple: you finish each one with something real, built with AI, in about the time of a long lunch.</p>
+      <h1 class="display reveal" style="margin:16px 0 24px">Hi, I'm Romeo.</h1>
+      <p class="lead reveal" style="max-width:60ch">I run Learn by Lunch and create the courses, workshops and guides on it. You finish each one with something real, built with AI, in about the time of a long lunch.</p>
     </div>
   </section>
 
@@ -51,7 +51,7 @@ const facts = [
 <style>
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .fact { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 22px 24px; display: grid; gap: 4px; }
-  .fact .n { font-family: var(--head); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1; color: var(--green); }
+  .fact .n { font-family: var(--head); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1; color: var(--green); }
   @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
   .about.prose { max-width: var(--max); }
   .about > * { max-width: 70ch; margin-left: 0; margin-right: 0; }

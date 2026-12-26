@@ -32,7 +32,7 @@ const schema = [
 ---
 <Base title={g.seoTitle ?? g.title} description={g.description} image={image} schema={schema}>
   <article>
-    <header class="dark-sec grid-bg" style="padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)">
+    <header class="dark-sec grid-bg panel" style="padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)">
       <div class="glow g1"></div>
       <div class="wrap" style="max-width:920px">
         <a class="crumb" href="/guides/">← Guides</a>
@@ -72,7 +72,7 @@ const schema = [
 </Base>
 <style>
   .by { color: inherit; }
-  .crumb { color: var(--on-dark-2); font-weight: 700; text-decoration: none; }
+  .crumb { color: var(--on-dark-2); font-weight: 600; text-decoration: none; }
   .crumb:hover { text-decoration: underline; }
   .body { max-width: 920px; padding-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .body > * { min-width: 0; }
@@ -83,12 +83,12 @@ const schema = [
   .tbl { overflow-x: auto; margin: 8px 0 18px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); }
   .tbl table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
   .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
-  .tbl thead th { background: var(--paper-2); font-weight: 800; }
-  .tbl tbody th { font-weight: 700; }
+  .tbl thead th { background: var(--paper-2); font-weight: 600; }
+  .tbl tbody th { font-weight: 600; }
   .tbl tr:last-child > * { border-bottom: 0; }
   @media (max-width: 600px) { .tbl table { font-size: 14px; } .tbl th, .tbl td { padding: 10px; min-width: 120px; } }
   .cmps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; margin: 12px 0 20px; }
   .cmpf { margin: 0; }
-  .cmpf figcaption { margin: 0 0 8px; font-weight: 700; font-size: 18px; }
+  .cmpf figcaption { margin: 0 0 8px; font-weight: 600; font-size: 18px; }
   .cmpf figcaption .muted { font-weight: 400; font-size: 15px; }
 </style>

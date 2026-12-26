@@ -7,7 +7,7 @@ const href = PAYMENT_LINKS[slug];
 ---
 <div class="buy-box">
   {href
-    ? <a class="btn" href={href}>{label} · {eur(price)} <span class="arrow" aria-hidden="true">→</span></a>
+    ? <a class="btn" href={href}>{label} · {eur(price)}</a>
     : <span class="soon">Checkout opens soon · {eur(price)}</span>}
   <p class="vat" style="margin:10px 0 0">Price in euros, VAT included where it applies.</p>
   <Trust />

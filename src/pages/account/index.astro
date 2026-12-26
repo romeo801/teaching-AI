@@ -18,7 +18,7 @@ const workshops = WORKSHOPS.filter((w) => items.has(`workshop:${w.slug}`));
 const empty = !courses.length && !workshops.length;
 ---
 <Base title="My learning" description="Your courses and workshops." noindex>
-  <section class="dark-sec grid-bg acc-hero">
+  <section class="dark-sec grid-bg panel acc-hero">
     <div class="wrap">
       <h1 class="h2">My learning</h1>
       <p class="muted-dark">Signed in as {user.email}</p>
@@ -44,7 +44,7 @@ const empty = !courses.length && !workshops.length;
                 <strong>{c.short}</strong>
                 <span class="bar" aria-hidden="true"><span style={`width:${p.pct}%`}></span></span>
                 <span class="muted small">{p.pct === 100 ? (p.quiz?.passed_at ? 'Completed · certificate ready' : 'All lessons done · final check next') : p.pct === 0 ? 'Not started' : `${p.pct}% done`}</span>
-                <span class="go">{p.pct === 0 ? 'Start' : p.pct === 100 ? 'Open' : 'Continue'} →</span>
+                <span class="go">{p.pct === 0 ? 'Start' : p.pct === 100 ? 'Open' : 'Continue'}</span>
               </span>
             </a>
           ))}
@@ -88,11 +88,11 @@ const empty = !courses.length && !workshops.length;
   .acc-body { display: grid; gap: 8px; padding: 16px 18px 18px; }
   .bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
   .bar span { display: block; height: 100%; background: var(--green); }
-  .go { font-weight: 700; color: var(--green-dark); }
+  .go { font-weight: 600; color: var(--green-dark); }
   .ws-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
   .ws-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); flex-wrap: wrap; }
   .ws-list li > span { display: grid; gap: 2px; }
   .acc-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
   .acc-actions { display: flex; gap: 22px; flex-wrap: wrap; }
-  .link-btn { background: none; border: 0; font: 700 16px var(--sans); color: var(--green-dark); text-decoration: underline; cursor: pointer; padding: 10px 0; }
+  .link-btn { background: none; border: 0; font: 600 16px var(--sans); color: var(--green-dark); text-decoration: underline; cursor: pointer; padding: 10px 0; }
 </style>

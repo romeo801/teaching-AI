@@ -49,7 +49,7 @@ const inLearn = learn.some((n) => path.startsWith(n.href));
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
-  <meta name="theme-color" content="#221c17" />
+  <meta name="theme-color" content="#0c1a2e" />
   <link rel="sitemap" href="/sitemap.xml" />
   {[...baseSchema, ...schema].map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   <link rel="apple-touch-icon" href="/logo.png" />
@@ -71,7 +71,7 @@ const inLearn = learn.some((n) => path.startsWith(n.href));
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         <a href="/account/" class="nav-acc" data-acc aria-current={path.startsWith('/account/') || path.startsWith('/course/') ? 'page' : undefined}>Sign in</a>
       </nav>
-      <a class="btn head-cta" href="/courses/">Browse courses <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn head-cta" href="/courses/">Browse courses</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
@@ -93,7 +93,7 @@ const inLearn = learn.some((n) => path.startsWith(n.href));
       <div class="foot-grid">
         <div>
           <a class="brand" href="/"><Logo />{SITE.name}</a>
-          <p style="max-width:34ch;margin:14px 0 0;opacity:.85">{SITE.tagline} Recorded workshops, real projects, no jargon.</p>
+          <p style="max-width:34ch;margin:14px 0 0">{SITE.tagline}</p>
         </div>
         <div><h4>Learn</h4><ul><li><a href="/courses/">Hands-on courses</a></li><li><a href="/learn/">All workshops</a></li><li><a href="/bundles/">Bundles</a></li><li><a href="/teams/">For teams</a></li><li><a href="/prompts/">Prompt library</a></li><li><a href="/guides/">Free guides</a></li></ul></div>
         <div><h4>Support</h4><ul><li><a href="/about/">About</a></li><li><a href="/help/">Help and FAQ</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul></div>

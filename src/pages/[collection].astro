@@ -25,12 +25,12 @@ const schema = [
 ];
 ---
 <Base title={c.title} description={c.description} schema={schema}>
-  <section class="dark-sec grid-bg" style="padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)">
+  <section class="dark-sec grid-bg panel" style="padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap">
       <nav class="crumb" aria-label="Breadcrumb"><a href="/prompts/">Free AI prompts</a> <span aria-hidden="true">›</span> <span>{c.keyword}</span></nav>
-      <p class="chip reveal"><span class="dot"></span>{list.length} free prompts · updated December 2026</p>
-      <h1 class="display reveal" style="margin:18px 0 22px">Free <span class="acc">{c.keyword}</span></h1>
+      <p class="chip reveal"><span class="dot"></span>{list.length} free prompts, updated December 2026</p>
+      <h1 class="display reveal" style="margin:18px 0 22px">Free {c.keyword}</h1>
       <p class="lead reveal answer">{c.answer}</p>
     </div>
   </section>
@@ -50,12 +50,12 @@ const schema = [
   <PromptDialog prompts={list} />
 </Base>
 <style>
-  .crumb { color: var(--on-dark-2); font-weight: 700; margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .crumb { color: var(--on-dark-2); font-weight: 600; margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
   .crumb a { color: var(--on-dark-2); padding: 10px 0; }
   .crumb span { padding: 10px 0; }
   .answer { max-width: 62ch; }
   .group + .group { margin-top: clamp(28px, 4vw, 44px); }
-  .group-h { font: 700 22px var(--head); margin: 0 0 18px; }
+  .group-h { font: 600 22px var(--head); margin: 0 0 18px; }
   .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 800px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }

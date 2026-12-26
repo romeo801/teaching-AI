@@ -1,227 +1,385 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
-import Faq from '../components/Faq.astro';
-import { PROMPTS } from '../data/prompts';
-import CourseCard from '../components/CourseCard.astro';
-import { COURSES } from '../data/courses/meta';
+import { COURSES, PACK, COURSE_BY_SLUG, packWorth } from '../data/courses/meta';
 import { OUTLINE } from '../lib/outline';
-import { COLLECTIONS } from '../data/collections';
-import Reviews from '../components/Reviews.astro';
-import Trust from '../components/Trust.astro';
-import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS } from '../data/site';
+import { REVIEWS, REVIEWS_SOURCE_ALL } from '../data/reviews';
+import { SITE, GOALS, WORKSHOPS, BUNDLES, eur, bundleWorth, lengthLabel, GUARANTEE_DAYS } from '../data/site';
 
-const popular = ['first-ai-project', 'product-photos-from-your-phone', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
-const goalCount = (g: string) => WORKSHOPS.filter((w) => w.goal === g).length;
-const goalArt: Record<string, string> = { start: 'first-ai-project', images: 'product-photos-from-your-phone', video: 'still-images-to-video-ads', build: 'brief-to-deck-or-prototype', business: 'first-ad-campaign' };
-const tickerTools = ['ChatGPT', 'Claude', 'Claude Design', 'Nano Banana', 'Midjourney', 'Higgsfield', 'Krea', 'Freepik', 'Meta Ads', 'Google Ads'];
+const total = COURSES.length + WORKSHOPS.length;
+const hm = (m: number) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const firstLesson = (slug: string) => `/course/${slug}/${OUTLINE[slug].lessons[0].slug}/`;
+const minPrice = Math.min(...COURSES.map((c) => c.price));
+const maxPrice = Math.max(...COURSES.map((c) => c.price));
+const avg = (REVIEWS.reduce((s, r) => s + r.stars, 0) / REVIEWS.length).toFixed(1);
+const short = Object.fromEntries(COURSES.map((c) => [c.slug, c.short]));
+const courseGoals = [...new Set(COURSES.map((c) => c.goal))];
+const workshopGoals = [...new Set(WORKSHOPS.map((w) => w.goal))];
+const tools = ['Claude', 'ChatGPT', 'Gemini', 'Lovable', 'Zapier', 'Higgsfield', 'Veo', 'Midjourney', 'Nano Banana', 'Krea', 'Tidio', 'CapCut', 'Excel', 'Google Sheets', 'GitHub', 'Cloudflare', 'Meta Ads', 'n8n'];
+const demo = OUTLINE['claude-for-beginners'];
 const faq: [string, string][] = [
-  ['I\'m a complete beginner. Is this for me?', 'Yes. Start with <a class="link" href="/learn/first-ai-project/">AI from scratch</a>. Every workshop is shown click by click, and each page says the level.'],
-  ['What do I need?', 'A computer and a browser. You don\'t need to code. Most tools in the workshops have a free plan or a trial; a few work best on a paid plan.'],
+  ['I\'m a complete beginner. Is this for me?', 'Yes. Every course starts from zero and explains each step in plain words. Each page says the level.'],
+  ['What do I need?', 'A computer and a browser. You don\'t need to code. Most tools have a free plan or a trial; a few work best on a paid plan, and the course says so before you start.'],
   ['How do I get access after paying?', 'You get a receipt from Stripe straight away, and your access link by email within one working day.'],
-  ['Is this a subscription?', 'No. You pay once for the workshop or bundle you choose. Nothing renews.'],
-  ...(GUARANTEE_DAYS > 0 ? [['What if it\'s not for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full. No forms, no arguing.`] as [string, string]] : []),
+  ['Is this a subscription?', 'No. You pay once for the course, workshop or bundle you choose. Nothing renews.'],
+  ...(GUARANTEE_DAYS > 0 ? [['What if it\'s not for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full.`] as [string, string]] : []),
   ['Can I buy for my team or get a company invoice?', `Yes. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>. We also run <a class="link" href="/teams/">live workshops for teams</a>.`],
 ];
 const origin = `https://${SITE.domain}`;
 const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
-  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI workshops', itemListElement: WORKSHOPS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/learn/${w.slug}/`, name: w.title })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI courses and workshops', itemListElement: [...COURSES.map((c) => ({ url: `${origin}/courses/${c.slug}/`, name: c.title })), ...WORKSHOPS.map((w) => ({ url: `${origin}/learn/${w.slug}/`, name: w.title }))].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
 ];
+const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>';
 ---
-<Base schema={schema} description="Two-hour recorded AI workshops on ChatGPT, Claude, Nano Banana, Midjourney, Higgsfield and more. Finish a real project today. One-time payment, no code.">
-  <!-- 1. Dark hero: promise, one action, trust right under it -->
-  <section class="dark-sec grid-bg hero-sec">
-    <div class="glow g1"></div><div class="glow g2"></div>
-    <div class="wrap hero">
-      <div class="hero-copy enter">
-        <p class="chip"><span class="dot"></span>{COURSES.length} hands-on courses · {WORKSHOPS.length} video workshops</p>
-        <h1 class="display">Learn one useful AI skill <span class="acc">by lunch.</span></h1>
-        <p class="lead">Short courses and video workshops on ChatGPT, Claude, Nano Banana, Higgsfield and more. Follow along, finish a real project, no code.</p>
-        <div class="hero-ctas">
-          <a class="btn" href="/courses/">Try a free lesson <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="link hero-alt" href="/learn/">or watch a workshop</a>
-          <Trust />
+<Base schema={schema} description={`${total} short, hands-on AI courses and video workshops on Claude, ChatGPT, Lovable, Zapier, Nano Banana and more. Lesson 1 free, pay once, no code.`}>
+
+  <!-- Hero: the Earth in a rounded space panel -->
+  <section class="hero panel" id="hero">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="c tl"><h1>Learn AI<span>in a lunch break.</span></h1></div>
+    <div class="c bl"><p>Short, hands-on courses that show you how to use AI tools in your real work.</p><a class="btn w" href="#courses">Try lesson 1 free</a></div>
+    <div class="c br"><div><strong>{total}</strong>Courses and workshops</div><div><strong>10 min</strong>Per lesson</div><div><strong class="hl">Free</strong>First lesson</div></div>
+    <div class="c hint" id="hint" aria-hidden="true">Move over the stars. Tap the Earth.</div>
+  </section>
+
+  <section class="tools" style="overflow:hidden" aria-label="Tools you learn in the courses">
+    <p>Tools you learn in the courses</p>
+    <div class="tm"><div class="tt">{[...tools, ...tools].map((t, i) => <span aria-hidden={i >= tools.length ? 'true' : undefined}>{t}</span>)}</div></div>
+  </section>
+
+  <!-- All courses and workshops -->
+  <section class="courses" id="courses">
+    <div class="wrap cg">
+      <div class="cl reveal">
+        <p class="kicker">All courses</p>
+        <h2 class="h2">{total} ways to put AI to work.</h2>
+        <p class="sub">Hands-on courses you read and do step by step, and video workshops you watch at your own pace.</p>
+        <div class="seg" role="group" aria-label="Type">
+          <button type="button" data-t="c" aria-pressed="true">Hands-on courses<em>{COURSES.length}</em></button>
+          <button type="button" data-t="w" aria-pressed="false">Video workshops<em>{WORKSHOPS.length}</em></button>
         </div>
-      </div>
-      <div class="hero-visual enter-art">
-        <figure class="hero-art"><img data-parallax="0.04" src="/img/hero.webp" alt="A laptop on a desk at midday with an AI chat open, a product photo and a video pinned beside it" width="1400" height="1600" fetchpriority="high" /></figure>
-        <div class="glass float f1"><span class="small">Now playing</span><strong>Nano Banana: edit any image by describing it</strong></div>
-        <div class="glass float f2"><strong>~2 h</strong><span class="small">per project</span></div>
-      </div>
-    </div>
-    <div class="ticker" aria-label="Tools covered in the workshops">
-      <div class="ticker-track">{[...tickerTools, ...tickerTools].map((t) => <span>{t}</span>)}</div>
-    </div>
-  </section>
-
-  <!-- 2. Self-selection: pick your goal -->
-  <section class="section wrap">
-    <div class="sec-head">
-      <h2 class="h2 reveal">What do you want <span class="acc">to do?</span></h2>
-      <p class="lead reveal">Pick a goal. Each one has a workshop that works for beginners.</p>
-    </div>
-    <div class="goals">
-      {Object.entries(GOALS).map(([g, label]) => (
-        <a class="goal reveal" href={`/learn/#${g}`}>
-          <img src={BY_SLUG[goalArt[g]].image} alt="" loading="lazy" width="400" height="250" />
-          <span class="h3">{label}</span>
-          <span class="muted small">{goalCount(g)} workshops →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- 3. The problem in one line, then the promise -->
-  <section class="section">
-    <div class="tint-sec band-pad">
-      <div class="wrap">
-        <p class="h2 statement reveal">Most people type one question into AI and give up. <span class="acc">We show you the whole process.</span></p>
-        <div class="diff">
-          <div class="reveal"><span class="num">01</span><h3 class="h3">Real projects</h3><p class="muted">Product photos, a video ad, a deck, a campaign: something you can use.</p></div>
-          <div class="reveal"><span class="num">02</span><h3 class="h3">About two hours</h3><p class="muted">Short enough to finish today. Pause and rewind any time.</p></div>
-          <div class="reveal"><span class="num">03</span><h3 class="h3">Prompts included</h3><p class="muted">Copy the exact prompts, templates and checklists from the video.</p></div>
+        <div class="chips" data-for="c" role="group" aria-label="Topic">
+          <button type="button" data-g="all" aria-pressed="true">All</button>
+          {courseGoals.map((g) => <button type="button" data-g={g} aria-pressed="false">{GOALS[g] ?? g}</button>)}
         </div>
+        <div class="chips" data-for="w" role="group" aria-label="Topic" hidden>
+          <button type="button" data-g="all" aria-pressed="true">All</button>
+          {workshopGoals.map((g) => <button type="button" data-g={g} aria-pressed="false">{GOALS[g] ?? g}</button>)}
+        </div>
+        <p class="cnote">Lesson 1 of every hands-on course is free. You pay once, nothing renews.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 4. Hands-on courses (the main product): six, then a link to the rest -->
-  <section class="section wrap">
-    <div class="sec-head">
-      <div><p class="kicker reveal">Hands-on courses</p><h2 class="h2 reveal" style="margin-top:10px">Courses that end with <span class="acc">something real</span></h2></div>
-      <a class="link reveal" href="/courses/">See all {COURSES.length} courses <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <p class="lead reveal" style="margin:-12px 0 32px">Interactive lessons, checklists and worksheets. Lesson 1 of every course is free.</p>
-    <div class="cards swipe">{COURSES.slice(0, 6).map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
-  </section>
-
-  <!-- 5. Most popular workshops -->
-  <section class="section wrap">
-    <div class="sec-head">
-      <div><p class="kicker reveal">Video workshops</p><h2 class="h2 reveal" style="margin-top:10px">Prefer to watch? <span class="acc">Start here</span></h2></div>
-      <a class="link reveal" href="/learn/">See all {WORKSHOPS.length} workshops <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <div class="cards swipe">{popular.map((w) => <Card w={w} />)}</div>
-  </section>
-
-  <Reviews title="What buyers said about our courses" carousel more />
-
-  <!-- 5. How it works, dark with glass steps -->
-  <section class="section">
-    <div class="dark-sec grid-bg band-pad">
-      <div class="glow g1" style="right:auto;left:30%;top:-200px"></div>
-      <div class="wrap">
-        <h2 class="h2 reveal">How it <span class="acc">works</span></h2>
-        <ol class="steps">
-          <li class="glass reveal"><span class="n">1</span><strong>Choose</strong><span>A course, a workshop, or save with a bundle.</span></li>
-          <li class="glass reveal"><span class="n">2</span><strong>Pay once</strong><span>Secure Stripe checkout. Card, Apple Pay or Google Pay.</span></li>
-          <li class="glass reveal"><span class="n">3</span><strong>Learn</strong><span>Your access arrives by email. Make the project yourself.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Teams -->
-  <section class="section wrap">
-    <a class="teams reveal" href="/teams/">
-      <div class="glow g1" style="width:380px;height:380px;right:-80px;top:-120px"></div>
-      <span class="kicker">AI training for companies</span>
-      <span class="h2">Your team uses AI. <span class="acc">Does it use it well?</span></span>
-      <span class="muted">70% of small business owners say they need more AI training to use it effectively (Thryv, 2026). We train your team on its real work: live workshops, AI routines for daily operations, ongoing support. →</span>
-    </a>
-  </section>
-
-  <!-- 6b. Free prompt library (internal links for SEO) -->
-  <section class="section wrap">
-    <div class="pl reveal">
       <div>
-        <span class="kicker">Free, no sign-up</span>
-        <h2 class="h2" style="margin:10px 0 12px">{PROMPTS.length} free AI prompts, ready to copy.</h2>
-        <p class="muted">See what each prompt makes, fill in your details, copy. For ChatGPT, Gemini, Midjourney and more.</p>
-        <a class="btn" href="/prompts/" style="margin-top:18px">Open the prompt library <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="accl" data-list="c">
+          {COURSES.map((c, i) => (
+            <details class="it" data-g={c.goal} open={i === 0}>
+              <summary><span class="badge">Course</span><span class="t">{c.short}: {c.outcome}</span><span class="pr">{eur(c.price)}</span><span class="pl" set:html={plus} /></summary>
+              <div class="bi">
+                <p>{c.promise}</p>
+                <div class="meta"><span>Time <b>{hm(c.minutes)}</b></span><span>Lessons <b>{OUTLINE[c.slug].lessons.length}</b></span><span>Tools <b>{c.tools.slice(0, 3).map((t) => t.replace(/\s*\(.*?\)/g, '')).join(', ')}</b></span></div>
+                <div class="row2"><a class="btn sm" href={firstLesson(c.slug)}>Start lesson 1 free</a><a class="link" href={`/courses/${c.slug}/`}>See the course</a></div>
+              </div>
+            </details>
+          ))}
+        </div>
+        <div class="accl" data-list="w" hidden>
+          {WORKSHOPS.map((w, i) => (
+            <details class="it" data-g={w.goal} open={i === 0}>
+              <summary><span class="badge v">Workshop</span><span class="t">{w.title}</span><span class="pr">{eur(w.price)}</span><span class="pl" set:html={plus} /></summary>
+              <div class="bi">
+                <p>{w.promise}</p>
+                <div class="meta"><span>Format <b>{lengthLabel(w)}</b></span><span>Level <b>{w.level}</b></span>{w.tools?.length > 0 && <span>Tools <b>{w.tools.slice(0, 3).join(', ')}</b></span>}</div>
+                <div class="row2"><a class="btn sm" href={`/learn/${w.slug}/`}>See the workshop</a></div>
+              </div>
+            </details>
+          ))}
+        </div>
+        <div class="more"><button class="btn ghost" type="button" id="more">Show all</button></div>
       </div>
-      <ul class="pl-links">{COLLECTIONS.map((c) => <li><a href={`/${c.slug}/`}>{c.keyword} →</a></li>)}</ul>
     </div>
   </section>
 
-  <!-- 7. Objections -->
-  <section class="section wrap faq-wrap">
-    <h2 class="h2 reveal">Questions</h2>
-    <Faq items={faq} />
-  </section>
-
-  <!-- 8. Final push -->
-  <section class="section">
-    <div class="dark-sec grid-bg band-pad end">
-      <div class="glow g2" style="left:auto;right:-100px"></div>
-      <div class="wrap end-inner">
-        <h2 class="display reveal">Pick one. <span class="acc">Finish it today.</span></h2>
-        <div class="reveal"><a class="btn" href="/courses/">Try a free lesson <span class="arrow" aria-hidden="true">→</span></a><Trust /></div>
+  <!-- How a course works (navy) -->
+  <section class="inside dark-sec panel" id="inside">
+    <div class="wrap ig">
+      <div class="reveal">
+        <p class="kicker">How a course works</p>
+        <h2 class="h2">From “what do I type?” to a finished result.</h2>
+        <p class="sub">Each lesson takes about 10 minutes. You read a short explanation, copy a ready prompt, and do a small task on your own business. By the last lesson you have something that works.</p>
+        <ul class="tags"><li>Written for beginners</li><li>Ready prompts</li><li>Templates and checklists</li><li>A task on your own work</li><li>Pay once</li></ul>
+        <a class="btn w" href={firstLesson('claude-for-beginners')}>Start lesson 1 free</a>
+      </div>
+      <div class="lc reveal">
+        <div class="float">Claude for beginners<small>Lesson 4 of {demo.lessons.length}</small><span class="bar"><i></i></span></div>
+        <p class="k">{demo.lessons[3].minutes} min</p>
+        <h3>{demo.lessons[3].title}</h3>
+        <div class="parts">
+          <div><strong>Who you are</strong><span>Your business and your situation.</span></div>
+          <div><strong>What you need</strong><span>The task, as clearly as you can.</span></div>
+          <div><strong>Details</strong><span>Facts to use, tone, length, an example.</span></div>
+          <div><strong>Format</strong><span>Email, list, table, three options.</span></div>
+        </div>
+        <p class="prompt">I run a small <mark>type of business</mark> called <mark>name</mark>. A customer emailed asking <mark>what they asked</mark>. Write a polite, friendly reply that <mark>what you want to say</mark>. Keep it short.</p>
+        <p class="task"><b aria-hidden="true"></b>Use the message above for a real customer email you need to answer, and improve it at least once.</p>
       </div>
     </div>
   </section>
+
+  <!-- Reviews (soft blue) -->
+  <section class="revs tint-sec panel" id="reviews">
+    <div class="wrap rh reveal">
+      <div><p class="kicker">Learner reviews</p><h2 class="h2">From “I was lost” to “I did it myself.”</h2></div>
+      <div class="score"><strong>{avg}</strong><div><span class="st" aria-hidden="true">★★★★★</span><small>Average of {REVIEWS.length} reviews</small></div></div>
+    </div>
+    <div class="rgm" tabindex="0" role="region" aria-label="Learner reviews, moving row"><div class="rg">
+      {[0, 1].map((copy) => REVIEWS.map((r) => (
+        <figure class="rc" aria-hidden={copy ? 'true' : undefined}>
+          <svg class="q" viewBox="0 0 28 20" aria-hidden="true"><path d="M0 20V11C0 4 4 0 11 0v4C7 4 5 6 5 10h6v10zm16 0V11c0-7 4-11 11-11v4c-4 0-6 2-6 6h6v10z"/></svg>
+          <blockquote><p>{r.text}</p></blockquote>
+          <figcaption><span>{short[r.course]}</span><b aria-label={`${r.stars} out of 5`}>{'★'.repeat(r.stars)}</b></figcaption>
+        </figure>
+      )))}
+    </div></div>
+    <p class="wrap src">{REVIEWS_SOURCE_ALL}</p>
+  </section>
+
+  <!-- Pricing (navy) -->
+  <section class="pricing dark-sec panel" id="pricing">
+    <div class="wrap">
+      <div class="reveal ph"><p class="kicker">Pricing</p><h2 class="h2">Pay once. Pick what you need.</h2><p class="sub">No subscription. Start with a free lesson and buy only the course you want.</p></div>
+      <div class="pg reveal">
+        <div class="pc"><p class="k">One course</p><h3>A hands-on course</h3><p>One result, start to finish.</p>
+          <p class="amt"><strong>{eur(minPrice)}</strong><span>to {eur(maxPrice)}, once</span></p>
+          <ul><li>All lessons of the course</li><li>Ready prompts and templates</li><li>A task on your own work in every lesson</li><li>Lesson 1 free before you buy</li></ul>
+          <a class="btn ghost" href="/courses/">Browse courses</a></div>
+        <div class="pc f"><p class="k">Bundle <span class="tag">Best value</span></p><h3>AI Builder Pack</h3><p>{PACK.promise.split('.')[0]}.</p>
+          <p class="amt"><strong>{eur(PACK.price)}</strong><span>instead of {eur(packWorth())}</span></p>
+          <ul>{PACK.courses.map((s) => <li>{COURSE_BY_SLUG[s].short}</li>)}</ul>
+          <a class="btn w" href={`/courses/${PACK.slug}/`}>Get the pack</a></div>
+        <div class="pc"><p class="k">For teams</p><h3>Team training</h3><p>Live workshops on your team's real work.</p>
+          <p class="amt"><strong class="sm">Custom</strong><span>quote for your team</span></p>
+          <ul><li>Live workshops</li><li>AI routines for daily operations</li><li>Ongoing support</li><li>Company invoice</li></ul>
+          <a class="btn ghost" href="/teams/">Talk to us</a></div>
+      </div>
+      <p class="bund reveal"><span>Workshop bundles:</span>{BUNDLES.map((b) => <a href={`/bundles/${b.slug}/`}>{b.title} <b>{eur(b.price)}</b></a>)}</p>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="wrap fq" id="faq">
+    <div class="reveal"><p class="kicker">Questions</p><h2 class="h2">Good to know.</h2><p class="sub">Anything else? Write to <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></div>
+    <div class="faq reveal">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}
+    </div>
+  </section>
+
+  <!-- Last call -->
+  <section class="final panel">
+    <h2 class="reveal">Your first lesson takes ten minutes. <span class="hl">It's free.</span></h2>
+    <a class="btn w reveal" href="#courses">Try lesson 1 free</a>
+  </section>
+
+  <script is:inline src="/earth.js" defer></script>
+  <script>
+    // Courses list: switch between courses and workshops, filter by topic, show 5 then all.
+    const seg = document.querySelector('.seg');
+    const more = document.getElementById('more') as HTMLButtonElement;
+    let tab = 'c', goal = 'all', all = false;
+    function draw() {
+      document.querySelectorAll<HTMLElement>('[data-list]').forEach((l) => (l.hidden = l.dataset.list !== tab));
+      document.querySelectorAll<HTMLElement>('.chips').forEach((c) => (c.hidden = c.dataset.for !== tab));
+      const items = [...document.querySelectorAll<HTMLElement>(`[data-list="${tab}"] .it`)];
+      const match = items.filter((i) => goal === 'all' || i.dataset.g === goal);
+      items.forEach((i) => (i.hidden = true));
+      match.forEach((i, k) => (i.hidden = !all && k >= 5));
+      more.parentElement!.hidden = all || match.length <= 5;
+      more.textContent = `Show all ${match.length}`;
+    }
+    seg?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      tab = b.dataset.t!; goal = 'all'; all = false;
+      seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll(`.chips[data-for="${tab}"] button`).forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.g === 'all')));
+      draw();
+    });
+    document.querySelectorAll('.chips').forEach((c) => c.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      goal = b.dataset.g!; all = false;
+      c.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      draw();
+    }));
+    more?.addEventListener('click', () => { all = true; draw(); });
+    draw();
+  </script>
 </Base>
 
 <style>
-  .hero-sec { padding-top: clamp(28px, 5vw, 64px); }
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-bottom: clamp(48px, 7vw, 88px); }
-  .hero-copy { display: grid; gap: 26px; justify-items: start; }
-  .hero-visual { position: relative; }
-  .hero-art { border-radius: 26px; overflow: hidden; aspect-ratio: 7 / 8; border: 1px solid rgba(239,233,225,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 8px rgba(255,255,255,.03); }
-  .hero-art img { width: 100%; height: 106%; object-fit: cover; }
-  .float { position: absolute; display: grid; gap: 4px; padding: 14px 16px; max-width: 260px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
-  .float { background: rgba(34,28,23,.82); }
-  .float span { color: var(--on-dark-2); }
-  .float strong { font-size: 15px; line-height: 1.3; }
-  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .hero-ctas :global(.trust) { flex-basis: 100%; margin-top: 2px; }
-  .hero-alt { color: var(--on-dark); }
-  .f1 { left: -28px; bottom: 56px; animation: bob 6s ease-in-out infinite; }
-  .f2 { right: -18px; top: 40px; text-align: center; min-width: 120px; animation: bob 7s ease-in-out infinite reverse; }
-  .f2 strong { font: 800 28px/1 var(--head); color: var(--mint); }
-  @keyframes bob { 50% { transform: translateY(-10px); } }
-  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-art { aspect-ratio: 4 / 3; } .f1 { left: 12px; bottom: 12px; } .f2 { right: 12px; top: 12px; } }
+  .panel + .panel { margin-top: 12px; }
+  .sub { font-size: 17px; color: var(--ink-2); max-width: 560px; margin: 16px 0 0; }
+  .dark-sec .sub { color: var(--on-dark-2); }
+  .btn.w { background: #fff; color: var(--dark); border-color: #fff; }
+  .btn.w:hover { background: #e8eef7; border-color: #e8eef7; }
+  .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--rule); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .btn.sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+  .h2 { margin-top: 14px; }
 
-  .goals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .goal { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; text-decoration: none; }
-  .goal .h3 { align-self: start; }
-  .goal img { border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s, box-shadow .3s; }
-  .goal:hover img { transform: translateY(-4px); box-shadow: 0 18px 36px -18px rgba(31,26,22,.45); }
-  .goal:hover .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  @media (max-width: 900px) { .goals { grid-template-columns: repeat(2, 1fr); } }
+  /* Hero */
+  .hero { position: relative; overflow: hidden; height: calc(100vh - 80px); height: calc(100svh - 80px); min-height: 560px; max-height: 860px; background: #060d19; color: #f2f4f7; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+  .c { position: absolute; z-index: 2; pointer-events: none; }
+  .c a { pointer-events: auto; }
+  .tl { top: 48px; left: 52px; }
+  h1 { margin: 0; font-weight: 500; font-size: clamp(44px, 5.6vw, 86px); line-height: .94; letter-spacing: -.045em; }
+  h1 span { display: block; color: #8b93a1; font-weight: 300; }
+  .bl { left: 52px; bottom: 46px; max-width: 380px; }
+  .bl p { color: #c4c9d2; margin: 0 0 20px; }
+  .br { right: 52px; bottom: 46px; display: grid; grid-template-columns: repeat(3, auto); gap: 34px; }
+  .br div { font-size: 13px; color: #8b93a1; line-height: 1.35; }
+  .br strong { display: block; color: #f2f4f7; font-weight: 500; font-size: 26px; letter-spacing: -.02em; }
+  .br strong.hl { color: var(--mint); }
+  .hint { left: 60%; transform: translateX(-50%); bottom: 50px; font-size: 12px; color: #8b93a1; display: flex; gap: 8px; align-items: center; transition: opacity .6s; }
+  .hint::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+  @media (max-width: 1000px) { .hint { display: none; } .br { gap: 22px; } .br strong { font-size: 22px; } }
+  @media (max-width: 700px) {
+    .hero { height: calc(100svh - 76px); }
+    .tl { top: 26px; left: 22px; }
+    .bl { left: 22px; right: 22px; bottom: 24px; max-width: none; }
+    .bl p { font-size: 15px; margin-bottom: 16px; }
+    .br { bottom: 172px; left: 22px; right: 22px; grid-template-columns: repeat(3, 1fr); }
+    .br strong { font-size: 20px; } .br div { font-size: 12px; }
+  }
 
-  .band-pad { padding: clamp(64px, 9vw, 112px) 0; }
-  .statement { max-width: 22ch; font-size: clamp(30px, 4vw, 54px); }
-  .diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 6vw, 64px); }
-  .diff > div { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 8px; align-content: start; }
-  .diff p { margin: 0; }
-  .num { font-weight: 800; color: var(--green-dark); }
-  @media (max-width: 760px) { .diff { grid-template-columns: 1fr; } }
+  /* Tools strip */
+  .tools { padding: 34px 0 10px; text-align: center; }
+  .tools p { font-size: 13px; color: #647080; margin: 0 0 22px; }
+  .tm { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .tt { display: flex; gap: 56px; width: max-content; animation: mq 60s linear infinite; }
+  .tt span { font-size: 20px; font-weight: 500; color: #626d7d; letter-spacing: -.02em; white-space: nowrap; }
+  @keyframes mq { to { transform: translateX(-50%); } }
 
-  .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .steps li { display: grid; gap: 8px; padding: 26px; font-size: 17px; align-content: start; }
-  .steps li span:last-child { color: var(--on-dark-2); }
-  .steps .n { width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--ink); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; box-shadow: 0 0 24px rgba(110,226,143,.45); }
-  .steps strong { font: 700 24px/1.1 var(--head); letter-spacing: -0.02em; }
-  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  /* Courses */
+  .courses { padding: 90px 0 100px; }
+  .cg { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 60px; align-items: start; }
+  .cl { position: sticky; top: 100px; }
+  .seg { display: inline-flex; flex-wrap: wrap; background: #f5f7fa; border: 1px solid var(--rule); border-radius: 99px; padding: 4px; margin: 28px 0 16px; }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: none; border-radius: 99px; padding: 10px 16px; cursor: pointer; color: var(--ink-2); min-height: 44px; }
+  .seg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .seg em { font-style: normal; color: #647080; margin-left: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips[hidden] { display: none; }
+  .chips button { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: #fff; border-radius: 99px; padding: 7px 14px; cursor: pointer; color: var(--ink-2); min-height: 44px; }
+  .chips button[aria-pressed='true'] { border-color: var(--blue); color: var(--blue); background: var(--paper-2); }
+  .cnote { margin: 24px 0 0; background: var(--paper-2); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--ink-2); }
+  .accl { display: grid; gap: 10px; }
+  .accl[hidden], .it[hidden], .more[hidden] { display: none; }
+  .it { border: 1px solid var(--rule); border-radius: 16px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .it:hover { border-color: #cdd6e2; }
+  .it[open] { border-color: #c3d4ea; box-shadow: 0 16px 40px -24px rgba(12,26,46,.35); }
+  .it summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 18px 20px; cursor: pointer; }
+  .it summary::-webkit-details-marker { display: none; }
+  .badge { font-size: 12px; font-weight: 500; color: var(--blue); background: var(--paper-2); border-radius: 8px; padding: 4px 9px; white-space: nowrap; }
+  .badge.v { color: #6b5a8e; background: #f1edf8; }
+  .it .t { font-size: 17px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+  .pr { font-weight: 500; font-size: 16px; white-space: nowrap; }
+  .pl { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; transition: transform .3s, background .2s; }
+  .pl :global(svg) { width: 12px; stroke: var(--ink); stroke-width: 1.8; }
+  .it[open] .pl { transform: rotate(45deg); background: var(--dark); border-color: var(--dark); }
+  .it[open] .pl :global(svg) { stroke: #fff; }
+  .bi { padding: 0 20px 22px; display: grid; gap: 14px; }
+  .bi p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta span { font-size: 13px; background: #f5f7fa; border-radius: 8px; padding: 6px 10px; color: var(--ink-2); }
+  .meta b { font-weight: 500; color: var(--ink); }
+  .row2 { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  .more { margin-top: 14px; text-align: center; }
+  @media (max-width: 900px) { .cg { grid-template-columns: 1fr; gap: 30px; } .cl { position: static; } }
+  @media (max-width: 560px) {
+    .it summary { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 16px; }
+    .badge { grid-column: 1; grid-row: 1; justify-self: start; }
+    .it .t { grid-column: 1 / -1; grid-row: 2; }
+    .pr { grid-column: 2; grid-row: 1; }
+    .pl { display: none; }
+    .bi { padding: 0 16px 18px; }
+  }
 
-  .teams { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 16px; background: var(--dark); color: var(--on-dark); border-radius: 26px; padding: clamp(32px, 6vw, 72px); text-decoration: none; }
-  .teams .h2 { color: var(--on-dark); }
-  .teams .acc, .teams .kicker { color: var(--mint); }
-  .teams .muted { color: var(--on-dark-2); }
-  .teams:hover .h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  /* How it works */
+  .inside { padding: 90px 0; }
+  .ig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+  .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; }
+  .tags li { font-size: 13px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 99px; padding: 6px 12px; color: #d5deea; }
+  .lc { background: #fff; color: var(--ink); border-radius: 22px; padding: 30px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); position: relative; }
+  .lc .k { margin: 0; font-size: 13px; color: #647080; }
+  .lc h3 { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; margin: 6px 0 18px; }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .parts div { background: #f5f7fa; border-radius: 12px; padding: 12px 14px; }
+  .parts strong { display: block; font-weight: 500; font-size: 14px; }
+  .parts span { font-size: 13px; color: #647080; }
+  .prompt { margin: 0; border: 1px dashed #b7c9e2; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .prompt mark { background: var(--paper-2); color: var(--blue); border-radius: 4px; padding: 0 4px; }
+  .task { display: flex; gap: 10px; margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+  .task b { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--blue); margin-top: 3px; }
+  .float { position: absolute; top: -18px; right: 24px; background: var(--blue); color: #fff; font-size: 13px; border-radius: 12px; padding: 10px 14px; box-shadow: 0 14px 30px -10px rgba(0,0,0,.35); }
+  .float small { display: block; color: #d6e4fa; font-size: 12px; }
+  .bar { display: block; height: 4px; background: rgba(255,255,255,.25); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 31%; background: #fff; }
+  @media (max-width: 900px) { .ig { grid-template-columns: 1fr; gap: 50px; } }
+  @media (max-width: 480px) { .parts { grid-template-columns: 1fr; } .lc { padding: 22px; } }
 
-  .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
-  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .quotes blockquote { margin: 0 0 12px; font-size: 20px; }
-  .end-inner { display: grid; gap: 32px; justify-items: start; }
-  .pl { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 26px; background: var(--paper-2); border: 1px solid var(--rule); }
-  .pl .kicker { color: var(--green-dark); }
-  .pl-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .pl-links a { display: block; padding: 12px 0; font: 700 18px var(--head); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
-  .pl-links a:hover { color: var(--green-dark); }
-  @media (max-width: 760px) { .pl { grid-template-columns: 1fr; } }
+  /* Reviews */
+  .revs { padding: 80px 0; overflow: hidden; }
+  .rh { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 36px; }
+  .score { display: flex; align-items: center; gap: 14px; }
+  .score strong { font-size: 52px; font-weight: 500; letter-spacing: -.04em; }
+  .score .st { color: var(--blue); letter-spacing: 2px; }
+  .score small { display: block; font-size: 13px; color: var(--ink-2); }
+  .rgm { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .rg { display: flex; gap: 16px; width: max-content; animation: mq 150s linear infinite; }
+  .rgm:hover .rg, .rgm:focus-within .rg { animation-play-state: paused; }
+  .rc { width: 340px; flex: none; margin: 0; background: #fff; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .rc .q { width: 28px; height: 20px; fill: var(--blue); opacity: .5; }
+  .rc blockquote { margin: 0; flex: 1; }
+  .rc blockquote p { margin: 0; font-size: 16px; line-height: 1.55; }
+  .rc figcaption { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #647080; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .rc figcaption b { color: var(--blue); font-weight: 400; letter-spacing: 1px; }
+  .src { font-size: 13px; color: var(--ink-2); margin: 24px auto 0; }
+  @media (max-width: 600px) { .rc { width: 280px; } }
+  @media (prefers-reduced-motion: reduce) { .rgm { overflow-x: auto; mask-image: none; } .rg { animation: none; } .rc[aria-hidden] { display: none; } }
+
+  /* Pricing */
+  .pricing { padding: 90px 0; text-align: center; }
+  .ph .sub { margin: 16px auto 0; }
+  .pg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; text-align: left; }
+  .pc { background: #fff; color: var(--ink); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; }
+  .pc .k { margin: 0; font-size: 13px; color: #647080; display: flex; justify-content: space-between; align-items: center; }
+  .pc h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin: 10px 0 6px; }
+  .pc > p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .pc .amt { display: flex; align-items: baseline; gap: 10px; margin: 22px 0; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  .amt strong { font-size: 44px; font-weight: 500; letter-spacing: -.04em; }
+  .amt strong.sm { font-size: 32px; }
+  .amt span { font-size: 14px; color: #647080; }
+  .pc ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 9px; flex: 1; }
+  .pc li { font-size: 14px; display: flex; gap: 10px; }
+  .pc li::before { content: ''; flex: none; width: 14px; height: 8px; border-left: 1.8px solid var(--blue); border-bottom: 1.8px solid var(--blue); transform: rotate(-45deg); margin-top: 5px; }
+  .pc.f { background: linear-gradient(160deg, #2f6fd6, #1c4fa8); color: #fff; transform: translateY(-10px); box-shadow: 0 30px 60px -20px rgba(47,111,214,.6); }
+  .pc.f .k, .pc.f > p, .pc.f .amt span { color: #d6e4fa; }
+  .pc.f .amt { border-color: rgba(255,255,255,.2); }
+  .pc.f li::before { border-color: #fff; }
+  .tag { background: #fff; color: var(--blue); font-size: 12px; font-weight: 500; border-radius: 99px; padding: 3px 10px; }
+  .bund { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .bund span, .bund a { font-size: 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 99px; padding: 7px 14px; color: #b5c3d6; text-decoration: none; }
+  .bund a:hover { border-color: rgba(255,255,255,.4); }
+  .bund b { font-weight: 500; color: #fff; }
+  @media (max-width: 900px) { .pg { grid-template-columns: 1fr; } .pc.f { transform: none; } }
+
+  /* FAQ */
+  .fq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 60px; padding-top: 90px; padding-bottom: 90px; }
+  @media (max-width: 900px) { .fq { grid-template-columns: 1fr; gap: 30px; } }
+
+  /* Last call */
+  .final { position: relative; overflow: hidden; background-color: #060d19; color: #f2f4f7; text-align: center; padding: 110px 24px; background-image: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 140px 90px, rgba(255,255,255,.4), transparent), radial-gradient(1.4px 1.4px at 260px 170px, rgba(200,225,255,.6), transparent), radial-gradient(1px 1px at 330px 40px, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 80px 230px, rgba(255,255,255,.35), transparent); background-size: 380px 280px; }
+  .final::before { content: ''; position: absolute; left: 50%; bottom: -520px; width: 900px; height: 900px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #0c1a2e, #02050b 70%); box-shadow: 0 0 120px rgba(90,170,255,.25), inset 0 1px 0 rgba(150,200,255,.4); }
+  .final > * { position: relative; }
+  .final h2 { font-weight: 500; font-size: clamp(36px, 5vw, 68px); line-height: 1.06; letter-spacing: -.035em; max-width: 800px; margin: 0 auto 30px; }
+  .final .hl { font-weight: 500; }
+  main:has(.final) ~ :global(.site-foot) { margin-top: 0; }
 </style>

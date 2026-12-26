@@ -79,10 +79,10 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 </Base>
 <style>
   .auth { padding: clamp(40px, 8vw, 96px) var(--pad); display: grid; place-items: center; }
-  .auth-card { width: 100%; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); }
+  .auth-card { width: 100%; min-width: 0; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); }
   .auth-card .h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 34px); }
   .auth-form { display: grid; gap: 10px; margin-top: 22px; }
-  .auth-form label { font-weight: 700; }
+  .auth-form label { font-weight: 600; }
   .auth-form input { font: 500 17px var(--sans); min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); background: var(--white); color: var(--ink); }
   .auth-form input:focus { outline: 3px solid var(--green); outline-offset: 1px; }
   .auth-form .btn { margin-top: 6px; justify-content: center; }

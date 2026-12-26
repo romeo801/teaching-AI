@@ -453,3 +453,20 @@ main:has(> section:last-child .dark-sec) ~ .site-foot { margin-top: 0; }
 .rv blockquote { margin: 0; }
 .rv blockquote p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }
 .rv-more { margin: 8px 0 0; font-weight: 700; }
+/* Reviews carousel: a slow, endless row that stops on hover, focus or Pause */
+.rv-car { position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); padding: 4px 0 8px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.rv-track { display: flex; width: max-content; animation: rv-move 120s linear infinite; }
+.rv-row { display: flex; gap: 16px; padding-right: 16px; }
+.rv-car .rv { width: 370px; flex: none; margin: 0; align-content: start; }
+.rv-car:hover .rv-track, .rv-car:focus-within .rv-track, .rv-car.paused .rv-track { animation-play-state: paused; }
+@keyframes rv-move { to { transform: translateX(-50%); } }
+.rv-pause { position: absolute; right: max(var(--pad), calc(50vw - var(--max) / 2 + var(--pad))); bottom: -2px; font: 700 13px var(--sans); min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); cursor: pointer; }
+.rv-car { padding-bottom: 48px; }
+@media (max-width: 620px) { .rv-car .rv { width: 280px; } }
+@media (prefers-reduced-motion: reduce) {
+  .rv-car { overflow-x: auto; mask-image: none; padding-left: max(var(--pad), calc(50vw - var(--max) / 2 + var(--pad))); scroll-snap-type: x mandatory; }
+  .rv-track { animation: none; }
+  .rv-row[aria-hidden] { display: none; }
+  .rv-car .rv { scroll-snap-align: start; }
+  .rv-pause { display: none; }
+}

@@ -39,7 +39,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
     <figure class="art reveal"><img src="/img/w/delegate-to-ai-assistants.webp" alt="" width="1600" height="1000" /></figure>
   </section>
 
-  <section class="tint-sec panel stats-sec"><div class="wrap">
+  <section class="dark-sec panel stats-sec"><div class="wrap">
     <h2 class="h2 reveal">Most teams have AI tools. Few know how to use them well.</h2>
     <div class="stats">{stats.map((s) => <div class="stat reveal"><span class="n">{s.n}</span><p>{s.t}</p><a class="src" href={s.url} rel="noopener">{s.src}</a></div>)}</div>
     <p class="lead reveal" style="max-width:62ch;margin-top:28px">Without training, teams get average answers, don't trust the output and stop after a few weeks. With a few good habits, the same tools draft the quotes, summarise the reports and answer the routine emails.</p>
@@ -138,7 +138,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
   .art img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; display: block; }
   @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .art img { aspect-ratio: 16 / 10; } }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-  .stat { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; display: grid; gap: 8px; align-content: start; }
+  .stat { background: var(--white); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; display: grid; gap: 8px; align-content: start; }
   .stat .n { font-family: var(--head); font-weight: 600; font-size: clamp(44px, 6vw, 64px); line-height: 1; color: var(--green); }
   .stat p { margin: 0; font-size: 18px; }
   .stat .src { font-size: 13px; color: var(--ink-2); }

@@ -2,33 +2,35 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { GOALS, WORKSHOPS } from '../../data/site';
-import CourseCard from '../../components/CourseCard.astro';
 import { COURSES } from '../../data/courses/meta';
-import { OUTLINE } from '../../lib/outline';
 ---
 <Base title="Recorded AI video workshops for beginners" description={`${WORKSHOPS.length} recorded AI video workshops: make AI images, videos and ads, design and build, and grow your business. Watch at your own pace.`}>
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
     <p class="kicker reveal">{WORKSHOPS.length} workshops, about 2 hours each</p>
     <h1 class="display reveal" style="margin:16px 0 24px">AI video workshops for real projects</h1>
     <p class="lead reveal">Watch and follow along: each workshop is a recorded project of about 2 hours. Choose by what you want to get done.</p>
-    <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI from scratch: your first project with 16 no-code tools</span><span class="muted">Our beginner workshop: one method, 16 tools, a finished project.</span></a>
+    <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI literacy for beginners: one method, 16 AI tools</span><span class="muted">How AI works, which tool to use for what, and one finished project.</span></a>
     <nav class="chips reveal" aria-label="Goals">
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}
     </nav>
   </div></section>
-  <section class="section wrap" id="courses">
-    <h2 class="h2 reveal" style="margin-bottom:8px">New: hands-on courses</h2>
-    <p class="muted reveal" style="margin-bottom:28px">Interactive lessons with checklists, worksheets and copy-ready prompts. Free first lesson in each. <a href="/courses/">All courses</a></p>
-    <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
-  </section>
-  {Object.entries(GOALS).map(([g, label]) => (
-    <section class="section wrap" id={g} style="scroll-margin-top:90px">
-      <h2 class="h2 reveal" style="margin-bottom:32px">{label}</h2>
-      <div class="cards">{WORKSHOPS.filter((w) => w.goal === g).map((w) => <Card w={w} />)}</div>
+  {Object.entries(GOALS).map(([g, label], i) => (
+    <section class="section" id={g} style="scroll-margin-top:90px">
+      <div class={i % 2 === 1 ? 'dark-sec panel band' : 'band'}><div class="wrap">
+        <h2 class="h2 reveal" style="margin-bottom:32px">{label}</h2>
+        <div class="cards">{WORKSHOPS.filter((w) => w.goal === g).map((w) => <Card w={w} />)}</div>
+      </div></div>
     </section>
   ))}
+  <section class="section wrap">
+    <a class="also reveal" href="/courses/"><span class="h3">Prefer to read and practise?</span><span>See the {COURSES.length} hands-on courses, each with a free first lesson.</span></a>
+  </section>
 </Base>
 <style>
+  .dark-sec.band { padding: clamp(40px, 6vw, 72px) 0; }
+  .also { display: grid; gap: 6px; padding: 26px 28px; border-radius: 20px; background: var(--dark); color: var(--on-dark); text-decoration: none; }
+  .also span:last-child { color: var(--on-dark-2); }
+  .also:hover .h3 { text-decoration: underline; }
   .start { display: grid; gap: 6px; max-width: 640px; margin-top: 32px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(174,225,255,.16); text-decoration: none; color: var(--on-dark); }
   .start .muted { color: var(--on-dark-2); }
   .start:hover .h3 { text-decoration: underline; }

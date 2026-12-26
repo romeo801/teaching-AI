@@ -9,24 +9,24 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '
 import Reviews from '../../components/Reviews.astro';
 ---
 <Base title="Practical AI courses for beginners" description="Learn AI step by step with short interactive courses for small business owners, freelancers and employees. Claude, ChatGPT, Lovable, Zapier and more. Lesson 1 free." schema={schema}>
-  <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
-    <p class="chip reveal"><span class="dot"></span>{COURSES.length} courses, lesson 1 free in each</p>
+  <section style="padding:clamp(32px,6vw,80px) 0 clamp(24px,3vw,40px)"><div class="wrap">
+    <p class="kicker reveal">{COURSES.length} courses, lesson 1 free in each</p>
     <h1 class="display reveal" style="margin:16px 0 24px">Practical AI courses for beginners</h1>
     <p class="lead reveal">Read and practise: short lessons you work through at your own pace, with checklists, copy-ready prompts and worksheets. Each one ends with something finished.</p>
   </div></section>
-  <section class="section wrap">
+  <section class="section" style="padding-top:clamp(16px,3vw,32px)"><div class="dark-sec panel" style="padding:clamp(40px,6vw,72px) 0"><div class="wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <a class="pack reveal" href={`/courses/${PACK.slug}/`} style="margin-top:32px">
       <span class="kicker">AI Builder Pack: 4 courses, save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
       <span class="h3">{PACK.title}: {eur(PACK.price)} <s>{eur(packWorth())}</s></span>
       <span class="muted">{PACK.promise}</span>
     </a>
-    <p class="muted" style="margin-top:32px">Prefer video? See the <a href="/learn/">recorded workshops</a>.</p>
-  </section>
+    <p class="muted" style="margin-top:32px">Prefer video? See the <a href="/learn/" style="color:var(--mint)">recorded workshops</a>.</p>
+  </div></div></section>
   <Reviews title="What buyers said" />
 </Base>
 <style>
-  .pack { display: grid; gap: 6px; padding: 24px 26px; border-radius: 20px; background: var(--dark); color: var(--on-dark); text-decoration: none; }
+  .pack { display: grid; gap: 6px; padding: 24px 26px; border-radius: 20px; background: linear-gradient(160deg, #2f6fd6, #1c4fa8); color: var(--on-dark); text-decoration: none; }
   .pack .kicker { color: var(--mint); background: rgba(143,211,255,.12); } .pack .muted, .pack s { color: var(--on-dark-2); }
   .pack:hover .h3 { text-decoration: underline; }
 </style>

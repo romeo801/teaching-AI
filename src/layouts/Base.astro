@@ -70,6 +70,7 @@ const inLearn = learn.some((n) => path.startsWith(n.href));
         </div>
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         <a href="/account/" class="nav-acc" data-acc aria-current={path.startsWith('/account/') || path.startsWith('/course/') ? 'page' : undefined}>Sign in</a>
+        <a class="btn nav-cta" href="/courses/">Browse courses</a>
       </nav>
       <a class="btn head-cta" href="/courses/">Browse courses</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>

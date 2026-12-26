@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { BUNDLES, BY_SLUG, eur, bundleWorth } from '../../data/site';
 const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.length);
+// The tools a bundle uses, named once each.
+const toolsOf = (slugs: string[]) => [...new Set(slugs.flatMap((s) => BY_SLUG[s].tools))].filter((t) => !/any ai tool|no tools|more$/i.test(t));
 ---
 <Base title="AI workshop bundles" description="Save on AI workshop bundles: images, video, design and business workshops grouped together for less than buying them one by one.">
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
@@ -9,7 +11,7 @@ const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.leng
     <h1 class="display reveal" style="margin:16px 0 24px">Workshop bundles</h1>
     <p class="lead reveal">Workshops grouped by what they help you do, for less than buying them one by one.</p>
   </section>
-  <section class="section wrap">
+  <section class="section"><div class="dark-sec panel band"><div class="wrap">
     <div class="grid">
       {sorted.map((b) => {
         const worth = bundleWorth(b);
@@ -19,14 +21,24 @@ const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.leng
             <span class="kicker">{b.workshops.length} workshops, save {Math.round((1 - b.price / worth) * 100)}%</span>
             <h2 class="h3">{b.title}</h2>
             <p class="muted">{b.promise}</p>
+            <p class="lbl">What you learn</p>
+            <ul class="learn">{b.workshops.map((s) => <li>{BY_SLUG[s].title}</li>)}</ul>
+            {toolsOf(b.workshops).length > 0 && <p class="tl"><span class="lbl">Tools</span> {toolsOf(b.workshops).join(', ')}</p>}
             <p class="pr"><strong>{eur(b.price)}</strong> <span class="muted">instead of {eur(worth)}</span></p>
           </a>
         );
       })}
     </div>
-  </section>
+  </div></div></section>
 </Base>
 <style>
+  .band { padding: clamp(40px, 6vw, 72px) 0; }
+  .b { color: var(--ink); align-content: start; }
+  .lbl { font-size: 13px; font-weight: 500; color: var(--ink); margin: 6px 0 0; }
+  .learn { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; color: var(--ink-2); }
+  .tl { font-size: 14px; color: var(--ink-2); }
+  .tl .lbl { margin-right: 6px; }
+  .pr { margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--rule); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   .b { display: grid; gap: 10px; text-decoration: none; background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 22px; transition: transform .25s, box-shadow .25s; }

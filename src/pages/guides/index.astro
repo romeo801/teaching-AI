@@ -12,11 +12,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   mainEntity: { '@type': 'ItemList', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://learnbylunch.com/guides/${g.slug}/`, name: g.title })) } }];
 ---
 <Base title="Free AI guides for small businesses" description="Plain answers to common AI questions: Zapier vs n8n, AI chatbots and the EU AI Act, building a website with Claude Code, AI video ads and better image prompts." schema={schema}>
-  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
+  <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)">
     <div class="glow g1"></div>
     <div class="wrap">
       <p class="kicker reveal">Free guides</p>
-      <h1 class="display reveal" style="margin:16px 0 24px">Answers, <span class="acc">step by step</span></h1>
+      <h1 class="display reveal" style="margin:16px 0 24px">Answers, step by step</h1>
       <p class="lead reveal">Plain answers to the questions small businesses ask most about AI tools. Each guide starts with a short answer, then shows the steps, and is checked against the tools' own pages.</p>
     </div>
   </section>
@@ -39,7 +39,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   @media (max-width: 900px) { .list { grid-template-columns: 1fr; } }
   .g { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: var(--r); background: var(--white); border: 1px solid var(--rule); text-decoration: none; transition: transform .25s, box-shadow .25s; }
-  .g:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(31,26,22,.35); }
+  .g:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(12,26,46,.35); }
   .g p { margin: 0; }
   .grp + .grp { padding-top: 0; }
   .grp .h2 { margin-bottom: 20px; }

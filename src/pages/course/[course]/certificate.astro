@@ -64,17 +64,17 @@ const verifyUrl = cert ? `https://${SITE.domain}/verify/${cert.id}/` : '';
   </section>
 </Base>
 <style>
-  .back { font-weight: 700; color: var(--green-dark); display: inline-block; padding: 8px 0; }
+  .back { font-weight: 600; color: var(--green-dark); display: inline-block; padding: 8px 0; }
   .todo { max-width: 640px; } .todo .h2, .name-form .h2 { margin: 12px 0; }
   .name-form { display: grid; gap: 8px; margin: 12px 0 24px; max-width: 640px; }
   .name-form div { display: flex; gap: 10px; flex-wrap: wrap; }
   .name-form input { font: 500 17px var(--sans); min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-2); flex: 1 1 240px; }
   .cert { margin-top: 20px; aspect-ratio: 1.414; max-width: 900px; border: 10px solid var(--dark); outline: 2px solid var(--green); outline-offset: -22px; background: var(--white); display: grid; place-content: center; text-align: center; gap: 10px; padding: 40px; }
   .cert p { margin: 0; }
-  .cert-brand { font: 800 20px var(--head); }
-  .cert-k { letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--green-dark); }
-  .cert-name { font: 800 clamp(28px, 5vw, 48px) var(--head); margin: 10px 0 !important; }
-  .cert-course { font: 700 clamp(18px, 2.4vw, 24px) var(--head); max-width: 30ch; margin: 0 auto !important; }
+  .cert-brand { font: 600 20px var(--head); }
+  .cert-k { letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--green-dark); }
+  .cert-name { font: 600 clamp(28px, 5vw, 48px) var(--head); margin: 10px 0 !important; }
+  .cert-course { font: 600 clamp(18px, 2.4vw, 24px) var(--head); max-width: 30ch; margin: 0 auto !important; }
   .cert-meta { color: var(--ink-2); font-size: 14px; margin-top: 16px !important; }
   @media print { header, footer, .no-print, .skip { display: none !important; } .cert { border-width: 8px; max-width: none; } @page { size: A4 landscape; margin: 10mm; } }
 </style>

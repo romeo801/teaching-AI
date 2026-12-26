@@ -6,7 +6,7 @@ const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.leng
 <Base title="Bundles" description="Save on AI workshop bundles: images, video, design and business workshops grouped together for less than buying them one by one.">
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
     <p class="kicker reveal">{BUNDLES.length} bundles</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">Learn more, <span class="acc">pay less</span></h1>
+    <h1 class="display reveal" style="margin:16px 0 24px">Learn more, pay less</h1>
     <p class="lead reveal">Workshops grouped by what they help you do, for less than buying them one by one.</p>
   </section>
   <section class="section wrap">
@@ -16,7 +16,7 @@ const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.leng
         return (
           <a class="b reveal" href={`/bundles/${b.slug}/`}>
             <div class="covers">{b.workshops.slice(0, 3).map((s) => <img src={BY_SLUG[s].image} alt="" loading="lazy" width="320" height="200" />)}</div>
-            <span class="kicker">{b.workshops.length} workshops · save {Math.round((1 - b.price / worth) * 100)}%</span>
+            <span class="kicker">{b.workshops.length} workshops, save {Math.round((1 - b.price / worth) * 100)}%</span>
             <h2 class="h3">{b.title}</h2>
             <p class="muted">{b.promise}</p>
             <p class="pr"><strong>{eur(b.price)}</strong> <span class="muted">instead of {eur(worth)}</span></p>
@@ -30,7 +30,7 @@ const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.leng
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   .b { display: grid; gap: 10px; text-decoration: none; background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 22px; transition: transform .25s, box-shadow .25s; }
-  .b:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(20,21,18,.35); }
+  .b:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(12,26,46,.35); }
   .covers { display: flex; margin-bottom: 8px; }
   .covers img { width: 38%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 3px solid var(--white); }
   .covers img + img { margin-left: -8%; }

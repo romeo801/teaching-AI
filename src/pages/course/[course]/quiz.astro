@@ -76,20 +76,20 @@ const need = Math.ceil(course.quiz.length * 0.75);
 </script>
 <style>
   .quiz-wrap { max-width: 780px; }
-  .back { font-weight: 700; color: var(--green-dark); display: inline-block; padding: 8px 0; }
+  .back { font-weight: 600; color: var(--green-dark); display: inline-block; padding: 8px 0; }
   .qz { border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; margin: 18px 0 0; background: var(--white); }
-  .qz legend { font-weight: 700; font-size: 18px; padding: 0 6px; }
+  .qz legend { font-weight: 600; font-size: 18px; padding: 0 6px; }
   .qo { display: flex; gap: 12px; align-items: flex-start; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
   .qo:hover { background: var(--paper-2); }
   .qo input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
   .qz.ok { border-color: var(--green); }
   .qz.bad { border-color: #a3261b; }
-  .qo.right span { font-weight: 700; color: var(--green-dark); }
+  .qo.right span { font-weight: 600; color: var(--green-dark); }
   .qwhy { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--paper-2); }
   #quiz .btn { margin-top: 24px; }
   .err { color: #a3261b; font-weight: 600; }
   .qres { margin-top: 28px; padding: 22px; border-radius: 18px; }
-  .qres.pass { background: #e3f4e9; }
+  .qres.pass { background: #e6f0fc; }
   .qres.fail { background: var(--paper-2); }
   .qres .h3 { margin: 0 0 8px; }
 </style>

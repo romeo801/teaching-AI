@@ -7,11 +7,11 @@ import { COURSES } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
 ---
 <Base title="All workshops" description={`${WORKSHOPS.length} recorded AI workshops: start with AI, make images, video and audio, design and build, grow a business.`}>
-  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
-    <p class="kicker reveal">{WORKSHOPS.length} workshops · about 2 hours each</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">Find your <span class="acc">workshop</span></h1>
+  <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
+    <p class="kicker reveal">{WORKSHOPS.length} workshops, about 2 hours each</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">Find your workshop</h1>
     <p class="lead reveal">Choose by what you want to get done. Every workshop is recorded, so you can start today.</p>
-    <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI from scratch: your first project with 16 no-code tools</span><span class="muted">Our beginner workshop: one method, 16 tools, a finished project. →</span></a>
+    <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI from scratch: your first project with 16 no-code tools</span><span class="muted">Our beginner workshop: one method, 16 tools, a finished project.</span></a>
     <nav class="chips reveal" aria-label="Goals">
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}
     </nav>
@@ -29,10 +29,10 @@ import { OUTLINE } from '../../lib/outline';
   ))}
 </Base>
 <style>
-  .start { display: grid; gap: 6px; max-width: 640px; margin-top: 32px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(239,233,225,.16); text-decoration: none; color: var(--on-dark); }
+  .start { display: grid; gap: 6px; max-width: 640px; margin-top: 32px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(174,225,255,.16); text-decoration: none; color: var(--on-dark); }
   .start .muted { color: var(--on-dark-2); }
   .start:hover .h3 { text-decoration: underline; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-  .chips a { text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(239,233,225,.3); color: var(--on-dark); }
+  .chips a { text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(174,225,255,.3); color: var(--on-dark); }
   .chips a:hover { background: var(--mint); border-color: var(--mint); color: var(--ink); }
 </style>

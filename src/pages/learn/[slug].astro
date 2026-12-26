@@ -36,11 +36,11 @@ const schema = [
 ];
 ---
 <Base title={w.title} description={desc} image={w.image} schema={schema}>
-  <section class="dark-sec grid-bg top-band"><div class="glow g1"></div><div class="wrap top">
+  <section class="dark-sec grid-bg panel top-band"><div class="glow g1"></div><div class="wrap top">
     <a class="crumb" href={`/learn/#${w.goal}`}>← {w.goalLabel}</a>
     <div class="head">
       <div class="copy">
-        <p class="kicker reveal">{w.level} · {lengthLabel(w)}</p>
+        <p class="kicker reveal">{w.level}, {lengthLabel(w).toLowerCase()}</p>
         <h1 class="display reveal t">{w.title}</h1>
         <p class="lead reveal">{w.promise}</p>
         <div class="reveal"><Buy slug={w.slug} price={w.price} /></div>
@@ -106,10 +106,10 @@ const schema = [
   .top-band { padding-bottom: clamp(48px, 7vw, 88px); }
   .top { padding-top: clamp(24px, 4vw, 48px); }
   .top-band .crumb { color: var(--on-dark-2); }
-  .top-band .soon { border-color: rgba(239,233,225,.3); color: var(--on-dark-2); }
+  .top-band .soon { border-color: rgba(174,225,255,.3); color: var(--on-dark-2); }
   .top-band .vat { color: var(--on-dark-2); }
-  .cover { border: 1px solid rgba(239,233,225,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
-  .crumb { display: inline-block; font-weight: 700; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
+  .cover { border: 1px solid rgba(174,225,255,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+  .crumb { display: inline-block; font-weight: 600; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
   .crumb:hover { text-decoration: underline; }
   .head { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .copy { display: grid; gap: 22px; }
@@ -125,7 +125,7 @@ const schema = [
   .facts strong { font-size: 18px; line-height: 1.3; }
   @media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } }
   .buy-again { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; background: var(--paper-2); border-radius: 22px; padding: clamp(28px, 5vw, 56px); }
-  .price { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 14px; }
+  .price { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 14px; }
   @media (max-width: 860px) { .buy-again { grid-template-columns: 1fr; } }
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }

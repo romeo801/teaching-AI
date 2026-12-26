@@ -9,17 +9,17 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '
 import Reviews from '../../components/Reviews.astro';
 ---
 <Base title="Hands-on AI courses: finish with something real" description="Interactive AI courses that end with a finished result: video ads, your own website, an AI agent or a website chatbot. Free first lesson in every course." schema={schema}>
-  <section class="dark-sec grid-bg" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
-    <p class="chip reveal"><span class="dot"></span>{COURSES.length} courses · free first lesson in each</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">Hands-on <span class="acc">courses</span></h1>
+  <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
+    <p class="chip reveal"><span class="dot"></span>{COURSES.length} courses, lesson 1 free in each</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">Hands-on courses</h1>
     <p class="lead reveal">Interactive lessons you work through at your own pace, with checklists, copy-ready prompts and worksheets. Each one ends with something finished.</p>
   </div></section>
   <section class="section wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <a class="pack reveal" href={`/courses/${PACK.slug}/`} style="margin-top:32px">
-      <span class="kicker">AI Builder Pack · 4 courses · save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
+      <span class="kicker">AI Builder Pack: 4 courses, save {Math.round((1 - PACK.price / packWorth()) * 100)}%</span>
       <span class="h3">{PACK.title}: {eur(PACK.price)} <s>{eur(packWorth())}</s></span>
-      <span class="muted">{PACK.promise} →</span>
+      <span class="muted">{PACK.promise}</span>
     </a>
     <p class="muted" style="margin-top:32px">Prefer video? See the <a href="/learn/">recorded workshops</a>.</p>
   </section>
@@ -27,6 +27,6 @@ import Reviews from '../../components/Reviews.astro';
 </Base>
 <style>
   .pack { display: grid; gap: 6px; padding: 24px 26px; border-radius: 20px; background: var(--dark); color: var(--on-dark); text-decoration: none; }
-  .pack .kicker { color: var(--mint); } .pack .muted, .pack s { color: var(--on-dark-2); }
+  .pack .kicker { color: var(--mint); background: rgba(143,211,255,.12); } .pack .muted, .pack s { color: var(--on-dark-2); }
   .pack:hover .h3 { text-decoration: underline; }
 </style>

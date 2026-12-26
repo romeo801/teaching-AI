@@ -37,7 +37,7 @@
    "slug": "delegate-to-ai-assistants",
    "goal": "start",
    "title": "ChatGPT & Claude: hand over real work, get it finished",
-   "promise": "Stop getting answers. Start getting finished work.",
+   "promise": "Hand real tasks to ChatGPT and Claude and get finished work back.",
    "who": "People who already use a chat assistant but only ask it one question at a time.",
    "outcomes": [
     "Hand over whole multi-step tasks instead of single questions",
@@ -467,7 +467,7 @@
   {
    "slug": "picture-and-motion",
    "title": "Picture and motion",
-   "promise": "The two tools most people end up using every week.",
+   "promise": "Edit images with Nano Banana, then turn them into video with Higgsfield.",
    "workshops": [
     "edit-images-by-describing",
     "still-images-to-video-ads"
@@ -499,7 +499,7 @@
   {
    "slug": "image-video-design",
    "title": "Image, video and design",
-   "promise": "Images, video and design, covered.",
+   "promise": "Image editing, video ads, and decks or prototypes from a brief.",
    "workshops": [
     "edit-images-by-describing",
     "brief-to-deck-or-prototype",
@@ -535,7 +535,7 @@
   {
    "slug": "all-in-creator",
    "title": "All-in creator",
-   "promise": "Our eight most popular image and video workshops.",
+   "promise": "Eight image and video workshops, from your first project to realistic photos and video.",
    "workshops": [
     "consistent-characters-and-products",
     "make-ai-images-look-real",

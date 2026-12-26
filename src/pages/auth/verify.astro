@@ -50,7 +50,7 @@ Astro.response.headers.set('Referrer-Policy', 'same-origin'); // keeps the token
 </Base>
 <style>
   .auth { padding: clamp(40px, 8vw, 96px) var(--pad); display: grid; place-items: center; }
-  .auth-card { width: 100%; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); display: grid; gap: 14px; justify-items: start; }
+  .auth-card { width: 100%; min-width: 0; max-width: 480px; background: var(--white); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(24px, 5vw, 40px); display: grid; gap: 14px; justify-items: start; }
   .auth-card .h2 { margin: 0; font-size: clamp(26px, 4vw, 34px); }
   .auth-card p { margin: 0; }
 </style>

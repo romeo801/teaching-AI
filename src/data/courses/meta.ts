@@ -24,6 +24,13 @@ export const COURSES: CourseMeta[] = [
     tools: ['Claude (free plan for lessons 1–9)', 'Claude Pro for lessons 10–11', 'Gmail or Google Calendar (optional)'], image: '/img/c/claude-for-beginners.webp', goal: 'business',
   },
   {
+    slug: 'chatgpt-for-beginners', updated: '2026-12-26', title: 'ChatGPT from zero: write, research and automate for your business', short: 'ChatGPT for beginners',
+    promise: 'For complete beginners. From signing up to ChatGPT writing your emails and quotes, reading your documents, checking facts and doing a weekly job on its own.',
+    who: 'Business owners, freelancers and employees who have never used ChatGPT, or tried once and got a boring answer.',
+    outcome: 'Your business set up in ChatGPT, with a weekly automation', price: 19, minutes: 152,
+    tools: ['ChatGPT (free plan for lessons 1–11)', 'ChatGPT Go or Plus for scheduled tasks in lesson 12'], image: '/img/c/chatgpt-for-beginners.webp', goal: 'business',
+  },
+  {
     slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
     promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',

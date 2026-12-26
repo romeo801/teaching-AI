@@ -5,7 +5,8 @@ import { course as c } from '../data/courses/first-ai-agent';
 import { course as d } from '../data/courses/website-ai-chatbot';
 import { course as e } from '../data/courses/grow-on-social-media';
 import { course as f } from '../data/courses/claude-for-beginners';
-export const OUTLINE = Object.fromEntries([a, b, c, d, e, f].map((x) => [x.slug, {
+import { course as g } from '../data/courses/chatgpt-for-beginners';
+export const OUTLINE = Object.fromEntries([a, b, c, d, e, f, g].map((x) => [x.slug, {
   before: x.before,
   lessons: x.lessons.map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes, goal: l.goal, free: !!l.free })),
   quiz: x.quiz.length,

@@ -7,8 +7,9 @@ import CourseCard from '../components/CourseCard.astro';
 import { COURSES } from '../data/courses/meta';
 import { OUTLINE } from '../lib/outline';
 import { COLLECTIONS } from '../data/collections';
+import Reviews from '../components/Reviews.astro';
 import Trust from '../components/Trust.astro';
-import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS, TESTIMONIALS } from '../data/site';
+import { SITE, GOALS, WORKSHOPS, BY_SLUG, GUARANTEE_DAYS } from '../data/site';
 
 const popular = ['first-ai-project', 'delegate-to-ai-assistants', 'product-photos-from-your-phone', 'edit-images-by-describing', 'social-videos-without-filming', 'first-ad-campaign'].map((s) => BY_SLUG[s]);
 const goalCount = (g: string) => WORKSHOPS.filter((w) => w.goal === g).length;
@@ -93,12 +94,7 @@ const schema = [
     <div class="cards swipe">{popular.map((w) => <Card w={w} />)}</div>
   </section>
 
-  {TESTIMONIALS.length > 0 && (
-    <section class="section wrap">
-      <h2 class="h2 reveal" style="margin-bottom:36px">What learners say</h2>
-      <div class="quotes">{TESTIMONIALS.map((t) => <figure class="reveal"><blockquote>"{t.quote}"</blockquote><figcaption><strong>{t.name}</strong> · {t.role}</figcaption></figure>)}</div>
-    </section>
-  )}
+  <Reviews title="What buyers said about our courses" limit={6} more />
 
   <!-- 5. How it works, dark with glass steps -->
   <section class="section">

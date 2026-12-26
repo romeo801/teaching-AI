@@ -1,8 +1,8 @@
 ---
 import { REVIEWS, REVIEWS_SOURCE, REVIEWS_SOURCE_ALL } from '../data/reviews';
 import { COURSES } from '../data/courses/meta';
-interface Props { course?: string; title?: string; limit?: number }
-const { course, title = 'What buyers said', limit } = Astro.props;
+interface Props { course?: string; title?: string; limit?: number; more?: boolean }
+const { course, title = 'What buyers said', limit, more = false } = Astro.props;
 let list = course ? REVIEWS.filter((r) => r.course === course) : REVIEWS;
 if (limit) list = list.slice(0, limit);
 const short = Object.fromEntries(COURSES.map((c) => [c.slug, c.short]));
@@ -23,5 +23,6 @@ const star = (on: boolean) => `<svg viewBox="0 0 24 24" width="18" height="18" a
         </figure>
       ))}
     </div>
+    {more && <p class="rv-more"><a href="/courses/#rv-h">Read all {REVIEWS.length} reviews →</a></p>}
   </section>
 )}

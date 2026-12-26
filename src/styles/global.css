@@ -421,3 +421,4 @@ main:has(> section:last-child .dark-sec) + .site-foot { margin-top: 0; }
 .rv-chip:hover { background: var(--mint); }
 .rv blockquote { margin: 0; }
 .rv blockquote p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.rv-more { margin: 8px 0 0; font-weight: 700; }

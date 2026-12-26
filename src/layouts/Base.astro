@@ -6,7 +6,7 @@ import { SITE } from '../data/site';
 interface Props { title?: string; description?: string; image?: string; schema?: object[]; noindex?: boolean }
 const { title, description = 'Recorded AI workshops that walk you through real projects, step by step. No code, no jargon.', image = '/img/og.jpg', schema = [], noindex = false } = Astro.props;
 // Keep titles under ~65 characters: drop the brand suffix when the page title is already long.
-const fullTitle = title ? (title.length + SITE.name.length + 3 <= 65 ? `${title} | ${SITE.name}` : title) : `${SITE.name}: short AI workshops you can finish today`;
+const fullTitle = title ? (title.length + SITE.name.length + 3 <= 65 ? `${title} | ${SITE.name}` : title) : `${SITE.name}: practical AI courses for beginners`;
 const path = Astro.url.pathname;
 const origin = `https://${SITE.domain}`;
 const canonical = new URL(path, origin).href;

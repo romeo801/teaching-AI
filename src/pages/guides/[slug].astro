@@ -42,6 +42,12 @@ const schema = [
     </header>
     <div class="wrap body">
       <div class="answer reveal"><span class="kicker">Short answer</span><p>{g.answer}</p></div>
+      {(c || w) && (
+        <p class="next">
+          {c ? <>Want to do this step by step? <a href={`/courses/${c.slug}/`}>{c.short}</a> is a hands-on course with a free first lesson.</>
+             : <>Want to see it done? <a href={`/learn/${w!.slug}/`}>{w!.title.split(':')[0]}</a> is a recorded workshop that walks you through it.</>}
+        </p>
+      )}
       {g.sections.map((s) => (
         <section class="prose">
           <h2>{s.h}</h2>
@@ -71,6 +77,8 @@ const schema = [
   </section>
 </Base>
 <style>
+  .next { max-width: 66ch; margin: 18px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--paper-2); font-size: 16px; }
+  .next a { color: var(--blue); font-weight: 500; }
   .by { color: inherit; }
   .crumb { color: var(--on-dark-2); font-weight: 600; text-decoration: none; }
   .crumb:hover { text-decoration: underline; }

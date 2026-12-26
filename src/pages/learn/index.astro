@@ -6,11 +6,11 @@ import CourseCard from '../../components/CourseCard.astro';
 import { COURSES } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
 ---
-<Base title="All workshops" description={`${WORKSHOPS.length} recorded AI workshops: start with AI, make images, video and audio, design and build, grow a business.`}>
+<Base title="Recorded AI video workshops for beginners" description={`${WORKSHOPS.length} recorded AI video workshops: make AI images, videos and ads, design and build, and grow your business. Watch at your own pace.`}>
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
     <p class="kicker reveal">{WORKSHOPS.length} workshops, about 2 hours each</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">Find your workshop</h1>
-    <p class="lead reveal">Choose by what you want to get done. Every workshop is recorded, so you can start today.</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">AI video workshops for real projects</h1>
+    <p class="lead reveal">Watch and follow along: each workshop is a recorded project of about 2 hours. Choose by what you want to get done.</p>
     <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI from scratch: your first project with 16 no-code tools</span><span class="muted">Our beginner workshop: one method, 16 tools, a finished project.</span></a>
     <nav class="chips reveal" aria-label="Goals">
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}

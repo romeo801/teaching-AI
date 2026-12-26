@@ -8,11 +8,11 @@ const origin = `https://${SITE.domain}`;
 const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Hands-on AI courses', itemListElement: COURSES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/courses/${c.slug}/`, name: c.title })) }];
 import Reviews from '../../components/Reviews.astro';
 ---
-<Base title="Hands-on AI courses: finish with something real" description="Interactive AI courses that end with a finished result: video ads, your own website, an AI agent or a website chatbot. Free first lesson in every course." schema={schema}>
+<Base title="Practical AI courses for beginners" description="Learn AI step by step with short interactive courses for small business owners, freelancers and employees. Claude, ChatGPT, Lovable, Zapier and more. Lesson 1 free." schema={schema}>
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
     <p class="chip reveal"><span class="dot"></span>{COURSES.length} courses, lesson 1 free in each</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">Hands-on courses</h1>
-    <p class="lead reveal">Interactive lessons you work through at your own pace, with checklists, copy-ready prompts and worksheets. Each one ends with something finished.</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">Practical AI courses for beginners</h1>
+    <p class="lead reveal">Read and practise: short lessons you work through at your own pace, with checklists, copy-ready prompts and worksheets. Each one ends with something finished.</p>
   </div></section>
   <section class="section wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>

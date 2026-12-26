@@ -34,7 +34,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
       <p class="kicker reveal">For teams</p>
       <h1 class="display reveal" style="font-size:clamp(40px,6vw,88px)">AI training for your team, on its real work.</h1>
       <p class="lead reveal">Hands-on sessions built around your team's own tasks: emails, quotes, reports and customer questions. Your people leave with routines they use the next day.</p>
-      <div class="reveal"><a class="btn" href={mail}>Talk about your team</a><p class="muted small" style="margin:12px 0 0">Workshops from €990. Reply within one working day.</p></div>
+      <div class="reveal"><a class="btn" href="#enquiry">Talk about your team</a><p class="muted small" style="margin:12px 0 0">Workshops from €990. Reply within one working day.</p></div>
     </div>
     <figure class="art reveal"><img src="/img/w/delegate-to-ai-assistants.webp" alt="" width="1600" height="1000" /></figure>
   </section>
@@ -87,13 +87,48 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
     <Faq items={faq} />
   </section>
 
-  <section class="section"><div class="dark-sec panel end"><div class="wrap">
-    <h2 class="h2 reveal">Tell us about your team.</h2>
-    <p class="lead reveal" style="max-width:56ch">Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your team size and what you'd like AI to help with. We'll suggest the right format.</p>
-    <a class="btn w reveal" href={mail}>Talk about your team</a>
+  <section class="section" id="enquiry"><div class="dark-sec panel end"><div class="wrap eg">
+    <div>
+      <h2 class="h2 reveal">Tell us about your team.</h2>
+      <p class="lead reveal">Fill in the form and we'll reply within one working day with a suggested format and price. Or email <a href={mail}>{SITE.email}</a>.</p>
+      <p class="ok" id="ok" role="status" hidden>Thanks, we got your message. We'll reply within one working day.</p>
+      <p class="bad" id="bad" role="alert" hidden>Please add your name and a valid email address, then try again.</p>
+    </div>
+    <form class="ef reveal" method="post" action="/api/team-enquiry/">
+      <div class="row2"><label>Your name<input name="name" id="t-name" required maxlength="80" autocomplete="name" /></label>
+      <label>Work email<input name="email" id="t-email" type="email" required maxlength="254" autocomplete="email" /></label></div>
+      <label>Company<input name="company" id="t-company" maxlength="120" autocomplete="organization" /></label>
+      <div class="row2"><label>Team size<select name="size" id="t-size"><option value="">Choose</option>{['1–5', '6–20', '21–50', '51–200', 'More than 200'].map((x) => <option>{x}</option>)}</select></label>
+      <label>Format<select name="format" id="t-format"><option value="">Choose</option>{['Online', 'On-site', 'Not sure yet'].map((x) => <option>{x}</option>)}</select></label></div>
+      <label>What would you like AI to help your team with?<textarea name="message" id="t-message" rows="4" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <button class="btn w" type="submit">Send enquiry</button>
+      <p class="fine">We only use these details to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
+    </form>
   </div></div></section>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('sent')) document.getElementById('ok')!.hidden = false;
+  if (q.get('error')) document.getElementById('bad')!.hidden = false;
+</script>
 </Base>
 <style>
+  .eg .lead { margin-top: 16px; }
+  .eg { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .ef { display: grid; gap: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(174,225,255,.14); border-radius: 20px; padding: clamp(20px, 3vw, 30px); }
+  .ef label { display: grid; gap: 6px; font-size: 14px; color: var(--on-dark); }
+  .ef input, .ef select, .ef textarea { font: 400 16px var(--sans); min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(174,225,255,.25); background: #0a1628; color: #fff; width: 100%; }
+  .ef textarea { resize: vertical; }
+  .ef input:focus, .ef select:focus, .ef textarea:focus { outline: 2px solid var(--mint); outline-offset: 1px; }
+  .ef .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ef .btn { justify-self: start; }
+  .ef .fine { margin: 0; font-size: 13px; color: var(--on-dark-2); }
+  .ef .fine a, .end .lead a { color: var(--mint); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ok, .bad { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; font-size: 15px; }
+  .ok { background: rgba(143,211,255,.15); color: #fff; } .bad { background: rgba(255,120,120,.18); color: #fff; }
+  @media (max-width: 860px) { .eg { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ef .row2 { grid-template-columns: 1fr; } }
   .stats-sec { margin-top: clamp(60px, 8vw, 100px); padding: clamp(56px, 7vw, 90px) 0; }
   .end { padding: clamp(56px, 7vw, 90px) 0; }
   .end a:not(.btn) { color: var(--mint); }
@@ -124,5 +159,4 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
   @media (max-width: 860px) { .who { grid-template-columns: 1fr; } }
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
-  .end { display: grid; gap: 20px; justify-items: start; }
 </style>

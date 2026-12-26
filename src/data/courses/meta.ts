@@ -17,6 +17,13 @@ export type CourseMeta = {
 
 export const COURSES: CourseMeta[] = [
   {
+    slug: 'claude-for-beginners', updated: '2026-12-26', title: 'Claude from zero: use AI to save hours in your business', short: 'Claude for beginners',
+    promise: 'For complete beginners. Start from signing up and end with Claude writing your emails, reading your documents, making your quotes and doing a weekly task on its own. Every word explained, one small step at a time.',
+    who: 'Business owners, freelancers and employees who have never used Claude or any AI, or tried once and gave up.',
+    outcome: 'Claude set up for your business, with your first automation running', price: 19, minutes: 155,
+    tools: ['Claude (free plan for lessons 1–9)', 'Claude Pro for lessons 10–11', 'Gmail or Google Calendar (optional)'], image: '/img/c/claude-for-beginners.webp', goal: 'business',
+  },
+  {
     slug: 'ai-video-ads', updated: '2026-12-26', title: 'Higgsfield & Veo: make 3 video ads for your product this afternoon', short: 'AI video ads',
     promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',

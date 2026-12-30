@@ -140,7 +140,8 @@ export const course: Course = {
         { t: 'tip', kind: 'win', text: 'Because you can always go back, you can try bold changes. If it gets worse, restore and try a different wording.' },
         { t: 'story', who: 'Lena', text: 'Lena asks for a gallery of past grooming photos on the home page. It squashes the form on phones. She restores the previous version in History and asks again, this time "add the gallery below the form, two photos per row on phones". It works.' },
         { t: 'check', q: 'Your last change broke the form. What\'s the quickest fix?', options: ['Delete the project and start again', 'Restore the previous version in History', 'Write a long message explaining everything again'], answer: 1, why: 'History keeps every version. Restore, then try a clearer instruction.' },
-        { t: 'task', title: 'Work through your list', text: 'Fix three items from your list from lesson 4, one message each. Use a visual edit for at least one. Bookmark the version when you are happy.', done: 'three changes made and a bookmarked good version.' },
+        { t: 'task', title: 'Work through your list', text: 'Fix the most important item on your list from lesson 4 with one clear message. Bookmark the version when you are happy.', done: 'one item is fixed and the version is bookmarked.' },
+        { t: 'next', items: ['Fix two more items, one message each.', 'Use a visual edit for one of them.'] },
       ],
     },
     // ---------------------------------------------------------------- 6

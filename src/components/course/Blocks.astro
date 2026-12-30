@@ -96,6 +96,9 @@ const fill = (out: string) => out;
           <figure class="b-img"><img src={`/img/course/${course}/${b.id}.${im.ext}`} width={im.w} height={im.h} alt={b.alt} loading="lazy" decoding="async" />{b.caption && <figcaption set:html={rich(b.caption)} />}</figure>
         ) : null;
       }
+      case 'next': return (
+        <aside class="b-next"><h3 class="b-sub">Try next, if you have time</h3><ul class="b-list">{b.items.map((x) => <li set:html={rich(x)} />)}</ul></aside>
+      );
       case 'task': return (
         <section class="b-task"><span class="kicker">Your turn</span><h3 class="b-sub">{b.title}</h3><p set:html={rich(b.text)} />
           <p class="done-line"><strong>You're done when:</strong> <span set:html={rich(b.done)} /></p></section>

@@ -113,7 +113,8 @@ export const course: Course = {
         { t: 'story', who: 'Sara', text: 'Sara\'s favourite is meeting prep. Before a call with a corporate client, the AI pulls together the last three emails, the quote in Drive and the date options they mentioned. Her prep time drops from 20 minutes to 2.' },
         { t: 'tip', kind: 'tip', text: 'Save your best prompts. In Claude, you can turn a prompt you use often into a skill or keep it in a project; in ChatGPT, keep it in a project or as a scheduled task (lesson 9).' },
         { t: 'check', q: 'Which prompt is safest for a reply to an important client?', options: ['"Reply to the client."', '"Draft a reply saying X. Show me the draft. Don\'t send it."', '"Send whatever you think is best."'], answer: 1, why: 'Ask for a draft and review it before anything is sent.' },
-        { t: 'task', title: 'Use three prompts for real', text: 'Use the morning briefing, meeting prep and follow-up finder on real days this week.', done: 'you have used three cross-tool prompts on real work.' },
+        { t: 'task', title: 'Use three prompts for real', text: 'Use the morning briefing on a real day this week, and check one item in it against the real email or event.', done: 'you used the briefing once and checked one item.' },
+        { t: 'next', items: ['Use the meeting prep prompt before your next meeting.', 'Use the follow-up finder at the end of a week.'] },
       ],
     },
     // ---------------------------------------------------------------- 6

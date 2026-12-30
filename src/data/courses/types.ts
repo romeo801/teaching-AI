@@ -8,6 +8,7 @@ export type Block =
   | { t: 'prompt'; title: string; text: string; note?: string } // copy block, [blanks] highlighted
   | { t: 'template'; id: string; title: string; fields: { key: string; label: string; placeholder: string; long?: boolean }[]; output: string } // fill in, then copy
   | { t: 'tip'; text: string; kind?: 'tip' | 'warn' | 'win' }
+  | { t: 'next'; items: string[] } // optional extras after the main task
   | { t: 'compare'; bad: string; good: string; badLabel?: string; goodLabel?: string }
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'check'; q: string; options: string[]; answer: number; why: string } // quick question, instant feedback

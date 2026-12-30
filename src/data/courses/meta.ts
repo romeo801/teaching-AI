@@ -32,9 +32,9 @@ export const COURSES: CourseMeta[] = [
   },
   {
     slug: 'first-app-without-code', updated: '2026-12-26', title: 'Build your first app without code: from idea to live app with Lovable', short: 'First app without code',
-    promise: 'Plan a small app on one page, build it by describing it to Lovable, add a database and a login, check it is safe and publish it online.',
+    promise: 'Plan a small app on one page, build it by describing it to Lovable, add a database and a login, test who can see what, and publish it online.',
     who: 'Business owners, freelancers and team members with an idea for a simple app and no coding experience.',
-    outcome: 'A small, safe web app live online', price: 49, minutes: 148,
+    outcome: 'A small web app live online, with a login and tested access rules', price: 49, minutes: 148,
     tools: ['Lovable', 'Lovable Cloud'], image: '/img/c/first-app-without-code.webp', goal: 'build',
   },
   {

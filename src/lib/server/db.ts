@@ -26,6 +26,10 @@ const MIGRATIONS: string[][] = [
     `CREATE TABLE IF NOT EXISTS certificates (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, course TEXT NOT NULL, name TEXT NOT NULL, issued_at INTEGER NOT NULL, UNIQUE (user_id, course))`,
     `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`,
   ],
+  // 3: team training enquiries from /teams/
+  [
+    `CREATE TABLE IF NOT EXISTS team_enquiries (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, company TEXT, size TEXT, format TEXT, message TEXT, created_at INTEGER NOT NULL)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

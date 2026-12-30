@@ -1,27 +1,30 @@
 ---
-import { REVIEWS, REVIEWS_SOURCE, REVIEWS_SOURCE_ALL } from '../data/reviews';
+// Real buyer reviews as a slow moving row on a navy panel. Stops on hover, focus or Pause.
+import { REVIEWS } from '../data/reviews';
 import { COURSES } from '../data/courses/meta';
-interface Props { course?: string; title?: string; limit?: number; more?: boolean; carousel?: boolean }
-const { course, title = 'What buyers said', limit, more = false, carousel = false } = Astro.props;
+interface Props { course?: string; title?: string; limit?: number }
+const { course, title = 'What buyers said', limit } = Astro.props;
 let list = course ? REVIEWS.filter((r) => r.course === course) : REVIEWS;
 if (limit) list = list.slice(0, limit);
+// Short lists are repeated so the moving row always fills the screen.
+const reps = list.length ? Math.max(1, Math.ceil(6 / list.length)) : 0;
+const row = Array.from({ length: reps }, () => list).flat();
 const short = Object.fromEntries(COURSES.map((c) => [c.slug, c.short]));
 const star = (on: boolean) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>`;
 ---
 {list.length > 0 && (
-  <section class="section wrap reviews" aria-labelledby="rv-h">
-    <h2 class="h2" id="rv-h">{title}</h2>
-    <p class="muted rv-src">{course ? REVIEWS_SOURCE : REVIEWS_SOURCE_ALL}</p>
-    {carousel ? (
-      <div class="rv-car" data-rv-car>
+  <section class="section" aria-labelledby="rv-h">
+    <div class="dark-sec panel reviews">
+      <div class="wrap"><h2 class="h2" id="rv-h">{title}</h2></div>
+      <div class="rv-car" data-rv-car tabindex="0" role="region" aria-label="Reviews, moving row">
         <div class="rv-track">
           {[0, 1].map((copy) => (
             <div class="rv-row" aria-hidden={copy === 1 ? 'true' : undefined}>
-              {list.map((r) => (
-                <figure class="rv">
+              {row.map((r, i) => (
+                <figure class="rv" aria-hidden={copy === 0 && i >= list.length ? 'true' : undefined}>
                   <div class="rv-top">
-                    <span class="rv-stars" role="img" aria-label={`${r.stars} out of 5 stars`} set:html={[1, 2, 3, 4, 5].map((i) => star(i <= r.stars)).join('')} />
-                    {!course && <a class="rv-chip" href={`/courses/${r.course}/`} tabindex={copy === 1 ? '-1' : undefined}>{short[r.course]}</a>}
+                    <span class="rv-stars" role="img" aria-label={`${r.stars} out of 5 stars`} set:html={[1, 2, 3, 4, 5].map((n) => star(n <= r.stars)).join('')} />
+                    {!course && <a class="rv-chip" href={`/courses/${r.course}/`} tabindex={copy === 1 || i >= list.length ? '-1' : undefined}>{short[r.course]}</a>}
                   </div>
                   <blockquote><p>{r.text}</p></blockquote>
                 </figure>
@@ -31,25 +34,11 @@ const star = (on: boolean) => `<svg viewBox="0 0 24 24" width="18" height="18" a
         </div>
         <button class="rv-pause" type="button" aria-pressed="false">Pause</button>
       </div>
-    ) : (
-    <div class="rv-grid">
-      {list.map((r) => (
-        <figure class="rv">
-          <div class="rv-top">
-            <span class="rv-stars" role="img" aria-label={`${r.stars} out of 5 stars`} set:html={[1, 2, 3, 4, 5].map((i) => star(i <= r.stars)).join('')} />
-            {!course && <a class="rv-chip" href={`/courses/${r.course}/`}>{short[r.course]}</a>}
-          </div>
-          <blockquote><p>{r.text}</p></blockquote>
-        </figure>
-      ))}
     </div>
-    )}
-    {more && !carousel && <p class="rv-more"><a href="/courses/#rv-h">Read all {REVIEWS.length} reviews</a></p>}
   </section>
 )}
 
 <script>
-  // Moving reviews: a pause button for anyone who wants to read at their own pace.
   document.querySelectorAll<HTMLElement>('[data-rv-car]').forEach((car) => {
     const btn = car.querySelector<HTMLButtonElement>('.rv-pause');
     btn?.addEventListener('click', () => {

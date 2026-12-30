@@ -24,7 +24,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
     <div class="wrap">
       <p class="chip reveal"><span class="dot"></span>{PROMPTS.length} free prompts</p>
       <h1 class="display reveal" style="margin:18px 0 22px">Free AI prompts.</h1>
-      <p class="lead reveal">Copy-and-paste prompts for ChatGPT, Gemini, Midjourney and more. See what each one makes, fill in the blanks, copy.</p>
+      <p class="lead reveal">Copy-and-paste prompts for ChatGPT, Gemini, Midjourney and more. See what each one makes, fill in the blanks, copy. For a whole project step by step, see the <a class="link" href="/courses/">courses</a>.</p>
       <nav class="cols reveal" aria-label="Prompt collections">{COLLECTIONS.map((c) => <a class="chip" href={`/${c.slug}/`}>{c.keyword}</a>)}</nav>
       <div class="tools-bar reveal">
         <div class="tabs" role="group" aria-label="Fields">

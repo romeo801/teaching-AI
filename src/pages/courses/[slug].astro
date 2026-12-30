@@ -22,7 +22,7 @@ const others = COURSES.filter((x) => x.slug !== c.slug);
 const faq: [string, string][] = [
   ['Is this a video course?', `No. It's an interactive written course: short lessons with checklists you tick off, prompts you copy with one click, worksheets that fill in as you type, quick checks and a final check. Most people finish in about ${Math.round(total / 60 * 2) / 2} hours, at their own pace.`],
   ['Do I need any experience?', 'No. Every step is explained in plain English, with fixes for the most common problems. If you can use email and a web browser, you can do this course.'],
-  ['What else will I need to pay for?', `The course uses ${c.tools.join(', ')}. Each lesson says which tool is free and which needs a paid plan, so there are no surprises. Check current prices before you subscribe to anything.`],
+  ['Which tools does the course use?', `${c.tools.join(', ')}. Each lesson shows you exactly where to click in each tool, and says before you start if a step needs a paid plan.`],
   ['How do I get access?', 'Straight after payment we email you a link that opens the course. Later you sign in at learnbylunch.com with the same email address, on any device. No password needed.'],
   ['Can I download the course?', 'No. The course is read online in your account, on any device, whenever you like. You can copy each prompt and template into your own tools with one click, and your worksheet answers and progress are saved as you go.'],
   ['Can I try it first?', `Yes. Lesson 1, "${free.title}", is free to read without buying or signing up.`],

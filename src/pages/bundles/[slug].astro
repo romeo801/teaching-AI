@@ -48,10 +48,10 @@ const schema = [
       </div>
     </div>
   </section>
-  <section class="section wrap">
+  <section class="section"><div class="dark-sec panel" style="padding:clamp(40px,6vw,72px) 0"><div class="wrap">
     <h2 class="h2 reveal" style="margin-bottom:32px">What's inside</h2>
     <div class="cards">{items.map((w) => <Card w={w} />)}</div>
-  </section>
+  </div></div></section>
   <section class="wrap two blk">
     <div>
       <h2 class="h3">Who it's for</h2>
@@ -85,7 +85,11 @@ const schema = [
 <style>
   .crumb { display: inline-block; font-weight: 600; text-decoration: none; margin-bottom: clamp(24px, 4vw, 44px); }
   .head { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
-  .box { background: var(--paper-2); border-radius: 22px; padding: 28px; }
+  .box { background: var(--dark); color: var(--on-dark); border-radius: 22px; padding: 28px; }
+  .box :global(.muted), .box :global(.trust) { color: var(--on-dark-2); }
+  .box :global(.btn) { background: #fff; color: var(--dark); border-color: #fff; }
+  .box :global(.vat) { color: var(--on-dark-2); }
+  .box :global(.soon) { color: var(--on-dark-2); border-color: rgba(174,225,255,.3); }
   .price { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 16px; }
   .price .muted { font-size: 16px; font-weight: 400; letter-spacing: 0; }
   .blk { padding-bottom: clamp(36px, 5vw, 64px); }

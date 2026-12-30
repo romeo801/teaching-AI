@@ -84,7 +84,7 @@ export const COURSES: CourseMeta[] = [
     promise: 'Set up a social media routine you can keep in two hours a week: the right platform, a profile that converts, a 30-day plan, short videos people watch and share, search keywords, and the few numbers that show what to change.',
     who: 'Small business owners, freelancers and personal brands who post without results, or don\'t know where to start.',
     outcome: 'A converting profile, a 30-day plan and your first posts', price: 29, minutes: 160,
-    tools: ['Instagram', 'TikTok', 'LinkedIn', 'ChatGPT', 'Claude', 'CapCut'], image: '/img/c/grow-on-social-media.webp', goal: 'business',
+    tools: ['Instagram', 'TikTok', 'ChatGPT', 'CapCut'], image: '/img/c/grow-on-social-media.webp', goal: 'business',
   },
   {
     slug: 'website-ai-chatbot', updated: '2026-12-26', title: 'Tidio: put an AI chat assistant on your website that answers customers 24/7', short: 'AI chatbot for your website',

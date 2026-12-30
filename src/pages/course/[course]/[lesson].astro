@@ -54,9 +54,10 @@ const isDone = !!p?.done.has(lesson.slug);
         <p class="kicker">Lesson {idx + 1} · {lesson.minutes} min · tool steps checked {course.checked}</p>
         <h1 class="h2">{lesson.title}</h1>
         <p class="p-goal"><strong>By the end:</strong> you'll {lesson.goal}.</p>
+        {idx === 0 && <p class="p-uses muted">What you'll use: {meta.tools.join(', ')}. Where a step needs a paid plan, the lesson says so first.</p>}
       </header>
 
-      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} course={slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} />
+      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} course={slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} exampleNote={course.lessons[0].slug === lesson.slug} />
       <p class="report muted small">Something wrong or out of date in this lesson? <a href={`mailto:hello@learnbylunch.com?subject=${encodeURIComponent(`Problem in "${meta.short}", lesson ${idx + 1}: ${lesson.title}`)}`}>Tell us</a> and we'll fix it.</p>
 
       {owns ? (
@@ -104,6 +105,7 @@ const isDone = !!p?.done.has(lesson.slug);
   .p-main { min-width: 0; max-width: 760px; }
   .p-head .h2 { margin: 6px 0 12px; }
   .p-goal { background: var(--paper-2); border-radius: 12px; padding: 12px 16px; }
+  .p-uses { font-size: 15px; margin-top: 10px; }
   .report { margin-top: 28px; }
   .p-foot { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule); display: grid; gap: 10px; justify-items: start; }
   .btn.is-done { background: var(--dark); }

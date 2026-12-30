@@ -13,7 +13,7 @@ export const course: Course = {
     'No coding experience',
     'Lovable\'s free plan is enough to start. A real app usually needs more credits than the free plan gives in a month, so expect to try Pro ($25 a month) for at least one month',
     'An idea for a small app you or your business would actually use',
-    'About 3 hours, in short lessons; building happens over a few days because of credit limits',
+    'About 2.5 hours of lessons; the building often runs over a few days because of credit limits',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1
@@ -44,7 +44,7 @@ export const course: Course = {
     },
     // ---------------------------------------------------------------- 2
     {
-      slug: 'plan-on-one-page', title: 'Plan your app on one page before you build', minutes: 14, free: true,
+      slug: 'plan-on-one-page', title: 'Plan your app on one page before you build', minutes: 14,
       goal: 'write a short app brief that saves you credits and gets a good first version',
       blocks: [
         { t: 'p', text: 'Every message to the builder costs **credits** (lesson 3). Vague requests waste them, because the AI guesses and you spend more messages fixing its guesses. Ten minutes of planning saves hours.' },
@@ -165,6 +165,7 @@ export const course: Course = {
         { t: 'tip', kind: 'tip', text: 'Ask the AI to explain: in Chat mode, "Explain in simple words what tables my app has and what each one stores." This is a cheap way to understand your own app.' },
         { t: 'story', who: 'Lena', text: 'Lena realises she needs to know whether the dog is nervous with clippers. She asks Lovable to add a "Notes for the groomer" field to the form and the table, then checks a new test request saves it.' },
         { t: 'check', q: 'In the database, what is one booking request?', options: ['A table', 'A row', 'A column'], answer: 1, why: 'Each request is a row in the requests table; each detail is a column.' },
+        { t: 'tip', kind: 'tip', text: 'Use fake names and test phone numbers until your app passes its access tests in lesson 8. AI builders can create tables, pages and rules you didn\'t expect, so real customer data should never be your first test.' },
         { t: 'task', title: 'Find your data', text: 'Send two test entries through your app and find them in the Cloud panel. Add one field you forgot.', done: 'you can see your test data and your new field saves correctly.' },
       ],
     },
@@ -184,6 +185,7 @@ export const course: Course = {
         { t: 'tip', kind: 'warn', text: 'If the second account can see requests, stop and fix it before you continue. Ask: "A logged-in user who is not the owner can see the requests. Fix the database rules so only the owner can read requests."' },
         { t: 'story', who: 'Lena', text: 'Lena makes herself the owner and adds her colleague Maria as "staff", who can see and confirm requests but not delete them. She tests all three: logged out, Maria, and herself.' },
         { t: 'check', q: 'Why ask Lovable to enforce access "in the database, not only by hiding pages"?', options: ['It looks nicer', 'Someone could still reach hidden data unless the database itself refuses them', 'It costs fewer credits'], answer: 1, why: 'A hidden page can still have open data behind it. Database rules are what actually protect it.' },
+        { t: 'tip', kind: 'tip', text: 'I\'ve often seen beginners add a login page and think the data is now private. A login proves who someone is. Database rules decide what they can see. Test as a visitor, a normal user and the owner: if you only test as the owner, you haven\'t tested privacy.' },
         { t: 'task', title: 'Lock the private part', text: 'Add login and roles to your app, then run all three tests: logged out, non-owner account, owner.', done: 'only the right accounts can see private data, and you tested it.' },
       ],
     },
@@ -200,17 +202,18 @@ export const course: Course = {
         ] },
         { t: 'p', text: '**Row-level security (RLS)** is the database\'s own bouncer: for every row it checks who is asking and whether they are allowed. Lovable Cloud apps use it, but the rules must be right for your app.' },
         { t: 'steps', id: 'security', title: 'Your safety checklist', items: [
-          { id: 'scan', text: 'Open **Security** in the editor and run the security scan. Fix everything marked critical or high, one at a time, with Lovable\'s help.' },
+          { id: 'scan', text: 'Open **Security** from the project toolbar (look under **More** if you don\'t see it) and run the checks. Fix everything marked critical or high, one at a time, with Lovable\'s help, and read the warnings too.' },
           { id: 'rls', text: 'Ask in Chat mode: "List every table, whether row-level security is on, and who can read, add, change and delete rows in plain words." Compare with your access rules from lesson 2.' },
           { id: 'keys', text: 'If your app uses a paid service, add its key as a **secret** when Lovable asks, never in a normal chat message.' },
           { id: 'test', text: 'Repeat the three login tests from lesson 7.' },
           { id: 'data', text: 'Collect only what you need. If you don\'t need a home address, don\'t ask for it.' },
         ] },
         { t: 'prompt', title: 'A security review request', text: 'Review this app for security before I publish. Check: every table has row-level security with rules that match these access rules: [paste your access rules]. No secret keys are in the front-end code. Every private page and every database action checks the user\'s role. List problems in plain words, most serious first, then fix them one at a time.' },
-        { t: 'tip', kind: 'warn', text: 'The scan and the AI review help a lot, but they can miss things. If your app will hold sensitive data or many users\' details, pay a developer for a one-hour security check before launch.' },
+        { t: 'tip', kind: 'warn', text: 'Lovable itself says its checks can\'t guarantee security or replace a full review. "No findings" is not a certificate. Don\'t enter real customer data until your login tests pass, and if your app holds sensitive data or many people\'s details, pay a developer for a one-hour security check before launch.' },
+        { t: 'tip', kind: 'tip', text: 'Don\'t skip this because the preview looks good. A form can work perfectly and still show private data to the wrong person. Test who can see each record before you publish.' },
         { t: 'tip', kind: 'tip', text: 'In Europe, your app\'s customer data falls under the GDPR. Add a short privacy notice to the form saying what you collect and why, and how people can ask you to delete it.' },
         { t: 'check', q: 'Lovable asks for your payment provider\'s secret key. Where should it go?', options: ['Paste it into the chat so the AI can use it', 'Into the secure secrets field Lovable shows you', 'Into the app\'s text on the home page'], answer: 1, why: 'Secrets go only in the secure secrets field. Anything in chat or the app\'s code can leak.' },
-        { t: 'task', title: 'Pass your safety checklist', text: 'Run the scan, fix critical and high findings, get the plain-words list of table rules, and repeat the login tests.', done: 'no critical findings, every table has rules you understand, and all login tests pass.' },
+        { t: 'task', title: 'Pass your safety checklist', text: 'Run the checks, fix critical and high findings, get the plain-words list of table rules, and repeat the login tests: logged out you can send a request but see none; as a test user who isn\'t the owner you see no other people\'s requests; as the owner you see all of them.', done: 'no critical findings, every table has rules you understand, and all three login tests pass.' },
       ],
     },
     // ---------------------------------------------------------------- 9
@@ -241,12 +244,12 @@ export const course: Course = {
     // ---------------------------------------------------------------- 10
     {
       slug: 'publish', title: 'Publish your app and put it on your own address', minutes: 14,
-      goal: 'publish on a free lovable.app address, understand updates, and connect your own domain',
+      goal: 'publish on a lovable.app address, understand updates, and connect your own domain',
       blocks: [
         { t: 'steps', id: 'publish', title: 'Publish', items: [
           { id: 'scan', text: 'Make sure lesson 8\'s checklist is done.' },
           { id: 'click', text: 'Select **Publish** in the top right of the editor.' },
-          { id: 'address', text: 'Choose your lovable.app address, for example happypaws.lovable.app, and publish.' },
+          { id: 'address', text: 'Choose your lovable.app address, for example happypaws.lovable.app, check the audience is set to **Public**, and publish. If Public isn\'t offered on your plan, you\'ll need Pro to share it with customers.' },
           { id: 'test', text: 'Open the address in a private browser window and on your phone. Send one test request and check it arrives in your dashboard.' },
         ] },
         { t: 'tip', kind: 'warn', text: 'Changes you make after publishing are not live until you publish again. Edit, test in the preview, then select Publish to update.' },
@@ -272,7 +275,7 @@ export const course: Course = {
         { t: 'table', head: ['Item', 'Typical cost (December 2026)'], rows: [
           ['Building a first small app', 'Often more than the free 30 credits a month; one month of Pro ($25) is usually enough'],
           ['Running the app (Cloud)', 'Small apps usually stay within the monthly Cloud allowance; check usage in the Cloud panel'],
-          ['Custom domain', 'Paid plan, plus around $10–20 a year for the domain'],
+          ['Custom domain', 'Paid plan, plus the yearly cost of the domain from your domain company'],
           ['Developer security check (optional)', 'One or two hours of a freelancer\'s time'],
         ] },
         { t: 'tip', kind: 'tip', text: 'Use Chat mode for questions and planning, and send one focused change per message. Both save credits.' },
@@ -280,7 +283,7 @@ export const course: Course = {
         { t: 'list', items: [
           'Once a month: open the app as a customer and send a test request.',
           'Run the security scan again after any big change.',
-          'Lovable backs up your database every day and keeps about two weeks of backups (Cloud tab › Database › Backups). For your own copy, open a table in the Database view and use **Export CSV**, and keep the file somewhere outside Lovable.',
+          'Lovable keeps automatic backups of your database, but don\'t rely on them alone. Once a week, open each table in the Database view and use **Export CSV**, and keep the files somewhere safe. Try opening one export once, so you know your backup really works.',
           'Optional: connect the project to GitHub so your code is also stored outside Lovable.',
         ] },
         { t: 'h', text: 'Good next features' },
@@ -297,14 +300,14 @@ export const course: Course = {
     },
   ],
   quiz: [
-    { q: 'What is the best first app to build?', options: ['A full shop with payments and accounting', 'A small app that does one useful job, like a booking request form', 'An app storing medical records'], answer: 1, why: 'Start small, useful and low-risk.' },
-    { q: 'Why write an app brief before building?', options: ['It\'s required to sign up', 'Clear instructions get a better first version and use fewer credits', 'It makes the app faster'], answer: 1, why: 'Vague requests waste credits on fixing guesses.' },
-    { q: 'Which mode answers questions without changing your app?', options: ['Build', 'Chat', 'Publish'], answer: 1, why: 'Chat mode discusses your app without editing it.' },
-    { q: 'Your last change broke the app. What do you do first?', options: ['Start a new project', 'Restore the previous version in History', 'Ask for ten changes at once'], answer: 1, why: 'Every change is saved as a version you can restore.' },
-    { q: 'In a database, one booking request is…', options: ['A table', 'A row', 'A column'], answer: 1, why: 'Each request is a row; each detail is a column.' },
-    { q: 'What actually protects private data?', options: ['Hiding the page from the menu', 'Database rules (row-level security) that check who is asking', 'A nice login page design'], answer: 1, why: 'Hidden pages can have open data behind them. Database rules protect the data.' },
-    { q: 'Where does a payment provider\'s secret key go?', options: ['In a chat message', 'In the secure secrets field', 'On the home page'], answer: 1, why: 'Secrets go only in the secure secrets field.' },
-    { q: 'How do you test that private data is really private?', options: ['Log in as the owner only', 'Try as logged out, as a non-owner account and as the owner', 'Ask a friend if it looks safe'], answer: 1, why: 'Only testing with the wrong accounts proves they are kept out.' },
-    { q: 'You edited the app after publishing. When do customers see the change?', options: ['Immediately', 'After you publish again', 'Next month'], answer: 1, why: 'Edits stay in the editor until you publish again.' },
+    { q: 'Which is the best first app to build?', options: ['A booking request form with a private list for the owner', 'A small shop that takes card payments, so it pays for itself quickly', 'A client portal where customers upload their ID documents'], answer: 0, why: 'Start small, useful and low-risk. Payments and ID documents come later, if ever.' },
+    { q: 'Why write an app brief before you build?', options: ['Lovable won\'t start a project without one', 'The brief becomes the privacy notice for your app', 'Clear instructions give a better first version and waste fewer credits'], answer: 2, why: 'Vague requests make the AI guess, and you pay credits to fix the guesses.' },
+    { q: 'You want to ask why your form looks different on phones, without changing anything yet. What do you use?', options: ['Build mode, with "don\'t change anything" at the end', 'Chat mode', 'Restore an earlier version from History first'], answer: 1, why: 'Chat mode discusses your app without editing it.' },
+    { q: 'Your last change broke the login. What do you do first?', options: ['Ask Lovable to fix it and describe the bug in detail', 'Start a new project and copy the pages over', 'Restore the previous working version in History, then try the change again in a smaller step'], answer: 2, why: 'Every change is a version. Go back to what worked, then change less at once.' },
+    { q: 'A customer can submit the booking form. A logged-in test user who isn\'t the owner can also read every booking. What do you do?', options: ['Stop the launch and fix the database rules so only the owner can read bookings', 'Hide the dashboard link from the menu', 'Add "private" to the dashboard title'], answer: 0, why: 'Hiding a page doesn\'t protect the data behind it. Database rules do.' },
+    { q: 'Lovable\'s security check shows no findings. What does that mean?', options: ['Your app is certified safe to collect customer data', 'Good sign, but you still run the login tests, and get a developer check for sensitive data', 'You can turn off the database rules to make the app faster'], answer: 1, why: 'Scans help, but they can\'t guarantee security.' },
+    { q: 'You have tested your app only while logged in as the owner. What is still missing?', options: ['Asking Lovable in chat whether the app is safe', 'Testing logged out and as a non-owner user, then checking the database rules', 'Publishing it and waiting to see if anyone complains'], answer: 1, why: 'Only testing with the wrong accounts proves they are kept out.' },
+    { q: 'Lovable asks for your payment provider\'s secret key. Where does it go?', options: ['In the secure secrets field Lovable shows you', 'In a chat message, so Lovable can set it up for you', 'In a hidden field on the page, where customers can\'t see it'], answer: 0, why: 'Secrets go only in the secure secrets field. Anything in chat or page code can leak.' },
+    { q: 'You changed the form in the editor. Customers still see the old version. Why?', options: ['The database backup hasn\'t run yet', 'Customers\' browsers keep the old page for a week', 'You need to publish the changes'], answer: 2, why: 'Edits stay in the editor until you publish again.' },
   ],
 };

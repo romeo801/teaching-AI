@@ -205,7 +205,8 @@ export const course: Course = {
           { id: 'facts', text: 'Check every claim. Remove anything you can\'t back up.' },
         ] },
         { t: 'compare', bad: 'Elevate your look with our transformative hair services! ✨ Unleash your inner confidence today!', good: 'Maria came in with fine hair that went flat by noon. We took 4 cm off and added soft layers at the front. Three weeks later it still holds. If that sounds like your hair, the booking link is in my bio.', badLabel: 'Sounds like AI', goodLabel: 'Sounds like a person' },
-        { t: 'task', title: 'Write three captions', text: 'Fill in your voice guide, then write captions for your next three posts with the prompt and the 30-second edit.', done: 'three captions that a friend would recognise as yours.' },
+        { t: 'task', title: 'Write three captions', text: 'Fill in your voice guide, then write the caption for your next post with the prompt and the 30-second edit.', done: 'your voice guide is saved and one caption is ready to post.' },
+        { t: 'next', items: ['Write captions for the two posts after that.'] },
       ],
     },
     // ---------------------------------------------------------------- 8
@@ -224,7 +225,8 @@ export const course: Course = {
         { t: 'prompt', title: 'Reshape one post', text: '[paste your voice guide]\n\nHere is a video script and caption: [paste]. Turn it into: 1) a 6-slide carousel (one short line per slide, slide 1 is the hook, last slide is the next step), 2) three Story frames with one poll question, 3) a 120-word LinkedIn or Facebook post, 4) a YouTube Shorts title under 60 characters with my keyword. Keep the same facts.' },
         { t: 'tip', kind: 'warn', text: 'Upload the original file to each platform rather than a downloaded copy with another app\'s watermark. Instagram and Facebook favour original uploads, and TikTok can keep reused content out of the For You feed.' },
         { t: 'story', who: 'Nora\'s week', text: 'From one video about fringe cuts, Nora made a carousel ("5 fringes and which face shape they suit"), a Story asking "would you try a curtain fringe?", and a Facebook post for her local group. One filming session, four posts.' },
-        { t: 'task', title: 'Reshape your first video', text: 'Use the prompt to turn your video from lesson 5 into at least two other formats and schedule them.', done: 'one idea is scheduled as at least three posts.' },
+        { t: 'task', title: 'Reshape your first video', text: 'Use the prompt to turn your video from lesson 5 into one other format, like a carousel or a caption post, and schedule it.', done: 'one new post made from your video is scheduled.' },
+        { t: 'next', items: ['Make a second format from the same video.', 'Schedule both across the next two weeks.'] },
       ],
     },
     // ---------------------------------------------------------------- 9
@@ -251,7 +253,8 @@ export const course: Course = {
           'Buying followers or likes. Fake followers don\'t watch, which tells the platform your posts are weak.',
           'Sending the same sales message to people who never contacted you.',
         ] },
-        { t: 'task', title: 'Start one collaboration', text: 'Do the daily routine for three days and send one collaboration message to a business that shares your customers.', done: 'three days of replies done and one collaboration message sent.' },
+        { t: 'task', title: 'Start one collaboration', text: 'Send one collaboration message to a business that shares your customers.', done: 'your message is sent.' },
+        { t: 'next', items: ['Do the daily 15-minute routine for three days in a row.'] },
       ],
     },
     // ---------------------------------------------------------------- 10

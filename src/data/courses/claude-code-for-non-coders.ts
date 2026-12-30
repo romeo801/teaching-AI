@@ -151,7 +151,8 @@ export const course: Course = {
         { t: 'list', items: ['Right after a change: say **"Undo that last change."**', 'In Manual mode you can reject a change before it happens.', 'From lesson 9, every version is saved on GitHub. Lesson 10 shows how to go back safely.'] },
         { t: 'tip', kind: 'tip', text: 'Make one change at a time and check it. Five changes in one message make it hard to see which one broke something.' },
         { t: 'check', q: 'Which request will give the best result?', options: ['"The site needs more energy."', '"Make the contact section better."', '"In the contact section, add a WhatsApp button with the number +30 691 234 5678 next to the phone number."'], answer: 2, why: 'It says where, what and gives the real details. No guessing needed.' },
-        { t: 'task', title: 'Make 5 changes', text: 'Make five changes to your site: one text, one photo, one colour, one layout and one mobile fix. Check each one before the next.', done: 'your site shows all five changes and still looks right on a phone.' },
+        { t: 'task', title: 'Make 5 changes', text: 'Make two changes to your site: one text change and one fix that makes it look right on your phone. Check each one before the next.', done: 'both changes are on your site and look right on a phone.' },
+        { t: 'next', items: ['Change one photo.', 'Change one colour.', 'Change one layout, for example moving a section higher.'] },
       ],
     },
     // ---------------------------------------------------------------- 6
@@ -195,7 +196,8 @@ export const course: Course = {
         { t: 'list', items: ['A price calculator ("Cake for how many people?")', 'A "Which service is right for me?" quiz', 'An FAQ with answers that open and close', 'A before-and-after image slider'] },
         { t: 'prompt', title: 'Tool prompt', text: 'Add a [tool] to the [section] section. It should work without any outside service, be easy to use on a phone, and use our site colours. Prices: [your real prices].' },
         { t: 'tip', kind: 'warn', text: 'Never paste passwords, API keys or bank details into the chat. If a service needs a key, add it yourself in that service\'s settings, or ask a developer.' },
-        { t: 'task', title: 'Add your useful parts', text: 'Add a contact section, one booking or order link, and one small interactive tool.', done: 'a visitor can contact you in one tap and use one interactive part on a phone.' },
+        { t: 'task', title: 'Add your useful parts', text: 'Add a contact section with your real phone, email or address, and test every link in it.', done: 'your contact section works on desktop and phone.' },
+        { t: 'next', items: ['Add one booking or order link.', 'Add one small interactive tool, like a price calculator or opening-hours checker.'] },
       ],
     },
     // ---------------------------------------------------------------- 8

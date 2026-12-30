@@ -131,7 +131,8 @@ export const course: Course = {
         { t: 'tip', kind: 'tip', text: 'Keep your best prompts in a note on your phone or computer. Next time, paste, fill the brackets, send. Lesson 8 shows a way to store them inside ChatGPT.' },
         { t: 'check', q: 'ChatGPT writes a quote and the total says €160. The items add up to €150. What should Marco do?', options: ['Send it; ChatGPT probably added VAT or a fee he forgot', 'Correct the total himself, then check each line against his price list', 'Ask ChatGPT "are you sure?" and send whatever it says next'], answer: 1, why: 'AI can make arithmetic slips. You own the total: correct it and check every line at the source.' },
         { t: 'tip', kind: 'tip', text: 'From experience: the mistake that causes most trouble isn\'t a clumsy sentence, it\'s last year\'s price. Keep one current price list, tell ChatGPT to use only that, and ask it to quote the line it used. If a price is missing, the reply should say "I\'ll confirm", not guess.' },
-        { t: 'task', title: 'Save three prompts', text: 'Pick the three writing jobs you do most and save a prompt for each, with [brackets] for the parts that change. Use each one once on a real job.', done: 'you have three saved prompts you have used for real.' },
+        { t: 'task', title: 'Save three prompts', text: 'Pick the writing job you do most and save a prompt for it, with [brackets] for the parts that change. Use it once on a real job.', done: 'you have one saved prompt and used it on real work.' },
+        { t: 'next', items: ['Save prompts for your next two most common writing jobs.'] },
       ],
     },
     // ---------------------------------------------------------------- 6

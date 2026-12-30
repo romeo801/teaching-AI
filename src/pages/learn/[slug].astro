@@ -21,7 +21,9 @@ const origin = `https://${SITE.domain}`;
 const hours = w.length === 'Recorded' ? 2 : parseFloat(w.length);
 const workload = `PT${Math.floor(hours)}H${hours % 1 ? Math.round((hours % 1) * 60) + 'M' : ''}`;
 const url = `${origin}/learn/${w.slug}/`;
-const desc = `${w.promise} ${lengthLabel(w)}, ${w.level.toLowerCase()} level. ${w.tools[0] === 'No tools needed' ? '' : 'Covers ' + w.tools.filter((t) => !t.startsWith('+')).join(', ') + '.'}`.trim().slice(0, 158);
+const desc = `${w.promise} ${lengthLabel(w)}, ${w.level.toLowerCase()} level. ${w.tools[0] === 'No tools needed' ? '' : 'Covers ' + w.tools.filter((t) => !t.startsWith('+')).join(', ') + '.'}`.trim();
+const fit = (s: string, n = 155) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,:;]$/, '') + '…';
+const descFit = fit(desc);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Course', name: w.title, description: w.promise + ' ' + w.who, url, image: origin + w.image, inLanguage: 'en',
     provider: { '@type': 'Organization', name: SITE.name, url: origin },
@@ -35,7 +37,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
 ];
 ---
-<Base title={w.title} description={desc} image={w.image} schema={schema}>
+<Base title={w.title} description={descFit} image={w.image} schema={schema}>
   <section class="dark-sec grid-bg panel top-band"><div class="glow g1"></div><div class="wrap top">
     <a class="crumb" href={`/learn/#${w.goal}`}>← {w.goalLabel}</a>
     <div class="head">
@@ -99,7 +101,7 @@ const schema = [
 
   <div class="sticky-buy" aria-hidden="true">
     <span><strong>{eur(w.price)}</strong> <span class="muted small">· one-time</span></span>
-    {href ? <a class="btn" href={href} tabindex="-1">Get access</a> : <span class="muted small">Checkout opens soon</span>}
+    {href ? <a class="btn" href={href} tabindex="-1">Get the workshop</a> : <span class="muted small">Checkout opens soon</span>}
   </div>
 </Base>
 <style>

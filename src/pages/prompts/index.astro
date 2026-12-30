@@ -18,13 +18,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   hasPart: PROMPTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${origin}/prompts/${p.slug}/`, genre: FIELDS[p.field] })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Base title="Free AI prompts for ChatGPT, Gemini and Midjourney" description={`${PROMPTS.length} free AI prompts to copy and paste: ChatGPT work prompts, Gemini photo trends, Midjourney shots, portraits, products and video. Fill in the blanks.`} schema={schema}>
+<Base title={`${PROMPTS.length} free AI prompts for work, images and video`} description={`Copy and customise ${PROMPTS.length} free prompts for ChatGPT, Gemini, Nano Banana, Midjourney and other AI tools. Fill in your details and copy.`} schema={schema}>
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(40px,6vw,72px)">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap">
       <p class="chip reveal"><span class="dot"></span>{PROMPTS.length} free prompts</p>
-      <h1 class="display reveal" style="margin:18px 0 22px">Free AI prompts.</h1>
-      <p class="lead reveal">Copy-and-paste prompts for ChatGPT, Gemini, Midjourney and more. See what each one makes, fill in the blanks, copy. For a whole project step by step, see the <a class="link" href="/courses/">courses</a>.</p>
+      <h1 class="display reveal" style="margin:18px 0 22px">Free AI prompts for work, images and video.</h1>
+      <p class="lead reveal">Find a prompt, add your details and copy it into your AI tool. For a whole project step by step, see the <a class="link" href="/courses/">hands-on courses</a> or the <a class="link" href="/learn/">video workshops</a>.</p>
       <nav class="cols reveal" aria-label="Prompt collections">{COLLECTIONS.map((c) => <a class="chip" href={`/${c.slug}/`}>{c.keyword}</a>)}</nav>
       <div class="tools-bar reveal">
         <div class="tabs" role="group" aria-label="Fields">

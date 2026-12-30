@@ -33,7 +33,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Base title={b.title} description={`${b.promise} ${items.length} recorded AI workshops for ${eur(b.price)} instead of ${eur(worth)}: ${items.map((w) => w.title.split(":")[0]).join(", ")}.`.slice(0, 160)} image={items[0].image} schema={schema}>
+<Base title={b.title} description={`${b.promise} ${items.length} recorded AI workshops for ${eur(b.price)} instead of ${eur(worth)}: ${items.map((w) => w.title.split(":")[0]).join(", ")}.`.replace(/^([\s\S]{150,}?)\s[\s\S]*$/, (m, a) => m.length > 155 ? a.replace(/[,:;]$/, '') + '…' : m)} image={items[0].image} schema={schema}>
   <section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
     <a class="crumb" href="/bundles/">← All bundles</a>
     <div class="head">

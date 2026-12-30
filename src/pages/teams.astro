@@ -28,13 +28,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
   offers: { '@type': 'Offer', price: 990, priceCurrency: 'EUR', description: '2-hour team workshop, from €990' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Base title="AI training for teams and companies" description="Your team uses AI but gets little from it? We train teams on their real work: live workshops, AI routines for daily operations and ongoing support." schema={schema}>
+<Base title="Practical AI training for business teams" description="Train your team to use AI for emails, reports, customer questions and daily tasks. Online and on-site workshops from €990." schema={schema}>
   <section class="wrap hero">
     <div style="display:grid;gap:24px">
       <p class="kicker reveal">For teams</p>
       <h1 class="display reveal" style="font-size:clamp(40px,6vw,88px)">AI training for your team, on its real work.</h1>
       <p class="lead reveal">Hands-on sessions built around your team's own tasks: emails, quotes, reports and customer questions. Your people leave with routines they use the next day.</p>
-      <div class="reveal"><a class="btn" href="#enquiry">Talk about your team</a><p class="muted small" style="margin:12px 0 0">Workshops from €990. Reply within one working day.</p></div>
+      <div class="reveal"><a class="btn" href="#enquiry">Talk about your team</a><p style="margin:14px 0 0;font-size:18px"><strong>Team workshops from €990.</strong> <span class="muted small">Reply within one working day.</span></p></div>
     </div>
     <figure class="art reveal"><img src="/img/w/delegate-to-ai-assistants.webp" alt="" width="1600" height="1000" /></figure>
   </section>
@@ -102,7 +102,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
       <label>Format<select name="format" id="t-format"><option value="">Choose</option>{['Online', 'On-site', 'Not sure yet'].map((x) => <option>{x}</option>)}</select></label></div>
       <label>What would you like AI to help your team with?<textarea name="message" id="t-message" rows="4" maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-      <button class="btn w" type="submit">Send enquiry</button>
+      <button class="btn w" type="submit">Request a training proposal</button>
       <p class="fine">We only use these details to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
     </form>
   </div></div></section>

@@ -16,10 +16,10 @@ const heading = inModal ? p.title : kw(p);
 <div class="pd">
   <p class="pd-cat"><span class="dot"></span>{FIELDS[p.field]} · {p.group}</p>
   <H class="pd-title">{heading}</H>
-  {p.field === 'work'
+  {(p.field === 'work' || !(img.basic && img.result))
     ? <div class="tcmp">
-        <div class="tcmp-a"><span class="cmp-tag static">Basic prompt</span><p>"{p.basic}"</p><p class="muted small">Gets a generic answer that you have to rewrite.</p></div>
-        <div class="tcmp-b"><span class="cmp-tag static on">With this prompt</span><p>{p.result}</p></div>
+        <div class="tcmp-a"><span class="cmp-tag static">Basic prompt</span><p>"{p.basic}"</p><p class="muted small">{p.field === 'work' ? 'Gets a generic answer that you have to rewrite.' : 'Gets a generic result that you have to redo.'}</p></div>
+        <div class="tcmp-b"><span class="cmp-tag static on">With this prompt</span><p>{p.result ?? 'You describe the details that matter, so the result is closer to what you pictured first time. Fill in the template below.'}</p></div>
       </div>
     : <Compare before={img.basic} after={img.result} title={p.title} />}
   <p class="pd-sum">{p.summary}</p>

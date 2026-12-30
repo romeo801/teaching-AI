@@ -1,4 +1,5 @@
 ---
+import { lcFirst } from '../../../lib/lc';
 // One lesson. Free preview lessons open for everyone; the rest need the course.
 export const prerender = false;
 import Base from '../../../layouts/Base.astro';
@@ -73,8 +74,8 @@ const isDone = !!p?.done.has(lesson.slug);
         </footer>
       ) : (
         <footer class="p-upsell">
-          <h2 class="h3">Liked this lesson? Get the whole course.</h2>
-          <p class="muted">{course.lessons.length} lessons, every template and checklist, and a certificate. Finish with: {meta.outcome.toLowerCase()}.</p>
+          <h2 class="h3">Ready to continue?</h2>
+          <p class="muted">Get all {course.lessons.length} lessons, the templates and checklists, and finish with {lcFirst(meta.outcome)}.</p>
           <Buy slug={`course-${slug}`} price={meta.price} />
           {!user && <p class="muted small">Already bought it? <a href={`/login/?next=${encodeURIComponent(here)}`}>Sign in</a></p>}
         </footer>

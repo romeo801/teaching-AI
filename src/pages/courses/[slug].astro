@@ -1,4 +1,5 @@
 ---
+import { lcFirst } from '../../lib/lc';
 // Sales page for one hands-on course.
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
@@ -44,7 +45,7 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: c.short, item: `${origin}/courses/${c.slug}/` }] },
 ];
 ---
-<Base title={c.title.length > 60 ? `${c.short}: hands-on course` : c.title} description={`${c.short}: ${c.outcome.charAt(0).toLowerCase() + c.outcome.slice(1)} in about ${Math.round(total / 60 * 2) / 2} hours. Interactive lessons, templates and a free first lesson.`} image={c.image} schema={schema}>
+<Base title={c.title.length > 60 ? `${c.short}: hands-on course` : c.title} description={`${c.short}: ${lcFirst(c.outcome)} in about ${Math.round(total / 60 * 2) / 2} hours. Interactive lessons, templates and a free first lesson.`} image={c.image} schema={schema}>
   <section class="dark-sec grid-bg panel cs-hero">
     <div class="glow g1"></div>
     <div class="wrap cs-grid">
@@ -56,7 +57,7 @@ const schema = [
         <p class="upd">By <a href="/about/">{FOUNDER.name}</a> · Last updated <time datetime={c.updated}>{new Date(c.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
         <div class="cs-actions">
           <Buy slug={`course-${c.slug}`} price={c.price} />
-          <a class="free-link" href={`/course/${c.slug}/${free.slug}/`}>Read lesson 1 free</a>
+          <a class="btn ghost-dark" href={`/course/${c.slug}/${free.slug}/`}>Try lesson 1 free</a>
         </div>
       </div>
       <img class="cs-img" src={c.image} alt={`${c.short}: hands-on course cover`} width="1280" height="800" />
@@ -72,7 +73,7 @@ const schema = [
     <div class="cs-what">
       <h2 class="h3">What you get</h2>
       <ul class="ticks small-ticks">
-        <li>{o.lessons.length} short lessons you can finish in one sitting each</li>
+        <li>{o.lessons.length} short lessons. Do one at a time.</li>
         <li>Checklists that save your progress, on any device</li>
         <li>Copy-ready prompts and worksheets that fill in as you type</li>
         <li>Quick fixes for the most common problems in every lesson</li>
@@ -102,8 +103,8 @@ const schema = [
       <ul class="ticks small-ticks">{o.before.map((b) => <li set:html={b.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')} />)}</ul>
     </div>
     <div class="cs-buy-card">
-      <h2 class="h3">Start today</h2>
-      <p class="muted">Instant access after payment. Lesson 1 is free if you'd like to try it first.</p>
+      <h2 class="h3">Get the full course</h2>
+      <p class="muted">All {o.lessons.length} lessons, the templates and checklists. Lesson 1 is free if you'd like to try it first.</p>
       <Buy slug={`course-${c.slug}`} price={c.price} />
     </div>
   </section>
@@ -139,13 +140,12 @@ const schema = [
   .upd { color: var(--on-dark-2); font-size: 15px; margin: 10px 0 20px; }
   .cs-hero { padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); }
   .cs-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-  @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-img { order: -1; } }
+  @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-img { max-height: 200px; object-fit: cover; } }
   .crumb a { color: var(--on-dark-2); font-weight: 600; display: inline-block; padding: 10px 0; }
   .cs-title { margin: 16px 0 14px; }
   .cs-img { width: 100%; height: auto; border-radius: 20px; border: 1px solid rgba(174,225,255,.14); }
   .cs-actions { display: grid; gap: 14px; justify-items: start; margin-top: 22px; }
   .cs-actions :global(.vat), .cs-actions :global(.trust) { color: var(--on-dark-2); }
-  .free-link { color: var(--mint); font-weight: 600; padding: 8px 0; }
   .cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
   @media (max-width: 800px) { .cs-two { grid-template-columns: 1fr; } }
   .cs-what, .cs-buy-card { background: var(--white); border: 1px solid var(--rule); border-radius: 20px; padding: 22px 24px; }

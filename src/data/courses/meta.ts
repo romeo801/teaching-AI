@@ -93,6 +93,41 @@ export const COURSES: CourseMeta[] = [
     outcome: 'A tested chat assistant live on your website', price: 49, minutes: 113,
     tools: ['Tidio', 'Chatbase'], image: '/img/c/website-ai-chatbot.webp', goal: 'business',
   },
+  {
+    slug: 'local-seo-with-ai', updated: '2026-12-30', title: 'Local SEO with AI: get found on Google by customers nearby', short: 'Local SEO with AI',
+    promise: 'Fix your Google Business Profile, choose the right categories, write your description and services with AI, improve one page of your website, ask for reviews the right way, and track the calls and clicks your profile brings.',
+    who: 'Shops, trades, salons, cafés, clinics and other local businesses that want more customers from Google Search and Maps.',
+    outcome: 'A complete Google Business Profile and a monthly routine', price: 29, minutes: 142,
+    tools: ['Google Business Profile', 'ChatGPT', 'Claude'], image: '/img/c/local-seo-with-ai.webp', goal: 'business',
+  },
+  {
+    slug: 'ai-email-marketing', updated: '2026-12-30', title: 'Email marketing with AI: a welcome sequence and monthly newsletter that sell', short: 'Email marketing with AI',
+    promise: 'Build a small email system that runs on its own: three welcome emails for every new subscriber and a newsletter template you fill in 20 minutes, written with AI and set up within the consent and spam rules.',
+    who: 'Shop owners, service businesses and creators with customers or followers but no regular emails.',
+    outcome: 'A tested welcome sequence and a newsletter template', price: 29, minutes: 136,
+    tools: ['MailerLite', 'ChatGPT', 'Claude'], image: '/img/c/ai-email-marketing.webp', goal: 'business',
+  },
+  {
+    slug: 'customer-research-and-offers', updated: '2026-12-30', title: 'Customer research with AI: turn reviews and feedback into an offer people want', short: 'Customer research and offers',
+    promise: 'Collect what customers really say, let AI find the patterns, check competitors fairly, and turn it into one clear offer and landing page message, tested with five real people.',
+    who: 'Business owners and freelancers whose offer feels vague, or whose marketing gets little response.',
+    outcome: 'One clear offer, tested with five real people', price: 29, minutes: 136,
+    tools: ['ChatGPT', 'Claude', 'Google Forms'], image: '/img/c/customer-research-and-offers.webp', goal: 'business',
+  },
+  {
+    slug: 'ai-lead-generation-crm', updated: '2026-12-30', title: 'Find clients with AI: a simple lead pipeline and CRM that follows up', short: 'Lead generation and CRM',
+    promise: 'Describe your ideal customer from real ones, choose one lead source, set up a free CRM pipeline, write personal first messages and follow-ups with AI, and keep every lead moving with a 20-minute weekly review.',
+    who: 'Freelancers, consultants and small service businesses that get work in waves and forget to follow up.',
+    outcome: 'A working lead pipeline and a weekly review routine', price: 39, minutes: 130,
+    tools: ['HubSpot', 'ChatGPT', 'Claude'], image: '/img/c/ai-lead-generation-crm.webp', goal: 'business',
+  },
+  {
+    slug: 'ai-cash-flow-invoices', updated: '2026-12-30', title: 'Cash flow with AI: see your money clearly and get unpaid invoices paid', short: 'Cash flow and invoices',
+    promise: 'Clean a month of bank data, sort it into simple categories, see the difference between profit and cash, build a three-month cash view, list overdue invoices by age and prepare polite reminders, with a monthly checklist for your accountant.',
+    who: 'Small business owners and freelancers who are busy and profitable on paper but often short of cash.',
+    outcome: 'A three-month cash view and an overdue-invoice list', price: 29, minutes: 138,
+    tools: ['Excel', 'Google Sheets', 'ChatGPT', 'Claude'], image: '/img/c/ai-cash-flow-invoices.webp', goal: 'business',
+  },
 ];
 
 export const PACK = {

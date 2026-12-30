@@ -8,11 +8,12 @@ const origin = `https://${SITE.domain}`;
 const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Hands-on AI courses', itemListElement: COURSES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/courses/${c.slug}/`, name: c.title })) }];
 import Reviews from '../../components/Reviews.astro';
 ---
-<Base title="Practical AI courses for beginners" description="Learn AI step by step with short interactive courses for small business owners, freelancers and employees. Claude, ChatGPT, Lovable, Zapier and more. Lesson 1 free." schema={schema}>
+<Base title={`${COURSES.length} practical AI courses for beginners`} description="Learn Claude, ChatGPT, automation and more through short, practical lessons. Read, practise and build. First lesson free in every course." schema={schema}>
   <section style="padding:clamp(32px,6vw,80px) 0 clamp(24px,3vw,40px)"><div class="wrap">
-    <p class="kicker reveal">{COURSES.length} courses, lesson 1 free in each</p>
+    <p class="kicker reveal">{COURSES.length} courses · first lesson free in each</p>
     <h1 class="display reveal" style="margin:16px 0 24px">Practical AI courses for beginners</h1>
-    <p class="lead reveal">Read and practise: short lessons you work through at your own pace, with checklists, copy-ready prompts and worksheets. Each one ends with something finished.</p>
+    <p class="lead reveal">Read short lessons, practise with ready-to-use prompts and finish a real task. Learn at your own pace.</p>
+    <p class="reveal" style="margin-top:16px"><a class="link" href={`/courses/${PACK.slug}/`}>Want four hands-on projects? The AI Builder Pack has 4 courses for {eur(PACK.price)} instead of {eur(packWorth())}.</a></p>
   </div></section>
   <section class="section" style="padding-top:clamp(16px,3vw,32px)"><div class="dark-sec panel" style="padding:clamp(40px,6vw,72px) 0"><div class="wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
@@ -21,7 +22,7 @@ import Reviews from '../../components/Reviews.astro';
       <span class="h3">{PACK.title}: {eur(PACK.price)} <s>{eur(packWorth())}</s></span>
       <span class="muted">{PACK.promise}</span>
     </a>
-    <p class="muted" style="margin-top:32px">Prefer video? See the <a href="/learn/" style="color:var(--mint)">recorded workshops</a>.</p>
+    <div class="alt reveal"><div><h2 class="h3">Prefer video lessons?</h2><p>Watch a full project from start to finish in one of our recorded workshops, at your own pace.</p></div><a class="btn w" href="/learn/">See the recorded workshops</a></div>
   </div></div></section>
   <Reviews title="What buyers said" />
 </Base>
@@ -29,4 +30,8 @@ import Reviews from '../../components/Reviews.astro';
   .pack { display: grid; gap: 6px; padding: 24px 26px; border-radius: 20px; background: linear-gradient(160deg, #2f6fd6, #1c4fa8); color: var(--on-dark); text-decoration: none; }
   .pack .kicker { color: var(--mint); background: rgba(143,211,255,.12); } .pack .muted, .pack s { color: var(--on-dark-2); }
   .pack:hover .h3 { text-decoration: underline; }
+</style>
+<style>
+  .alt { margin-top: 32px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 24px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,.18); }
+  .alt .h3 { margin: 0 0 6px; color: var(--on-dark); } .alt p { margin: 0; color: var(--on-dark-2); }
 </style>

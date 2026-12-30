@@ -1,16 +1,20 @@
 ---
+import { lcFirst } from '../lib/lc';
 import { eur } from '../data/site';
 import type { CourseMeta } from '../data/courses/meta';
+import { OUTLINE } from '../lib/outline';
 interface Props { c: CourseMeta; lessons: number }
 const { c, lessons } = Astro.props;
+const first = `/course/${c.slug}/${OUTLINE[c.slug].lessons[0].slug}/`;
 ---
-<a class="card reveal" href={`/courses/${c.slug}/`}>
+<article class="card ccard reveal">
   <img src={c.image} alt="" loading="lazy" width="800" height="500" />
   <div class="body">
-    <span class="goal">Hands-on course · {lessons} lessons</span>
-    <h3 class="h3">{c.title}</h3>
-    <p>{c.promise}</p>
+    <span class="goal">Hands-on course · {lessons} lessons · lesson 1 free</span>
+    <h3 class="h3"><a class="stretch" href={`/courses/${c.slug}/`}>{c.title}</a></h3>
+    <p class="res"><strong>You finish with:</strong> {lcFirst(c.outcome)}.</p>
     <span class="tags">{c.tools.map((t) => <span>{t}</span>)}</span>
-    <div class="meta"><span class="muted">About {Math.round(c.minutes / 60 * 2) / 2} h · interactive lessons</span><strong>{eur(c.price)}</strong></div>
+    <div class="meta"><span class="muted">About {Math.round(c.minutes / 60 * 2) / 2} h · pay once</span><strong>{eur(c.price)}</strong></div>
+    <div class="acts"><a class="btn sm" href={first}>Try lesson 1 free</a><span class="link">See course details</span></div>
   </div>
-</a>
+</article>

@@ -10,6 +10,7 @@ const hm = (m: number) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : 
 const firstLesson = (slug: string) => `/course/${slug}/${OUTLINE[slug].lessons[0].slug}/`;
 const minPrice = Math.min(...COURSES.map((c) => c.price));
 const maxPrice = Math.max(...COURSES.map((c) => c.price));
+const minW = Math.min(...WORKSHOPS.map((w) => w.price));
 const avg = (REVIEWS.reduce((s, r) => s + r.stars, 0) / REVIEWS.length).toFixed(1);
 const short = Object.fromEntries(COURSES.map((c) => [c.slug, c.short]));
 const courseGoals = [...new Set(COURSES.map((c) => c.goal))];
@@ -19,7 +20,7 @@ const demo = OUTLINE['claude-for-beginners'];
 const faq: [string, string][] = [
   ['I\'m a complete beginner. Is this for me?', 'Yes. Every course starts from zero and explains each step in plain words. Each page says the level.'],
   ['What do I need?', 'A computer and a browser. You don\'t need to code. Most tools have a free plan or a trial; a few work best on a paid plan, and the course says so before you start.'],
-  ['How do I get access after paying?', 'You get a receipt from Stripe straight away, and your access link by email within one working day.'],
+  ['How do I get access after paying?', 'Hands-on courses open straight after checkout, and we email you a sign-in link. For video workshops, your Stripe receipt arrives straight away and your video link follows by email within one working day.'],
   ['Is this a subscription?', 'No. You pay once for the course, workshop or bundle you choose. Nothing renews.'],
   ...(GUARANTEE_DAYS > 0 ? [['What if it\'s not for me?', `Email us within ${GUARANTEE_DAYS} days and we refund you in full.`] as [string, string]] : []),
   ['Can I buy for my team or get a company invoice?', `Yes. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>. We also run <a class="link" href="/teams/">live workshops for teams</a>.`],
@@ -31,14 +32,14 @@ const schema = [
 ];
 const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>';
 ---
-<Base schema={schema} description={`${total} short, hands-on AI courses and video workshops on Claude, ChatGPT, Lovable, Zapier, Nano Banana and more. Lesson 1 free, pay once, no code.`}>
+<Base title="Practical AI courses and workshops for beginners" schema={schema} description={`Learn practical AI skills for business. ${COURSES.length} hands-on courses and ${WORKSHOPS.length} recorded workshops. First course lesson free. Pay once.`}>
 
   <!-- Hero: the Earth in a rounded space panel -->
   <section class="hero panel" id="hero">
     <canvas id="cv" aria-label="A glowing Earth with AI tools orbiting it. Click a tool to see its workshop."></canvas>
     <div class="c tl"><h1>Learn AI<span>in a lunch break.</span></h1></div>
-    <div class="c bl"><p>Short, hands-on courses that show you how to use AI tools in your real work.</p><a class="btn w" href="#courses">Try lesson 1 free</a></div>
-    <div class="c br"><div><strong>{total}</strong>Courses and workshops</div><div><strong>10 min</strong>Per lesson</div><div><strong class="hl">Free</strong>First lesson</div></div>
+    <div class="c bl"><p>Learn practical AI skills for your business, one step at a time. Follow simple lessons, copy ready-to-use prompts and finish real tasks.</p><a class="btn w" href="#courses">Try lesson 1 free</a><p class="pl-line">Courses from {eur(minPrice)} · Video workshops from {eur(minW)} · Pay once</p></div>
+    <div class="c br"><div><strong>{total}</strong>Courses and workshops</div><div><strong>10 min</strong>About, per lesson</div><div><strong class="hl">Free</strong>First lesson of each course</div></div>
     <div class="c hint" id="hint" aria-hidden="true">Click an AI tool to see what you can learn.</div>
     <nav class="sr-only" aria-label="AI tools you can learn">
       <ul>{[['Claude', '/learn/delegate-to-ai-assistants/'], ['ChatGPT', '/learn/delegate-to-ai-assistants/'], ['Gemini', '/learn/first-ai-project/'], ['Nano Banana', '/learn/edit-images-by-describing/'], ['Lovable', '/courses/first-app-without-code/'], ['Zapier', '/courses/first-ai-agent/'], ['Higgsfield', '/learn/still-images-to-video-ads/'], ['Veo', '/courses/ai-video-ads/'], ['Midjourney', '/learn/make-ai-images-look-real/'], ['CapCut', '/learn/social-videos-without-filming/']].map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
@@ -55,8 +56,9 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
     <div class="wrap cg">
       <div class="cl reveal">
         <p class="kicker">All courses</p>
-        <h2 class="h2">{total} ways to put AI to work.</h2>
-        <p class="sub"><b>Hands-on courses:</b> read and practise, step by step. <b>Video workshops:</b> watch and follow along.</p>
+        <h2 class="h2">Two ways to learn AI.</h2>
+        <p class="sub"><b>Hands-on courses ({COURSES.length}):</b> read short lessons, practise with prompts and build something yourself. Your first lesson is free.</p>
+        <p class="sub"><b>Recorded video workshops ({WORKSHOPS.length}):</b> watch a full project from start to finish and follow along at your own pace.</p>
         <div class="seg" role="group" aria-label="Type">
           <button type="button" data-t="c" aria-pressed="true">Hands-on courses<em>{COURSES.length}</em></button>
           <button type="button" data-t="w" aria-pressed="false">Video workshops<em>{WORKSHOPS.length}</em></button>
@@ -159,6 +161,7 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
           <ul><li>Live workshops</li><li>AI routines for daily operations</li><li>Ongoing support</li><li>Company invoice</li></ul>
           <a class="btn ghost" href="/teams/">Talk to us</a></div>
       </div>
+      <p class="wline reveal">Prefer to watch and follow along? <a href="/learn/">Explore {WORKSHOPS.length} recorded video workshops from {eur(minW)}</a>.</p>
       <p class="bund reveal"><span>Workshop bundles:</span>{BUNDLES.map((b) => <a href={`/bundles/${b.slug}/`}>{b.title} <b>{eur(b.price)}</b></a>)}</p>
     </div>
   </section>
@@ -230,8 +233,9 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
   .tl { top: 48px; left: 52px; }
   h1 { margin: 0; font-weight: 500; font-size: clamp(44px, 5.6vw, 86px); line-height: .94; letter-spacing: -.045em; }
   h1 span { display: block; color: #8b93a1; font-weight: 300; }
-  .bl { left: 52px; bottom: 46px; max-width: 380px; }
+  .bl { left: 52px; bottom: 46px; max-width: 420px; }
   .bl p { color: #c4c9d2; margin: 0 0 20px; }
+  .bl p.pl-line { margin: 14px 0 0; font-size: 14px; color: #dfe6f0; }
   .br { right: 52px; bottom: 46px; display: grid; grid-template-columns: repeat(3, auto); gap: 34px; }
   .br div { font-size: 13px; color: #8b93a1; line-height: 1.35; }
   .br strong { display: block; color: #f2f4f7; font-weight: 500; font-size: 26px; letter-spacing: -.02em; }
@@ -239,7 +243,7 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sr-only:focus-within { position: absolute; z-index: 5; left: 52px; top: 200px; width: auto; height: auto; clip: auto; background: #0c1a2e; padding: 12px 16px; border-radius: 12px; }
   .sr-only a { color: #fff; }
-  .hint { left: 60%; transform: translateX(-50%); bottom: 50px; font-size: 12px; color: #8b93a1; display: flex; gap: 8px; align-items: center; transition: opacity .6s; }
+  .hint { right: 52px; bottom: 118px; font-size: 12px; color: #8b93a1; display: flex; gap: 8px; align-items: center; transition: opacity .6s; }
   .hint::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
   @media (max-width: 1000px) { .hint { display: none; } .br { gap: 22px; } .br strong { font-size: 22px; } }
   @media (max-width: 700px) {
@@ -247,7 +251,7 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
     .tl { top: 26px; left: 22px; }
     .bl { left: 22px; right: 22px; bottom: 24px; max-width: none; }
     .bl p { font-size: 15px; margin-bottom: 16px; }
-    .br { bottom: 172px; left: 22px; right: 22px; grid-template-columns: repeat(3, 1fr); }
+    .br { bottom: 236px; left: 22px; right: 22px; grid-template-columns: repeat(3, 1fr); }
     .br strong { font-size: 20px; } .br div { font-size: 12px; }
   }
 
@@ -373,7 +377,9 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
   .pc.f .amt { border-color: rgba(255,255,255,.2); }
   .pc.f li::before { border-color: #fff; }
   .tag { background: #fff; color: var(--blue); font-size: 12px; font-weight: 500; border-radius: 99px; padding: 3px 10px; }
-  .bund { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .wline { margin: 32px 0 0; text-align: center; color: var(--ink-2); }
+  .wline a { color: var(--blue); font-weight: 600; }
+  .bund { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .bund span, .bund a { font-size: 13px; border: 1px solid var(--rule); border-radius: 99px; padding: 8px 14px; color: var(--ink-2); text-decoration: none; }
   .bund a:hover { border-color: var(--ink); }
   .bund b { font-weight: 500; color: var(--ink); }

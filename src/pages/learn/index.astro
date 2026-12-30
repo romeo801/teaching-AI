@@ -4,11 +4,12 @@ import Card from '../../components/Card.astro';
 import { GOALS, WORKSHOPS } from '../../data/site';
 import { COURSES } from '../../data/courses/meta';
 ---
-<Base title="Recorded AI video workshops for beginners" description={`${WORKSHOPS.length} recorded AI video workshops: make AI images, videos and ads, design and build, and grow your business. Watch at your own pace.`}>
+<Base title={`${WORKSHOPS.length} recorded AI workshops for beginners`} description="Learn to create AI images, videos, websites and marketing content. Follow practical recorded workshops at your own pace. Pay once.">
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
     <p class="kicker reveal">{WORKSHOPS.length} workshops, about 2 hours each</p>
-    <h1 class="display reveal" style="margin:16px 0 24px">AI video workshops for real projects</h1>
-    <p class="lead reveal">Watch and follow along: each workshop is a recorded project of about 2 hours. Choose by what you want to get done.</p>
+    <h1 class="display reveal" style="margin:16px 0 24px">Recorded AI workshops for real projects</h1>
+    <p class="lead reveal">Watch a complete project from start to finish. Each workshop takes about two hours. Pause, rewind and follow the steps at your own pace.</p>
+    <p class="reveal" style="margin-top:14px;color:var(--on-dark-2)">Prefer to read and practise, with a free first lesson? <a href="/courses/" style="color:var(--mint);font-weight:600">See the hands-on courses</a>.</p>
     <a class="start reveal" href="/learn/first-ai-project/"><span class="kicker">Not sure where to start?</span><span class="h3">AI literacy for beginners: one method, 16 AI tools</span><span class="muted">How AI works, which tool to use for what, and one finished project.</span></a>
     <nav class="chips reveal" aria-label="Goals">
       {Object.entries(GOALS).map(([g, label]) => <a href={`#${g}`}>{label}</a>)}

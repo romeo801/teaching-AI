@@ -38,7 +38,7 @@ lessons = ['what-makes-an-ad-sell', 'prepare-the-photo', 'video-prompt-formula',
 # Signed out
 r = requests.get(B + '/account/', allow_redirects=False); check('account needs sign-in', r.status_code == 302 and '/login/' in r.headers['location'])
 r = requests.get(B + f'/course/{course}/{lessons[1]}/', allow_redirects=False); check('paid lesson needs sign-in', r.status_code == 302)
-r = requests.get(B + f'/course/{course}/{lessons[0]}/'); check('free lesson open to all', r.status_code == 200 and 'Get the whole course' in r.text)
+r = requests.get(B + f'/course/{course}/{lessons[0]}/'); check('free lesson open to all', r.status_code == 200 and 'Ready to continue?' in r.text)
 
 # Sign-in
 r = requests.post(B + '/login/', data={'email': 'x@y.com'}); check('sign-in post without origin is refused', 'reload the page' in r.text)

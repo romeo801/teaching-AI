@@ -35,11 +35,14 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
 
   <!-- Hero: the Earth in a rounded space panel -->
   <section class="hero panel" id="hero">
-    <canvas id="cv" aria-hidden="true"></canvas>
+    <canvas id="cv" aria-label="A glowing Earth with AI tools orbiting it. Click a tool to see its workshop."></canvas>
     <div class="c tl"><h1>Learn AI<span>in a lunch break.</span></h1></div>
     <div class="c bl"><p>Short, hands-on courses that show you how to use AI tools in your real work.</p><a class="btn w" href="#courses">Try lesson 1 free</a></div>
     <div class="c br"><div><strong>{total}</strong>Courses and workshops</div><div><strong>10 min</strong>Per lesson</div><div><strong class="hl">Free</strong>First lesson</div></div>
-    <div class="c hint" id="hint" aria-hidden="true">Move over the stars. Tap the Earth.</div>
+    <div class="c hint" id="hint" aria-hidden="true">Click an AI tool to see what you can learn.</div>
+    <nav class="sr-only" aria-label="AI tools you can learn">
+      <ul>{[['Claude', '/learn/delegate-to-ai-assistants/'], ['ChatGPT', '/learn/delegate-to-ai-assistants/'], ['Gemini', '/learn/first-ai-project/'], ['Nano Banana', '/learn/edit-images-by-describing/'], ['Lovable', '/courses/first-app-without-code/'], ['Zapier', '/courses/first-ai-agent/'], ['Higgsfield', '/learn/still-images-to-video-ads/'], ['Veo', '/courses/ai-video-ads/'], ['Midjourney', '/learn/make-ai-images-look-real/'], ['CapCut', '/learn/social-videos-without-filming/']].map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
+    </nav>
   </section>
 
   <section class="tools" style="overflow:hidden" aria-label="Tools you learn in the courses">
@@ -233,6 +236,9 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
   .br div { font-size: 13px; color: #8b93a1; line-height: 1.35; }
   .br strong { display: block; color: #f2f4f7; font-weight: 500; font-size: 26px; letter-spacing: -.02em; }
   .br strong.hl { color: var(--mint); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sr-only:focus-within { position: absolute; z-index: 5; left: 52px; top: 200px; width: auto; height: auto; clip: auto; background: #0c1a2e; padding: 12px 16px; border-radius: 12px; }
+  .sr-only a { color: #fff; }
   .hint { left: 60%; transform: translateX(-50%); bottom: 50px; font-size: 12px; color: #8b93a1; display: flex; gap: 8px; align-items: center; transition: opacity .6s; }
   .hint::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
   @media (max-width: 1000px) { .hint { display: none; } .br { gap: 22px; } .br strong { font-size: 22px; } }

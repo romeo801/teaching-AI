@@ -13,7 +13,7 @@ export const course: Course = {
     'No coding experience',
     'Lovable\'s free plan is enough to start. A real app usually needs more credits than the free plan gives in a month, so expect to try Pro ($25 a month) for at least one month',
     'An idea for a small app you or your business would actually use',
-    'About 3 hours, in short lessons; building happens over a few days because of credit limits',
+    'About 2.5 hours of lessons; the building often runs over a few days because of credit limits',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1

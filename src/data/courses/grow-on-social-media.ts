@@ -11,7 +11,7 @@ export const course: Course = {
     'A business, product, service or personal brand you want to grow',
     'A phone that records video, and the free CapCut app (or any video editor you like)',
     'ChatGPT, Claude or Gemini (free versions are enough)',
-    'About 2.5 hours for the course, then about 2 hours a week to keep posting',
+    'About 2.5–3 hours for the course, then about 2 hours a week to keep posting',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1

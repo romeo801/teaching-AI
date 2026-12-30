@@ -9,7 +9,7 @@ export const course: Course = {
     'A Zapier Professional plan (or higher). The Free plan can test AI steps but cannot switch them on or give them tools. Lesson 2 explains the cost before you pay anything',
     'A Gmail or Google Workspace account',
     'A Google Doc with your prices, opening hours and common answers (lesson 6 helps you write it)',
-    'About 2 hours, plus 10 minutes a day in the first week to check the results',
+    'About 2.5 hours, plus 10 minutes a day in the first week to check the results',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1

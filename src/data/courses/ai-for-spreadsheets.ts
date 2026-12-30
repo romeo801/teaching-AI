@@ -14,7 +14,7 @@ export const course: Course = {
     'A free account on ChatGPT or Claude. Copilot in Excel or Gemini in Sheets are optional extras, covered in lesson 8',
     'One real spreadsheet from your work, such as sales, stock, costs or a client list',
     'No formula knowledge needed',
-    'About 2.5 hours',
+    'About 2–2.5 hours, plus time to tidy your own spreadsheet',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1

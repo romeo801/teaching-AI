@@ -13,7 +13,7 @@ export const course: Course = {
     'A Google account (Gmail, Calendar, Drive) or Microsoft 365. Other apps are optional',
     'A free Claude or ChatGPT account. Some steps work better on a paid plan; each lesson says when',
     'Optional: a free Zapier account for lesson 7',
-    'About 2.5 hours',
+    'About 2 hours, plus a few minutes per app for sign-ins and permissions',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1

@@ -4,7 +4,7 @@ export const course: Course = {
   slug: 'ai-video-ads',
   checked: 'December 2026',
   example: 'Sol, a small brand selling cold-pressed orange juice in 330 ml glass bottles',
-  welcome: 'In about two hours you will turn one product photo into three short video ads you can post today. Every lesson ends with something finished, so you can stop after any lesson and still have something to show for it.',
+  welcome: 'In about two hours of lessons, plus time for the AI to make your clips, you will turn one product photo into three short video ads. Every lesson ends with something finished, so you can stop after any lesson and still have something to show for it.',
   before: [
     'One product or service you want to sell (a physical product, a dish, a service, an app)',
     'A photo of it, even a phone photo',

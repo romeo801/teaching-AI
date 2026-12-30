@@ -3,8 +3,9 @@
 import type { Block } from '../../data/courses/types';
 import { rich, promptHtml } from '../../lib/rich';
 import { COURSE_IMAGES } from '../../data/course-images';
-interface Props { blocks: Block[]; lessonKey: string; lesson?: string; course?: string; done?: string[]; saved?: Record<string, Record<string, string>> }
-const { blocks, lessonKey, lesson = '', course = '', done = [], saved = {} } = Astro.props;
+interface Props { blocks: Block[]; lessonKey: string; lesson?: string; course?: string; done?: string[]; saved?: Record<string, Record<string, string>>; exampleNote?: boolean }
+const { blocks, lessonKey, lesson = '', course = '', done = [], saved = {}, exampleNote = false } = Astro.props;
+const firstStory = blocks.findIndex((b) => b.t === 'story');
 const fill = (out: string) => out;
 ---
 <div class="blocks">
@@ -84,7 +85,7 @@ const fill = (out: string) => out;
         </section>
       );
       case 'story': return (
-        <aside class="b-story"><span class="who">{b.who}</span><p set:html={rich(b.text)} /></aside>
+        <aside class="b-story"><span class="who">{b.who}</span><p set:html={rich(b.text)} />{exampleNote && i === firstStory && <p class="ex-note">This business and its results are made up, to show the steps. Your own numbers will be different.</p>}</aside>
       );
       case 'flow': return (
         <ol class="b-flow">{b.items.map((x, j) => <li><span class="n" aria-hidden="true">{j + 1}</span><strong>{x.title}</strong><span set:html={rich(x.text)} /></li>)}</ol>

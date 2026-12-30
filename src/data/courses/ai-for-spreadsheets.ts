@@ -36,7 +36,7 @@ export const course: Course = {
     },
     // ---------------------------------------------------------------- 2
     {
-      slug: 'describe-your-data', title: 'Describe your sheet so the AI understands it', minutes: 12, free: true,
+      slug: 'describe-your-data', title: 'Describe your sheet so the AI understands it', minutes: 12,
       goal: 'give the AI the right description of your columns, safely, so its formulas fit first time',
       blocks: [
         { t: 'p', text: 'The AI can\'t see your sheet unless you show it. The best formula requests describe **where the data is**: which columns, what\'s in them, which row the data starts.' },

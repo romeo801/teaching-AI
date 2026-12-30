@@ -49,7 +49,7 @@ export const COURSES: CourseMeta[] = [
     promise: 'Describe what you want in plain words and get formulas, clean data, summary tables, charts and a monthly report that updates in minutes.',
     who: 'Anyone who works in spreadsheets and knows little more than SUM: owners, office staff, freelancers and managers.',
     outcome: 'A monthly report that updates in minutes', price: 29, minutes: 129,
-    tools: ['Excel', 'Google Sheets', 'ChatGPT', 'Claude', 'Copilot', 'Gemini'], image: '/img/c/ai-for-spreadsheets.webp', goal: 'business',
+    tools: ['Excel', 'Google Sheets', 'ChatGPT', 'Claude'], image: '/img/c/ai-for-spreadsheets.webp', goal: 'business',
   },
   {
     slug: 'connect-ai-to-your-tools', updated: '2026-12-26', title: 'Connect AI to your business tools: Gmail, Calendar, Drive and more', short: 'Connect AI to your tools',
@@ -63,7 +63,7 @@ export const COURSES: CourseMeta[] = [
     promise: 'Turn one product photo into three short video ads: a product reveal, a presenter ad and a problem–solution ad, ready for Instagram, TikTok and Meta ads.',
     who: 'Shop owners, freelancers and marketers with a product or service and no video experience.',
     outcome: '3 finished video ads for your own product', price: 39, minutes: 120,
-    tools: ['Higgsfield', 'Veo', 'Nano Banana', 'CapCut'], image: '/img/c/ai-video-ads.webp', goal: 'video',
+    tools: ['Higgsfield', 'Nano Banana', 'CapCut'], image: '/img/c/ai-video-ads.webp', goal: 'video',
   },
   {
     slug: 'claude-code-for-non-coders', updated: '2026-12-26', title: 'Claude Code for non-coders: build and publish your own website today', short: 'Claude Code for non-coders',

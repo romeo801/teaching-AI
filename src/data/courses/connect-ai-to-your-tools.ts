@@ -35,7 +35,7 @@ export const course: Course = {
     },
     // ---------------------------------------------------------------- 2
     {
-      slug: 'read-vs-act', title: 'Read, draft or act: how much to allow', minutes: 12, free: true,
+      slug: 'read-vs-act', title: 'Read, draft or act: how much to allow', minutes: 12,
       goal: 'understand permissions and set safe limits before you connect anything',
       blocks: [
         { t: 'p', text: 'Connecting an app means trusting the AI with what\'s inside it. Decide how far to go, and start at the first level.' },

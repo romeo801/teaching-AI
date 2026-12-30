@@ -56,7 +56,7 @@ const isDone = !!p?.done.has(lesson.slug);
         <p class="p-goal"><strong>By the end:</strong> you'll {lesson.goal}.</p>
       </header>
 
-      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} course={slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} />
+      <Blocks blocks={lesson.blocks} lessonKey={`${slug}.${lesson.slug}`} lesson={lesson.slug} course={slug} done={p?.steps[lesson.slug] ?? []} saved={p?.worksheets ?? {}} exampleNote={course.lessons[0].slug === lesson.slug} />
       <p class="report muted small">Something wrong or out of date in this lesson? <a href={`mailto:hello@learnbylunch.com?subject=${encodeURIComponent(`Problem in "${meta.short}", lesson ${idx + 1}: ${lesson.title}`)}`}>Tell us</a> and we'll fix it.</p>
 
       {owns ? (

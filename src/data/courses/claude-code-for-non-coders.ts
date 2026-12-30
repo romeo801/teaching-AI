@@ -10,7 +10,7 @@ export const course: Course = {
     'A paid Claude plan (Pro or higher). The free plan does not include Claude Code',
     'About 30 minutes of thinking about what your website is for. Lesson 3 helps',
     'Patience for setup: installing the app, GitHub and Cloudflare can take an hour the first time',
-    'Optional: about €10–15 for a domain name, bought in lesson 9',
+    'Optional: a domain name, bought in lesson 9 (the yearly price depends on the ending, like .com)',
   ],
   lessons: [
     // ---------------------------------------------------------------- 1
@@ -32,7 +32,7 @@ export const course: Course = {
           ['Claude Pro (includes Claude Code)', 'About $20 a month, or less billed yearly'],
           ['GitHub (saves every version of your site)', 'Free'],
           ['Cloudflare hosting', 'Free for a site like this'],
-          ['Your own domain (e.g. yourname.com)', 'About €10–15 a year'],
+          ['Your own domain (e.g. yourname.com)', 'A yearly fee that depends on the ending and the registrar'],
         ] },
         { t: 'tip', kind: 'win', text: 'This website, Learn by Lunch, was built and is hosted with exactly this setup: Claude Code, GitHub and Cloudflare.' },
         { t: 'h', text: 'What it is not' },
@@ -60,7 +60,7 @@ export const course: Course = {
           { id: 'pick', text: 'In the Code tab, select that folder as your project.' },
         ] },
         { t: 'h', text: 'Choose the safe permission mode' },
-        { t: 'p', text: 'The permission mode decides how much Claude may do without asking you. For this course, use **Manual**: Claude asks before every change and you click accept or reject. It is slower, but you see and learn everything.' },
+        { t: 'p', text: 'The permission mode decides how much Claude may do without asking you. For this course, use **Manual**: Claude asks before editing files or running commands, and you click accept or reject. Some harmless actions, like reading files, may not ask. It is slower, but you see and learn everything.' },
         { t: 'table', head: ['Mode', 'What happens', 'Use it'], rows: [
           ['**Manual**', 'Asks before editing files or running commands', '**Yes, start here**'],
           ['Plan', 'Only explores and proposes a plan, changes nothing', 'Before big changes'],
@@ -204,7 +204,8 @@ export const course: Course = {
       goal: 'make your site easy for Google and AI assistants to understand',
       blocks: [
         { t: 'p', text: 'SEO (search engine optimisation) means helping Google, and now AI assistants like ChatGPT, understand what your site is about, so they show it to the right people. The basics take one prompt.' },
-        { t: 'prompt', title: 'SEO setup prompt', text: 'Set up basic SEO for my site. My business: [business]. Main search phrases people use: [phrases]. Please add: a unique title (under 60 characters) and meta description (under 155 characters) for every page, one clear H1 per page, descriptive alt text for every image, a sitemap.xml, a robots.txt, social sharing tags with an image, and LocalBusiness structured data with my real address, phone and opening hours: [details]. Then list what you changed.' },
+        { t: 'prompt', title: 'SEO setup prompt', text: 'Set up basic SEO for my site. My business: [business]. Main search phrases people use: [phrases]. Please add: a short, unique title and meta description that accurately describe each page (aim for about 60 and 155 characters; Google may still rewrite them), one clear H1 per page, descriptive alt text for every image, a sitemap.xml, a robots.txt, social sharing tags with an image, and LocalBusiness structured data with my real address, phone and opening hours: [details], matching what the page shows. No reviews or ratings. Then list what you changed.' },
+        { t: 'tip', kind: 'tip', text: 'Structured data doesn\'t guarantee a special search result. Test it with Google\'s Rich Results Test, and make sure every detail is also visible on the page.' },
         { t: 'h', text: 'Find your search phrases' },
         { t: 'list', items: ['Think like a customer: "bakery near me", "birthday cake Chania", "fresh bread open Sunday".', 'Type the start of a phrase into Google and look at the suggestions.', 'Pick 3–5 phrases. Use the most important one in your home page title.'] },
         { t: 'tip', kind: 'win', text: 'For local businesses, a free **Google Business Profile** often brings more customers than the website itself. Link them to each other.' },
@@ -217,7 +218,7 @@ export const course: Course = {
       slug: 'publish-it', title: 'Publish it', minutes: 16,
       goal: 'put your site online for free on Cloudflare, on your own domain',
       blocks: [
-        { t: 'p', text: 'Publishing has three parts: **save** your site to GitHub, **connect** GitHub to Cloudflare, and **add** your domain. After that, every change you save goes live by itself in about a minute.' },
+        { t: 'p', text: 'Publishing has three parts: **save** your site to GitHub, **connect** GitHub to Cloudflare, and **add** your domain. After that, every change you push to GitHub goes live by itself in about a minute. Saving a file on your computer doesn\'t publish anything.' },
         { t: 'h', text: 'Part 1: save to GitHub' },
         { t: 'steps', id: 'github', items: [
           { id: 'account', text: 'Create a free account at [github.com](https://github.com).' },
@@ -226,7 +227,7 @@ export const course: Course = {
           { id: 'publish', text: 'Click **Publish repository**. You can keep it private.' },
         ] },
         { t: 'h', text: 'Part 2: prepare and connect Cloudflare' },
-        { t: 'prompt', title: 'Hosting prompt', text: 'Prepare this site for hosting on Cloudflare Workers with static assets. Add a wrangler.jsonc file that serves the site folder as static assets, with the worker name "[site-name]". Keep it as simple as possible and tell me which build and deploy settings to use in Cloudflare.' },
+        { t: 'prompt', title: 'Hosting prompt', text: 'Prepare this site for hosting on Cloudflare Workers with static assets. Add a wrangler.jsonc file that serves only the folder with the public site files as static assets (never the whole project, so private files stay private), with the worker name "[site-name]". Keep it as simple as possible and tell me which build and deploy settings to use in Cloudflare.' },
         { t: 'steps', id: 'cf', items: [
           { id: 'commit', text: 'In GitHub Desktop, write a short summary like "Add hosting settings", click **Commit**, then **Push origin**.' },
           { id: 'account', text: 'Create a free account at [cloudflare.com](https://cloudflare.com).' },
@@ -236,7 +237,7 @@ export const course: Course = {
         ] },
         { t: 'h', text: 'Part 3: your own domain' },
         { t: 'steps', id: 'domain', items: [
-          { id: 'buy', text: 'In Cloudflare, go to **Domain Registration** and register a domain (about €10–15 a year for a .com).' },
+          { id: 'buy', text: 'In Cloudflare, go to **Domain Registration** and register a domain. Check the yearly price and the renewal price before you pay.' },
           { id: 'connect', text: 'Open your Worker, go to **Settings › Domains & Routes** and add your domain as a **custom domain**.' },
           { id: 'www', text: 'Add the **www** version too, so both addresses work.' },
           { id: 'test', text: 'Wait a few minutes, then open your domain on your phone.' },
@@ -271,7 +272,7 @@ export const course: Course = {
           { id: 'revert', text: 'Right-click each bad commit after it → **Revert changes in commit**. This adds a new commit that undoes it; nothing is deleted.' },
           { id: 'check', text: 'Check the site in the preview, then **Push origin**.' },
         ] },
-        { t: 'tip', kind: 'warn', text: 'Avoid options that rewrite history (like "reset" or "force push") unless you know exactly what they do. Revert is always safe.' },
+        { t: 'tip', kind: 'warn', text: 'Avoid options that rewrite history (like "reset" or "force push") unless you know exactly what they do. Revert is the safer choice: it adds a new commit that undoes one change. It can still clash with later changes, so keep one change per commit, look at what it undoes, and test before you push.' },
         { t: 'h', text: '3. The Cloudflare deploy failed' },
         { t: 'p', text: 'A failed deploy doesn\'t take your site down: Cloudflare keeps showing the last version that worked. Open the failed deploy in Cloudflare, copy the error from the build log, and paste it to Claude Code: "My Cloudflare deploy failed with this error. Explain it simply and fix it." Then commit and push again.' },
         { t: 'h', text: '4. Check after every fix' },
@@ -310,14 +311,14 @@ export const course: Course = {
     },
   ],
   quiz: [
-    { q: 'Which tab of the Claude desktop app do you use to build a website?', options: ['Chat', 'Code', 'Settings'], answer: 1, why: 'The Code tab can create and edit files in your project folder.' },
-    { q: 'Which permission mode should beginners start with?', options: ['Bypass permissions', 'Manual', 'Auto'], answer: 1, why: 'Manual asks before every change, so you see and approve everything.' },
-    { q: 'Why add "ask me up to 5 questions first" to your brief?', options: ['It makes Claude faster', 'Claude asks about missing details instead of guessing', 'It is required by the app'], answer: 1, why: 'Questions replace guesses with your real details, so the first version is much closer to what you want.' },
-    { q: 'Claude added opening hours you never gave it. What do you do?', options: ['Publish, it is probably right', 'Replace them with your real hours before publishing', 'Delete the whole section'], answer: 1, why: 'AI can invent believable details. Only publish facts you gave or checked.' },
-    { q: 'What is the best way to request a change?', options: ['"Make it nicer."', 'Say exactly where, what, and give the real details', 'Ask for ten changes at once'], answer: 1, why: 'Specific requests get the right change the first time.' },
-    { q: 'What does GitHub do for your website in this course?', options: ['Hosts it for visitors', 'Saves every version and sends updates to Cloudflare', 'Designs it'], answer: 1, why: 'GitHub stores the versions; Cloudflare hosts the site and deploys each push.' },
-    { q: 'You pushed a change that broke the live site. What do you do?', options: ['Start a new project', 'Revert the bad commit in GitHub Desktop and push', 'Wait for it to fix itself'], answer: 1, why: 'Reverting adds a commit that undoes the change, and the working version goes live again.' },
-    { q: 'What should you never paste into Claude Code?', options: ['Your website text', 'Passwords, API keys and bank details', 'Screenshots of the site'], answer: 1, why: 'Secrets should never be shared in chat. Add them in the service\'s own settings.' },
-    { q: 'What does a CLAUDE.md file do?', options: ['Makes the site load faster', 'Stores your preferences so Claude follows them every session', 'Publishes the site'], answer: 1, why: 'Claude Code reads it at the start of each session.' },
+    { q: 'You want Claude to make files for your website. Where do you work?', options: ['A normal chat, then copy each file by hand', 'The Code tab of the Claude desktop app, in your project folder', 'Claude\'s settings, under Projects'], answer: 1, why: 'The Code tab can create and edit files in the folder you choose.' },
+    { q: 'You\'re new and want to see every edit before it happens. Which mode?', options: ['Accept edits, so files change and you review later', 'Manual, so Claude asks before editing files or running commands', 'Plan mode for the whole build'], answer: 1, why: 'Manual asks before edits and commands. Plan mode is read-only and won\'t build.' },
+    { q: 'Why add "ask me up to 5 questions first" to your brief?', options: ['It uses fewer credits', 'Claude asks about missing details instead of guessing them', 'Claude Code won\'t start without questions'], answer: 1, why: 'Questions replace guesses with your real details.' },
+    { q: 'Claude added opening hours you never gave it. What do you do?', options: ['Keep them if they look like normal bakery hours', 'Replace them with your real hours before publishing', 'Ask Claude whether the hours are right'], answer: 1, why: 'AI invents believable details. Publish only facts you gave or checked.' },
+    { q: 'You saved a change on your computer, but the live site hasn\'t changed. Why?', options: ['Cloudflare updates sites once a day', 'You haven\'t pushed the change to GitHub yet', 'Your domain needs renewing'], answer: 1, why: 'Only a push to GitHub triggers a new deploy.' },
+    { q: 'Claude suggests serving the whole project folder as the website. What is the risk?', options: ['The site loads more slowly', 'Private or development files could become public', 'Search engines will ignore the site'], answer: 1, why: 'Serve only the folder with public site files.' },
+    { q: 'You pushed a change that broke the live site. What do you do?', options: ['Force push an older version over the history', 'Revert that commit in GitHub Desktop, test, then push', 'Delete the repository and start again'], answer: 1, why: 'Revert adds a commit that undoes the change, without rewriting history.' },
+    { q: 'Your contact form needs an API key. Where does it go?', options: ['In your Claude Code chat, so Claude can set it up', 'In the service\'s own settings, or as a secret in Cloudflare', 'In a comment at the top of index.html'], answer: 1, why: 'Never paste secrets in chat or put them in site files.' },
+    { q: 'What does a CLAUDE.md file do?', options: ['Publishes the site to Cloudflare', 'Holds your project rules, which Claude reads at the start of each session', 'Keeps a backup of every file'], answer: 1, why: 'Check it before you commit, like any other file.' },
   ],
 };

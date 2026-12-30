@@ -44,7 +44,7 @@ export const course: Course = {
     },
     // ---------------------------------------------------------------- 2
     {
-      slug: 'plan-on-one-page', title: 'Plan your app on one page before you build', minutes: 14, free: true,
+      slug: 'plan-on-one-page', title: 'Plan your app on one page before you build', minutes: 14,
       goal: 'write a short app brief that saves you credits and gets a good first version',
       blocks: [
         { t: 'p', text: 'Every message to the builder costs **credits** (lesson 3). Vague requests waste them, because the AI guesses and you spend more messages fixing its guesses. Ten minutes of planning saves hours.' },

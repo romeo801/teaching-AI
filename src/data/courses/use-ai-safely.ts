@@ -37,7 +37,7 @@ export const course: Course = {
     },
     // ---------------------------------------------------------------- 2
     {
-      slug: 'never-paste', title: 'What never goes into a chatbot', minutes: 12, free: true,
+      slug: 'never-paste', title: 'What never goes into a chatbot', minutes: 12,
       goal: 'sort information into green, amber and red, and remove personal data before using AI',
       blocks: [
         { t: 'p', text: 'The simplest rule that prevents most problems: **sort before you paste**.' },

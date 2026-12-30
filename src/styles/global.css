@@ -512,3 +512,23 @@ main:has(> .final:last-child) ~ .site-foot { margin-top: 12px; }
 .dark-sec :is(.card, .b, .g, .stat, .rv, .pcard) .link:hover { text-decoration-color: var(--blue); }
 .dark-sec .soon { color: var(--on-dark-2); border-color: rgba(174,225,255,.3); }
 .dark-sec .vat { color: var(--on-dark-2); }
+/* Course card: whole card opens the course; the free-lesson button sits above the stretched link */
+.ccard { position: relative; }
+.ccard .h3 a { color: inherit; text-decoration: none; }
+.ccard .stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+.ccard .stretch:focus-visible { outline: none; }
+.ccard:has(.stretch:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.ccard .acts { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ccard .acts .btn { position: relative; z-index: 2; }
+.ccard .acts .link { font-size: 15px; }
+.ccard p.res { -webkit-line-clamp: 3; }
+.btn.sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+.btn.w { background: #fff; color: var(--dark); border-color: #fff; }
+.btn.w:hover { background: #e8eef7; border-color: #e8eef7; }
+.btn.ghost-light { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost-light:hover { border-color: var(--ink); }
+.fit .ticks { margin: 20px 0; }
+.prose .sum { background: var(--paper-2); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; }
+.prose .sum p { margin: 0; }
+.dark-sec .ccard .acts .btn { background: var(--dark); color: #fff; border-color: var(--dark); }
+.dark-sec .ccard .acts .btn:hover { background: var(--blue); border-color: var(--blue); }

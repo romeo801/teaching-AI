@@ -1,43 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { BUNDLES, BY_SLUG, eur, bundleWorth } from '../../data/site';
-const sorted = [...BUNDLES].sort((a, b) => a.workshops.length - b.workshops.length);
-// The tools a bundle uses, named once each.
-const toolsOf = (slugs: string[]) => [...new Set(slugs.flatMap((s) => BY_SLUG[s].tools))].filter((t) => !/any ai tool|no tools|more$/i.test(t));
+const GROUPS = [
+  { title: 'Start learning AI', note: 'For beginners who want to understand AI and start making images.', slugs: ['get-started', 'picture-and-motion', 'image-video-design'] },
+  { title: 'Create product images and videos', note: 'For shops and brands that need content showing their real products.', slugs: ['product-content-toolkit', 'real-looking-content', 'realism-complete'] },
+  { title: 'Become an AI content creator', note: 'For people making images, videos, characters and social content.', slugs: ['creator-launchpad', 'all-in-creator'] },
+];
+if (GROUPS.flatMap((g) => g.slugs).length !== BUNDLES.length) throw new Error('Every bundle must be in one group');
 ---
-<Base title="AI workshop bundles" description="Save on AI workshop bundles: images, video, design and business workshops grouped together for less than buying them one by one.">
+<Base title="AI workshop bundles: save on recorded workshops" description="Save on practical AI workshops for images, videos, marketing and business. Choose a bundle and pay once.">
   <section class="wrap" style="padding-top:clamp(32px,6vw,80px)">
     <p class="kicker reveal">{BUNDLES.length} bundles</p>
     <h1 class="display reveal" style="margin:16px 0 24px">Workshop bundles</h1>
-    <p class="lead reveal">Workshops grouped by what they help you do, for less than buying them one by one.</p>
+    <p class="lead reveal">Workshops grouped by what they help you do, for less than buying them one by one. The saving is shown on each bundle.</p>
   </section>
-  <section class="section"><div class="dark-sec panel band"><div class="wrap">
-    <div class="grid">
-      {sorted.map((b) => {
-        const worth = bundleWorth(b);
-        return (
-          <a class="b reveal" href={`/bundles/${b.slug}/`}>
-            <div class="covers">{b.workshops.slice(0, 3).map((s) => <img src={BY_SLUG[s].image} alt="" loading="lazy" width="320" height="200" />)}</div>
-            <span class="kicker">{b.workshops.length} workshops, save {Math.round((1 - b.price / worth) * 100)}%</span>
-            <h2 class="h3">{b.title}</h2>
-            <p class="muted">{b.promise}</p>
-            <p class="lbl">What you learn</p>
-            <ul class="learn">{b.workshops.map((s) => <li>{BY_SLUG[s].title}</li>)}</ul>
-            {toolsOf(b.workshops).length > 0 && <p class="tl"><span class="lbl">Tools</span> {toolsOf(b.workshops).join(', ')}</p>}
-            <p class="pr"><strong>{eur(b.price)}</strong> <span class="muted">instead of {eur(worth)}</span></p>
-          </a>
-        );
-      })}
-    </div>
-  </div></div></section>
+  {GROUPS.map((g, gi) => (
+    <section class="section" style={gi ? 'padding-top:0' : ''}><div class="dark-sec panel band"><div class="wrap">
+      <h2 class="h2 reveal" style="color:var(--on-dark)">{g.title}</h2>
+      <p class="reveal gsub">{g.note}</p>
+      <div class="grid">
+        {g.slugs.map((slug) => {
+          const b = BUNDLES.find((x) => x.slug === slug)!;
+          const worth = bundleWorth(b);
+          return (
+            <a class="b reveal" href={`/bundles/${b.slug}/`}>
+              <div class="covers">{b.workshops.slice(0, 3).map((s) => <img src={BY_SLUG[s].image} alt="" loading="lazy" width="320" height="200" />)}</div>
+              <span class="kicker">{b.workshops.length} workshops</span>
+              <h3 class="h3">{b.title}</h3>
+              <p class="muted">{b.promise}</p>
+              <p class="lbl">What you learn</p>
+              <ul class="learn">{b.workshops.map((s) => <li>{BY_SLUG[s].title}</li>)}</ul>
+              <p class="pr"><strong>{eur(b.price)}</strong> <span class="muted">instead of {eur(worth)}</span> <span class="save">Save {eur(worth - b.price)}</span></p>
+            </a>
+          );
+        })}
+      </div>
+    </div></div></section>
+  ))}
 </Base>
 <style>
   .band { padding: clamp(40px, 6vw, 72px) 0; }
   .b { color: var(--ink); align-content: start; }
   .lbl { font-size: 13px; font-weight: 500; color: var(--ink); margin: 6px 0 0; }
   .learn { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; color: var(--ink-2); }
-  .tl { font-size: 14px; color: var(--ink-2); }
-  .tl .lbl { margin-right: 6px; }
+  .gsub { color: var(--on-dark-2); margin: 8px 0 28px; }
+  .save { display: inline-block; margin-left: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--dark); color: #fff; }
   .pr { margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--rule); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }

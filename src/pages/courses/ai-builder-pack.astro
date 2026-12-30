@@ -12,7 +12,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: PA
   offers: { '@type': 'Offer', price: PACK.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${origin}/courses/${PACK.slug}/` } }];
 import Reviews from '../../components/Reviews.astro';
 ---
-<Base title="AI Builder Pack: 4 hands-on AI courses" description={`4 hands-on AI builder courses for ${eur(PACK.price)} instead of ${eur(packWorth())}: video ads, your own website, your first AI agent and a website chatbot.`} schema={schema}>
+<Base title="AI Builder Pack: build 4 projects with AI" description={`Four practical AI courses covering video ads, websites, inbox automation and chatbots. Get all four for ${eur(PACK.price)} instead of ${eur(packWorth())}.`} schema={schema}>
   <section class="dark-sec grid-bg panel" style="padding:clamp(32px,6vw,80px) 0 clamp(48px,7vw,88px)"><div class="glow g1"></div><div class="wrap">
     <nav aria-label="Breadcrumb"><a href="/courses/" style="color:var(--on-dark-2);font-weight: 600;display:inline-block;padding:10px 0">Hands-on courses</a></nav>
     <p class="chip"><span class="dot"></span>4 courses, {lessons} interactive lessons</p>
@@ -21,7 +21,13 @@ import Reviews from '../../components/Reviews.astro';
     <p class="lead" style="margin-top:8px"><strong>{eur(PACK.price)}</strong> <s style="color:var(--on-dark-2)">{eur(packWorth())}</s> · save {eur(packWorth() - PACK.price)}</p>
     <div style="margin-top:20px" class="pack-buy"><Buy slug={`pack-${PACK.slug}`} price={PACK.price} /></div>
   </div></section>
-  <section class="section wrap">
+  <section class="section wrap fit">
+    <h2 class="h2">Is this pack right for you?</h2>
+    <p class="lead" style="margin-top:12px">Choose the AI Builder Pack if you want to build four useful things for your business:</p>
+    <ul class="ticks">{packCourses.map((c) => <li>{c.outcome}</li>)}</ul>
+    <p>Four complete courses, {lessons} interactive lessons, all templates and checklists included. Not sure yet? <a class="link" href="#inside">Try a free first lesson from any of them.</a></p>
+  </section>
+  <section class="section wrap" id="inside">
     <h2 class="h2" style="margin-bottom:24px">What's in the pack</h2>
     <div class="cards">{packCourses.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <p class="muted" style="margin-top:24px">Every course has a free first lesson, so you can try the format before you buy.</p>

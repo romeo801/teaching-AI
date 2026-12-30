@@ -1,14 +1,20 @@
 ---
 import { PAYMENT_LINKS, eur } from '../data/site';
 import Trust from './Trust.astro';
-interface Props { slug: string; price: number; label?: string }
-const { slug, price, label = 'Get instant access' } = Astro.props;
+interface Props { slug: string; price: number; label?: string; note?: string }
+const kind = (s: string) => s.startsWith('course-') ? 'course' : s.startsWith('pack-') ? 'pack' : s.startsWith('bundle-') ? 'bundle' : 'workshop';
+const { slug, price } = Astro.props;
+const k = kind(slug);
+const label = Astro.props.label ?? { course: 'Get the full course', pack: 'Get all four courses', bundle: 'Get the bundle', workshop: 'Get the workshop' }[k];
+const note = Astro.props.note ?? (k === 'course' || k === 'pack'
+  ? 'One payment. Your course opens straight after checkout.'
+  : 'One payment. Your video link arrives by email within one working day.');
 const href = PAYMENT_LINKS[slug];
 ---
 <div class="buy-box">
   {href
     ? <a class="btn" href={href}>{label} · {eur(price)}</a>
     : <span class="soon">Checkout opens soon · {eur(price)}</span>}
-  <p class="vat" style="margin:10px 0 0">Price in euros, VAT included where it applies.</p>
+  <p class="vat" style="margin:10px 0 0">{note} Price in euros, VAT included where it applies.</p>
   <Trust />
 </div>

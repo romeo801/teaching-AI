@@ -44,7 +44,7 @@ const schema = [
       <div class="answer reveal"><span class="kicker">Short answer</span><p>{g.answer}</p></div>
       {(c || w) && (
         <p class="next">
-          {c ? <>Want to do this step by step? <a href={`/courses/${c.slug}/`}>{c.short}</a> is a hands-on course with a free first lesson.</>
+          {c ? <>Want to do this yourself? Follow the hands-on course <a href={`/courses/${c.slug}/`}>{c.short}</a>, step by step. <a href={`/course/${c.slug}/${OUTLINE[c.slug].lessons[0].slug}/`}>Try the free lesson</a>.</>
              : <>Want to see it done? <a href={`/learn/${w!.slug}/`}>{w!.title.split(':')[0]}</a> is a recorded workshop that walks you through it.</>}
         </p>
       )}
@@ -59,8 +59,8 @@ const schema = [
               <tbody>{s.table.rows.map((r) => <tr>{r.map((x, i) => i === 0 ? <th scope="row">{x}</th> : <td>{x}</td>)}</tr>)}</tbody>
             </table></div>
           )}
-          {s.compare && (
-            <div class="cmps">{s.compare.filter((k) => PROMPT_BY_SLUG[k]).map((k) => {
+          {s.compare && s.compare.some((k) => PROMPT_BY_SLUG[k] && promptImages(k).basic && promptImages(k).result) && (
+            <div class="cmps">{s.compare.filter((k) => PROMPT_BY_SLUG[k] && promptImages(k).basic && promptImages(k).result).map((k) => {
               const im = promptImages(k); const pr = PROMPT_BY_SLUG[k];
               return <figure class="cmpf"><figcaption><a href={`/prompts/${k}/`}>{pr.title}</a> <span class="muted">· see the full prompt</span></figcaption><Compare before={im.basic} after={im.result} title={pr.title} /></figure>;
             })}</div>

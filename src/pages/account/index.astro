@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { currentUser } from '../../lib/server/auth';
 import { ownedItems } from '../../lib/server/access';
 import { progressFor } from '../../lib/server/courses';
-import { COURSES } from '../../data/courses/meta';
+import { ALL_COURSES as COURSES } from '../../data/courses/meta';
 import { WORKSHOPS } from '../../data/site';
 import { WORKSHOP_VIDEOS } from '../../data/workshop-videos';
 
@@ -13,7 +13,9 @@ const user = await currentUser(Astro.cookies);
 if (!user) return Astro.redirect('/login/?next=/account/');
 Astro.response.headers.set('Cache-Control', 'private, no-store');
 const items = await ownedItems(user.email);
-const courses = await Promise.all(COURSES.filter((c) => items.has(`course:${c.slug}`)).map(async (c) => ({ c, p: await progressFor(user.id, c.slug) })));
+// Free courses show once the person has started them.
+const courses = (await Promise.all(COURSES.filter((c) => items.has(`course:${c.slug}`) || c.price === 0).map(async (c) => ({ c, p: await progressFor(user.id, c.slug) }))))
+  .filter(({ c, p }) => c.price > 0 || p.done.size > 0 || Object.keys(p.steps).length > 0);
 const workshops = WORKSHOPS.filter((w) => items.has(`workshop:${w.slug}`));
 const empty = !courses.length && !workshops.length;
 ---

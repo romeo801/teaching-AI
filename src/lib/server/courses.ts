@@ -16,9 +16,11 @@ import { course as email_mkt } from '../../data/courses/ai-email-marketing';
 import { course as research } from '../../data/courses/customer-research-and-offers';
 import { course as leads } from '../../data/courses/ai-lead-generation-crm';
 import { course as cash } from '../../data/courses/ai-cash-flow-invoices';
+import { course as starter } from '../../data/courses/first-hour-with-ai';
+import { course as freeGbp } from '../../data/courses/google-profile-free-check';
 import { db, ensureSchema } from './db';
 
-export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot, social, beginners, chatgpt, firstApp, useSafely, sheets, connect, local_seo, email_mkt, research, leads, cash].map((c) => [c.slug, c]));
+export const CONTENT: Record<string, Course> = Object.fromEntries([videoAds, claudeCode, agent, chatbot, social, beginners, chatgpt, firstApp, useSafely, sheets, connect, local_seo, email_mkt, research, leads, cash, starter, freeGbp].map((c) => [c.slug, c]));
 export const PASS = 0.75;
 
 export async function progressFor(userId: string, course: string) {

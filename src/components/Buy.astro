@@ -10,11 +10,17 @@ const note = Astro.props.note ?? (k === 'course' || k === 'pack'
   ? 'One payment. Your course opens straight after checkout.'
   : 'One payment. Your video link arrives by email within one working day.');
 const href = PAYMENT_LINKS[slug];
+const freeHref = k === 'course' && price === 0 ? `/login/?reason=course&next=${encodeURIComponent(`/course/${slug.slice(7)}/`)}` : null;
 ---
 <div class="buy-box">
+  {freeHref ? (<>
+    <a class="btn" href={freeHref}>{Astro.props.label ?? 'Start the free course'}</a>
+    <p class="vat" style="margin:10px 0 0">{Astro.props.note ?? 'Free. Sign in with your email to save your progress. No card, no password.'}</p>
+  </>) : (<>
   {href
     ? <a class="btn" href={href}>{label} · {eur(price)}</a>
     : <span class="soon">Checkout opens soon · {eur(price)}</span>}
   <p class="vat" style="margin:10px 0 0">{note} Price in euros, VAT included where it applies.</p>
   <Trust />
+  </>)}
 </div>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import StartHere from '../../components/StartHere.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import { COURSES, PACK, packWorth } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
@@ -15,6 +16,7 @@ import Reviews from '../../components/Reviews.astro';
     <p class="lead reveal">Read short lessons, practise with ready-to-use prompts and finish a real task. Learn at your own pace.</p>
     <p class="reveal" style="margin-top:16px"><a class="link" href={`/courses/${PACK.slug}/`}>Want four hands-on projects? The AI Builder Pack has 4 courses for {eur(PACK.price)} instead of {eur(packWorth())}.</a></p>
   </div></section>
+  <StartHere heading="New to AI? Start here." />
   <section class="section" style="padding-top:clamp(16px,3vw,32px)"><div class="dark-sec panel" style="padding:clamp(40px,6vw,72px) 0"><div class="wrap">
     <div class="cards">{COURSES.map((c) => <CourseCard c={c} lessons={OUTLINE[c.slug].lessons.length} />)}</div>
     <a class="pack reveal" href={`/courses/${PACK.slug}/`} style="margin-top:32px">

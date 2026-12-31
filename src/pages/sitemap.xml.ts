@@ -2,7 +2,7 @@ import { SITE, WORKSHOPS, BUNDLES } from '../data/site';
 import { GUIDES } from '../data/guides';
 import { PROMPTS } from '../data/prompts';
 import { COLLECTIONS } from '../data/collections';
-import { COURSES } from '../data/courses/meta';
+import { ALL_COURSES as COURSES } from '../data/courses/meta';
 import { promptImages } from '../lib/promptImages';
 
 // Every public page, so search engines find them all.

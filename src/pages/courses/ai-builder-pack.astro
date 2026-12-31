@@ -1,15 +1,17 @@
 ---
+import { returnPolicy } from '../../lib/returnPolicy';
 import Base from '../../layouts/Base.astro';
 import Buy from '../../components/Buy.astro';
 import CourseCard from '../../components/CourseCard.astro';
-import { COURSES, PACK, packWorth } from '../../data/courses/meta';
+import { COURSES, COURSE_BY_SLUG, PACK, packWorth } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
 import { SITE, eur } from '../../data/site';
 const origin = `https://${SITE.domain}`;
 const packCourses = PACK.courses.map((s) => COURSES.find((c) => c.slug === s)!);
 const lessons = packCourses.reduce((s, c) => s + OUTLINE[c.slug].lessons.length, 0);
-const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: PACK.title, description: PACK.promise, url: `${origin}/courses/${PACK.slug}/`, brand: { '@type': 'Brand', name: SITE.name },
-  offers: { '@type': 'Offer', price: PACK.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${origin}/courses/${PACK.slug}/` } }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: PACK.title, description: PACK.promise, image: PACK.courses.map((s) => origin + COURSE_BY_SLUG[s].image), url: `${origin}/courses/${PACK.slug}/`, brand: { '@type': 'Brand', name: SITE.name },
+  offers: { '@type': 'Offer', price: PACK.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${origin}/courses/${PACK.slug}/`,
+    hasMerchantReturnPolicy: returnPolicy } }];
 import Reviews from '../../components/Reviews.astro';
 ---
 <Base title="AI Builder Pack: build 4 projects with AI" description={`Four practical AI courses covering video ads, websites, inbox automation and chatbots. Get all four for ${eur(PACK.price)} instead of ${eur(packWorth())}.`} schema={schema}>

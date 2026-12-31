@@ -1,0 +1,40 @@
+---
+// Two entry points for people who are new: the free mini course and the €1 starter course.
+import { COURSE_BY_SLUG } from '../data/courses/meta';
+import { OUTLINE } from '../lib/outline';
+import { eur } from '../data/site';
+interface Props { heading?: string }
+const free = COURSE_BY_SLUG['google-profile-free-check'];
+const starter = COURSE_BY_SLUG['first-hour-with-ai'];
+const mins = (slug: string) => OUTLINE[slug].lessons.reduce((s, l) => s + l.minutes, 0);
+const { heading = 'New here? Start small.' } = Astro.props;
+---
+<section class="sh wrap" aria-labelledby="sh-h">
+  <h2 class="h3" id="sh-h">{heading}</h2>
+  <div class="sh-grid">
+    <a class="sh-card" href={`/courses/${starter.slug}/`}>
+      <span class="sh-price">{eur(starter.price)}</span>
+      <strong>{starter.short}</strong>
+      <span>{OUTLINE[starter.slug].lessons.length} short lessons, about {mins(starter.slug)} minutes. Ten real jobs done with ChatGPT or Claude, plus 20 ready prompts.</span>
+      <span class="sh-go">See the starter course</span>
+    </a>
+    <a class="sh-card" href={`/courses/${free.slug}/`}>
+      <span class="sh-price sh-free">Free</span>
+      <strong>Get more calls from Google</strong>
+      <span>{OUTLINE[free.slug].lessons.length} lessons, about {mins(free.slug)} minutes. For local businesses: fix your Google profile and start asking for reviews the right way.</span>
+      <span class="sh-go">Start the free course</span>
+    </a>
+  </div>
+</section>
+<style>
+  .sh { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(8px, 2vw, 16px); }
+  .sh h2 { margin: 0 0 14px; }
+  .sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .sh-card { display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line, #d7deea); background: #fff; color: inherit; text-decoration: none; }
+  .sh-card:hover, .sh-card:focus-visible { border-color: #1c4fa8; }
+  .sh-card strong { font-size: 19px; letter-spacing: -0.01em; }
+  .sh-card span { color: var(--muted, #4a5568); }
+  .sh-price { justify-self: start; font-weight: 700; font-size: 14px; padding: 3px 10px; border-radius: 999px; background: #0c1a2e; color: #fff !important; }
+  .sh-free { background: #1c4fa8; }
+  .sh-go { margin-top: 6px; font-weight: 600; color: #1c4fa8 !important; }
+</style>

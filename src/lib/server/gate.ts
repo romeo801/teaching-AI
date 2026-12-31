@@ -11,7 +11,8 @@ export async function courseGate(Astro: AstroGlobal) {
   const meta = COURSE_BY_SLUG[slug];
   if (!course || !meta) return { notFound: true as const };
   const user = await currentUser(Astro.cookies);
-  const owns = user ? await ownsCourse(user.email, slug) : false;
+  // Free courses (price 0) open to anyone signed in.
+  const owns = user ? (meta.price === 0 || await ownsCourse(user.email, slug)) : false;
   Astro.response.headers.set('Cache-Control', 'private, no-store');
   return { course, meta, user, owns, slug };
 }

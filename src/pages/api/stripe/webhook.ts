@@ -8,6 +8,7 @@
 //   - Paid in full            → access.
 //   - Fully refunded          → access removed.
 //   - Partly refunded         → access kept (a goodwill or price-difference refund); the amount is recorded.
+//                               To remove one add-on from an order, refund the whole order and sell the rest again.
 //   - Dispute opened          → access paused.  Dispute won → access back.  Dispute lost → stays removed.
 export const prerender = false;
 import type { APIRoute } from 'astro';
@@ -35,6 +36,36 @@ const log = (data: Record<string, unknown>) => console.log(JSON.stringify({ sour
 
 type Outcome = { status: string; detail?: string };
 
+type Line = { product: string; amount: number | null };
+
+// The products in a paid Checkout Session. With STRIPE_SECRET_KEY set (a restricted key that can
+// read Checkout Sessions is enough), every line item counts: main product, optional items and
+// cross-sells. Each Stripe product needs metadata  product = <id>. Without the key, only the
+// Payment Link's own product counts (metadata on the link, or PAYMENT_LINK_PRODUCTS).
+async function orderLines(o: any): Promise<Line[]> {
+  const main = String(o.metadata?.product || PAYMENT_LINK_PRODUCTS[o.payment_link] || '').trim();
+  const out: Line[] = [];
+  if (env.STRIPE_SECRET_KEY && typeof o.id === 'string') {
+    const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(o.id)}/line_items?limit=20&expand[]=data.price.product`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    });
+    if (!r.ok) throw new Error(`stripe line_items ${r.status}`); // 500, so Stripe retries
+    const body: any = await r.json();
+    for (const li of body?.data ?? []) {
+      const id = String(li?.price?.product?.metadata?.product || li?.price?.metadata?.product || '').trim();
+      if (isKnownProduct(id) && !out.some((x) => x.product === id)) out.push({ product: id, amount: li.amount_total ?? null });
+      else if (!isKnownProduct(id)) log({ warning: 'line item without a known product id', session: o.id, price: li?.price?.id });
+    }
+  }
+  // The main product goes first, so its row keeps the session id.
+  if (isKnownProduct(main)) {
+    const at = out.findIndex((x) => x.product === main);
+    const line = at >= 0 ? out.splice(at, 1)[0] : { product: main, amount: out.length ? null : (o.amount_total ?? null) };
+    out.unshift(line);
+  }
+  return out;
+}
+
 async function handle(event: any): Promise<Outcome> {
   const o = event.data?.object ?? {};
   switch (event.type) {
@@ -43,24 +74,32 @@ async function handle(event: any): Promise<Outcome> {
       if (o.mode && o.mode !== 'payment') return { status: 'ignored', detail: `mode ${o.mode}` };
       if (o.payment_status !== 'paid' && o.payment_status !== 'no_payment_required') return { status: 'pending', detail: o.payment_status };
       const email = normEmail(o.customer_details?.email ?? o.customer_email ?? '');
-      const product = String(o.metadata?.product || PAYMENT_LINK_PRODUCTS[o.payment_link] || '').trim();
       if (!email) return { status: 'error', detail: 'no email on session' };
-      const known = isKnownProduct(product);
-      const expect = known ? expectedPrice(product) : null;
       if (o.currency && o.currency !== 'eur') log({ warning: 'unexpected currency', session: o.id, currency: o.currency });
-      if (expect !== null && typeof o.amount_total === 'number' && o.amount_total > expect * 100) log({ warning: 'amount above list price', session: o.id, amount: o.amount_total, product });
-      const ins = await db().prepare('INSERT OR IGNORE INTO purchases (id, email, product, amount, currency, payment_intent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .bind(o.id, email, known ? product : product || 'unknown', o.amount_total ?? null, o.currency ?? null, o.payment_intent ?? null, now()).run();
-      if (!known) return { status: 'unknown_product', detail: `"${product}". Set metadata product=<id> on the Payment Link.` };
-      if (ins.meta.changes) {
-        const g = grants(product);
+      const lines = await orderLines(o);
+      if (!lines.length) {
+        await db().prepare('INSERT OR IGNORE INTO purchases (id, email, product, amount, currency, payment_intent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(o.id, email, 'unknown', o.amount_total ?? null, o.currency ?? null, o.payment_intent ?? null, now()).run();
+        return { status: 'unknown_product', detail: 'Set metadata product=<id> on the Payment Link and on each Stripe product.' };
+      }
+      // One purchases row per item. The first keeps the session id (as before); add-ons get "<session>:<product>".
+      const fresh: string[] = [];
+      for (const [i, l] of lines.entries()) {
+        const expect = expectedPrice(l.product);
+        if (expect !== null && typeof l.amount === 'number' && l.amount > expect * 100) log({ warning: 'amount above list price', session: o.id, amount: l.amount, product: l.product });
+        const ins = await db().prepare('INSERT OR IGNORE INTO purchases (id, email, product, amount, currency, payment_intent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(i === 0 ? o.id : `${o.id}:${l.product}`, email, l.product, l.amount, o.currency ?? null, o.payment_intent ?? null, now()).run();
+        if (ins.meta.changes) fresh.push(l.product);
+      }
+      if (fresh.length) {
+        const g = fresh.flatMap((p) => grants(p));
         const next = g.length === 1 && g[0].startsWith('course:') ? `/course/${g[0].slice(7)}/` : '/account/';
         const link = await createLoginLink(email, next, 7 * 24 * 60);
-        const m = purchaseEmail(link, productTitle(product));
+        const m = purchaseEmail(link, fresh.map((p) => productTitle(p)).join(' + '));
         const sent = await sendEmail(email, m.subject, m.html, m.text);
         if (!sent.ok) log({ warning: 'welcome email not sent', session: o.id });
       }
-      return { status: 'granted', detail: product };
+      return { status: 'granted', detail: lines.map((l) => l.product).join(',') };
     }
     case 'checkout.session.async_payment_failed':
       return { status: 'payment_failed', detail: o.id };

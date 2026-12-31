@@ -5,7 +5,7 @@
 //   course:    course-<course slug>       e.g. course-ai-video-ads
 //   pack:      pack-ai-builder-pack
 import { WORKSHOPS, BUNDLES } from './site';
-import { COURSES, PACK } from './courses/meta';
+import { ALL_COURSES as COURSES, PACK } from './courses/meta';
 
 export type Item = `workshop:${string}` | `course:${string}`;
 

@@ -1,5 +1,5 @@
 """Draws the cover image for each course (public/img/c/<slug>.webp) in the site's navy space style."""
-import pathlib, io
+import pathlib, io, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,6 +24,9 @@ ICONS['customer-research-and-offers'] = '<circle cx="88" cy="88" r="48" fill="no
 ICONS['ai-lead-generation-crm'] = '<path d="M25 40 H175 L120 100 V160 L80 175 V100 Z" fill="none" stroke="#eef3fa" stroke-width="10" stroke-linejoin="round"/><circle cx="60" cy="40" r="0" fill="none"/><path d="M60 62 H140" stroke="#8fd3ff" stroke-width="9" stroke-linecap="round"/>'
 ICONS['ai-cash-flow-invoices'] = '<rect x="40" y="25" width="120" height="150" rx="12" fill="none" stroke="#eef3fa" stroke-width="10"/><path d="M68 62 H132 M68 90 H132 M68 118 H105" stroke="#eef3fa" stroke-width="8" stroke-linecap="round"/><circle cx="135" cy="140" r="26" fill="#0c1a2e" stroke="#8fd3ff" stroke-width="9"/><text x="135" y="151" text-anchor="middle" font-family="G" font-weight="600" font-size="32" fill="#8fd3ff">€</text>'
 NAMES.update({'local-seo-with-ai': 'Local SEO with AI', 'ai-email-marketing': 'Email marketing with AI', 'customer-research-and-offers': 'Customer research and offers', 'ai-lead-generation-crm': 'Lead generation and CRM', 'ai-cash-flow-invoices': 'Cash flow and invoices'})
+ICONS['first-hour-with-ai'] = '<circle cx="100" cy="100" r="70" fill="none" stroke="#eef3fa" stroke-width="10"/><path d="M100 55 V100 L130 118" fill="none" stroke="#8fd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+ICONS['google-profile-free-check'] = '<path d="M100 30 C66 30 44 56 44 86 C44 126 100 172 100 172 C100 172 156 126 156 86 C156 56 134 30 100 30 Z" fill="none" stroke="#eef3fa" stroke-width="10" stroke-linejoin="round"/><path d="M78 88 L94 104 L124 72" fill="none" stroke="#8fd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+NAMES.update({'first-hour-with-ai': 'Your first hour with AI', 'google-profile-free-check': 'Free Google profile check'})
 TPL = """<html><head><style>
 @font-face{{font-family:G;font-weight:500;src:url('file://{F}/geist/files/geist-latin-500-normal.woff2')}}
 @font-face{{font-family:G;font-weight:600;src:url('file://{F}/geist/files/geist-latin-600-normal.woff2')}}
@@ -40,6 +43,7 @@ out = ROOT / 'public/img/c'; out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 800})
     for i, (slug, name) in enumerate(NAMES.items(), 1):
+        if len(sys.argv) > 1 and slug not in sys.argv[1:]: continue
         f = pathlib.Path(f'/tmp/cov/{slug}.html'); f.write_text(TPL.format(F=F, icon=ICONS[slug], name=name))
         pg.goto(f'file://{f}'); pg.wait_for_timeout(200)
         Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(out / f'{slug}.webp', quality=82)

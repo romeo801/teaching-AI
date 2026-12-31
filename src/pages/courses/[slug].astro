@@ -6,13 +6,13 @@ import Buy from '../../components/Buy.astro';
 import Reviews from '../../components/Reviews.astro';
 import Faq from '../../components/Faq.astro';
 import CourseCard from '../../components/CourseCard.astro';
-import { COURSES, PACK, packWorth, type CourseMeta } from '../../data/courses/meta';
+import { COURSES, ALL_COURSES, PACK, packWorth, type CourseMeta } from '../../data/courses/meta';
 import { OUTLINE } from '../../lib/outline';
 import { GUIDES } from '../../data/guides';
 import { FOUNDER } from '../../data/team';
 import { SITE, eur } from '../../data/site';
 
-export function getStaticPaths() { return COURSES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+export function getStaticPaths() { return ALL_COURSES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props as { c: CourseMeta };
 const o = OUTLINE[c.slug];
 const guides = GUIDES.filter((g) => g.course === c.slug);
@@ -20,23 +20,26 @@ const free = o.lessons.find((l) => l.free)!;
 const total = o.lessons.reduce((s, l) => s + l.minutes, 0);
 const origin = `https://${SITE.domain}`;
 const others = COURSES.filter((x) => x.slug !== c.slug);
+const isFree = c.price === 0;
 const faq: [string, string][] = [
-  ['Is this a video course?', `No. It's an interactive written course: short lessons with checklists you tick off, prompts you copy with one click, worksheets that fill in as you type, quick checks and a final check. Most people finish in about ${Math.round(total / 60 * 2) / 2} hours, at their own pace.`],
+  ['Is this a video course?', `No. It's an interactive written course: short lessons with checklists you tick off, prompts you copy with one click, worksheets that fill in as you type, quick checks and a final check. Most people finish in about ${total < 75 ? `${Math.round(total / 5) * 5} minutes` : `${Math.round(total / 60 * 2) / 2} hours`}, at their own pace.`],
   ['Do I need any experience?', 'No. Every step is explained in plain English, with fixes for the most common problems. If you can use email and a web browser, you can do this course.'],
   ['Which tools does the course use?', `${c.tools.join(', ')}. Each lesson shows you exactly where to click in each tool, and says before you start if a step needs a paid plan.`],
-  ['How do I get access?', 'Straight after payment we email you a link that opens the course. Later you sign in at learnbylunch.com with the same email address, on any device. No password needed.'],
+  isFree
+    ? ['How do I get access?', 'Enter your email and we send you a sign-in link. The course opens straight away and saves your progress. No card and no password needed.']
+    : ['How do I get access?', 'Straight after payment we email you a link that opens the course. Later you sign in at learnbylunch.com with the same email address, on any device. No password needed.'],
   ['Can I download the course?', 'No. The course is read online in your account, on any device, whenever you like. You can copy each prompt and template into your own tools with one click, and your worksheet answers and progress are saved as you go.'],
   ['Can I try it first?', `Yes. Lesson 1, "${free.title}", is free to read without buying or signing up.`],
   ['What happens when the tools change?', 'AI tools change their menus often. We update the lessons when they do, and each lesson teaches the method, so it still works when a button moves.'],
   ['Can I get a refund?', 'The course is digital content, so purchases are final once you open the paid lessons, unless something is technically wrong and we can\'t fix it. That\'s why lesson 1 is free: try it before you buy.'],
-];
+].filter(([q]) => !(isFree && (q === 'Can I get a refund?' || q === 'Can I try it first?'))) as [string, string][];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.promise, url: `${origin}/courses/${c.slug}/`, image: `${origin}${c.image}`, inLanguage: 'en',
     provider: { '@type': 'Organization', name: SITE.name, url: origin }, educationalLevel: 'Beginner', teaches: c.outcome,
     dateModified: c.updated,
     author: { '@type': 'Person', '@id': `${origin}/about/#romeo`, name: FOUNDER.name, url: `${origin}/about/` },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${Math.floor(total / 60)}H${total % 60}M` },
-    offers: { '@type': 'Offer', price: c.price, priceCurrency: 'EUR', category: 'Paid', availability: 'https://schema.org/InStock', url: `${origin}/courses/${c.slug}/` },
+    offers: { '@type': 'Offer', price: c.price, priceCurrency: 'EUR', category: isFree ? 'Free' : 'Paid', availability: 'https://schema.org/InStock', url: `${origin}/courses/${c.slug}/` },
     syllabusSections: o.lessons.map((l) => ({ '@type': 'Syllabus', name: l.title, timeRequired: `PT${l.minutes}M` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -51,13 +54,13 @@ const schema = [
     <div class="wrap cs-grid">
       <div>
         <nav class="crumb" aria-label="Breadcrumb"><a href="/courses/">Hands-on courses</a></nav>
-        <p class="chip"><span class="dot"></span>{o.lessons.length} interactive lessons, about {Math.round(total / 60 * 2) / 2} hours</p>
+        <p class="chip"><span class="dot"></span>{o.lessons.length} interactive lessons, about {total < 75 ? `${Math.round(total / 5) * 5} minutes` : `${Math.round(total / 60 * 2) / 2} hours`}</p>
         <h1 class="h2 cs-title">{c.title}</h1>
         <p class="lead">{c.promise}</p>
         <p class="upd">By <a href="/about/">{FOUNDER.name}</a> · Last updated <time datetime={c.updated}>{new Date(c.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
         <div class="cs-actions">
           <Buy slug={`course-${c.slug}`} price={c.price} />
-          <a class="btn ghost-dark" href={`/course/${c.slug}/${free.slug}/`}>Try lesson 1 free</a>
+          {!isFree && <a class="btn ghost-dark" href={`/course/${c.slug}/${free.slug}/`}>Try lesson 1 free</a>}
         </div>
       </div>
       <img class="cs-img" src={c.image} alt={`${c.short}: hands-on course cover`} width="1280" height="800" />
@@ -103,8 +106,8 @@ const schema = [
       <ul class="ticks small-ticks">{o.before.map((b) => <li set:html={b.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')} />)}</ul>
     </div>
     <div class="cs-buy-card">
-      <h2 class="h3">Get the full course</h2>
-      <p class="muted">All {o.lessons.length} lessons, the templates and checklists. Lesson 1 is free if you'd like to try it first.</p>
+      <h2 class="h3">{isFree ? 'Start the free course' : 'Get the full course'}</h2>
+      <p class="muted">{isFree ? `All ${o.lessons.length} lessons are free. Sign in with your email to save your progress.` : `All ${o.lessons.length} lessons, the templates and checklists. Lesson 1 is free if you'd like to try it first.`}</p>
       <Buy slug={`course-${c.slug}`} price={c.price} />
     </div>
   </section>

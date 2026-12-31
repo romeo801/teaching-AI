@@ -136,5 +136,24 @@ export const PACK = {
   promise: 'Video ads, your own website, your first AI agent and a website chatbot. Four finished results, with every template and checklist.',
 };
 
-export const COURSE_BY_SLUG = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
+// Entry courses: the €1 starter and the free mini course. They have their own pages and
+// players but stay out of the catalog, bundles and price ranges.
+export const EXTRAS: CourseMeta[] = [
+  {
+    slug: 'first-hour-with-ai', updated: '2026-12-30', title: 'Your first hour with AI: ten real jobs done with ChatGPT or Claude', short: 'Your first hour with AI',
+    promise: 'Set up ChatGPT or Claude safely, learn one prompt pattern that works for almost everything, and use it on ten real tasks from your week. Includes 20 ready prompts.',
+    who: 'Anyone who has never used AI for work, or tried once and did not know what to ask.',
+    outcome: 'Ten real tasks done and 20 prompts saved', price: 1, minutes: 56,
+    tools: ['ChatGPT', 'Claude'], image: '/img/c/first-hour-with-ai.webp', goal: 'business',
+  },
+  {
+    slug: 'google-profile-free-check', updated: '2026-12-30', title: 'Free: get more calls from Google in 30 minutes', short: 'Free Google profile check',
+    promise: 'Check your Google Business Profile the way customers see it, fix the five details that most often cost local businesses calls, and start asking for reviews the right way.',
+    who: 'Local businesses: shops, trades, salons, cafés and clinics.',
+    outcome: 'A corrected Google profile and your first review requests sent', price: 0, minutes: 30,
+    tools: ['Google Business Profile', 'ChatGPT', 'Claude'], image: '/img/c/google-profile-free-check.webp', goal: 'business',
+  },
+];
+export const ALL_COURSES = [...COURSES, ...EXTRAS];
+export const COURSE_BY_SLUG = Object.fromEntries(ALL_COURSES.map((c) => [c.slug, c]));
 export const packWorth = () => PACK.courses.reduce((s, slug) => s + (COURSE_BY_SLUG[slug]?.price ?? 0), 0);

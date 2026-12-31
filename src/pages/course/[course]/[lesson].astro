@@ -75,9 +75,9 @@ const isDone = !!p?.done.has(lesson.slug);
       ) : (
         <footer class="p-upsell">
           <h2 class="h3">Ready to continue?</h2>
-          <p class="muted">Get all {course.lessons.length} lessons, the templates and checklists, and finish with {lcFirst(meta.outcome)}.</p>
-          <Buy slug={`course-${slug}`} price={meta.price} />
-          {!user && <p class="muted small">Already bought it? <a href={`/login/?next=${encodeURIComponent(here)}`}>Sign in</a></p>}
+          <p class="muted">{meta.price === 0 ? `The other ${course.lessons.length - 1} lessons are free too. Sign in with your email to open them and save your progress.` : `Get all ${course.lessons.length} lessons, the templates and checklists, and finish with ${lcFirst(meta.outcome)}.`}</p>
+          <Buy slug={`course-${slug}`} price={meta.price} label={meta.price === 0 ? 'Continue for free' : undefined} />
+          {!user && meta.price > 0 && <p class="muted small">Already bought it? <a href={`/login/?next=${encodeURIComponent(here)}`}>Sign in</a></p>}
         </footer>
       )}
     </article>

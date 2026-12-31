@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import StartHere from '../components/StartHere.astro';
 import { COURSES, PACK, COURSE_BY_SLUG, packWorth } from '../data/courses/meta';
 import { OUTLINE } from '../lib/outline';
 import { REVIEWS } from '../data/reviews';
@@ -50,6 +51,8 @@ const plus = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h1
     <p>Tools you learn in the courses</p>
     <div class="tm"><div class="tt">{[...tools, ...tools].map((t, i) => <span aria-hidden={i >= tools.length ? 'true' : undefined}>{t}</span>)}</div></div>
   </section>
+
+  <StartHere />
 
   <!-- All courses and workshops -->
   <section class="courses dark-sec panel" id="courses">

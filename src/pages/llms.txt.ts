@@ -2,7 +2,7 @@ import { SITE, WORKSHOPS, BUNDLES, eur, lengthLabel } from '../data/site';
 import { GUIDES } from '../data/guides';
 import { PROMPTS, FIELDS, kw } from '../data/prompts';
 import { COLLECTIONS } from '../data/collections';
-import { COURSES } from '../data/courses/meta';
+import { ALL_COURSES as COURSES } from '../data/courses/meta';
 import { FOUNDER } from '../data/team';
 
 // A plain-text summary for AI assistants (llms.txt convention).
@@ -34,7 +34,7 @@ ${COLLECTIONS.map((c) => `- [${c.keyword}](${o}/${c.slug}/): ${c.answer}`).join(
 ${PROMPTS.map((p) => `- [${kw(p)}](${o}/prompts/${p.slug}/) (${FIELDS[p.field]}, ${p.group}): ${p.summary}`).join('\n')}
 
 ## Hands-on courses (interactive, written, read online)
-${COURSES.map((c) => `- [${c.title}](${o}/courses/${c.slug}/): ${c.promise} €${c.price}.`).join('\n')}
+${COURSES.map((c) => `- [${c.title}](${o}/courses/${c.slug}/): ${c.promise} ${c.price ? `€${c.price}` : 'Free'}.`).join('\n')}
 
 ## For companies
 - [Live AI workshops for teams](${o}/teams/): a 2-hour hands-on session online or on-site, tailored to the team's own work, from €990 per session.
